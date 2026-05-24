@@ -1,0 +1,39 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+pnpm dev              # Vite dev server (localhost:5173)
+pnpm storybook        # Storybook dev server (localhost:6006)
+pnpm build            # tsc + vite build
+pnpm build-storybook  # Build Storybook static site
+pnpm lint             # ESLint
+pnpm preview          # Preview production build
+```
+
+### Testing
+
+Tests run through Storybook stories via `@storybook/addon-vitest`. Storybook must be running (or vitest spawns it internally) — tests execute in a headless Chromium browser via Playwright.
+
+```bash
+pnpm vitest                         # Run all story-based tests
+pnpm vitest --reporter=verbose      # Verbose output
+```
+
+There is no separate unit test setup — all tests are story-driven. Accessibility checks are wired via `@storybook/addon-a11y` but set to `todo` mode (violations shown, not failing).
+
+## Architecture
+
+This is a React 19 component library / design system in early scaffold stage using Vite 8, TypeScript 6, and Storybook 10.
+
+**Testing model:** `vite.config.ts` defines a single vitest `project` named `storybook` that uses `storybookTest()` to discover and run `.stories.*` files as tests inside a real browser (Playwright/Chromium, headless). This means each Story variant is automatically a test case — no separate test files needed.
+
+**Component co-location:** Stories, components, and their CSS are co-located (e.g., `Button.tsx`, `Button.stories.ts`, `button.css` in the same directory). Components export named exports; stories use `satisfies Meta<typeof Component>` pattern.
+
+**TypeScript:** Composite project setup — `tsconfig.app.json` covers `src/` (target ES2023, bundler module resolution, `noEmit`), `tsconfig.node.json` covers Vite/Storybook config files. Both are referenced from the root `tsconfig.json`. Strict unused-locals/parameters checking is enabled.
+
+**ESLint:** Flat config (`eslint.config.js`) with TypeScript-ESLint, react-hooks, react-refresh, and storybook plugin. Applies only to `.ts`/`.tsx` files.
+
+**Package manager:** pnpm with workspace config (`pnpm-workspace.yaml`).
