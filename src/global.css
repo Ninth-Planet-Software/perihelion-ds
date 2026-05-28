@@ -1,0 +1,7 @@
+:root {
+    --base-font-size: 16px;
+    --base-line-height: 1.5;
+    --base-font-family: system-ui, Helvetica, Arial, sans-serif;
+    --base-foreground-color: #333;
+    --base-background-color: #fff;
+}
