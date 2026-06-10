@@ -1,0 +1,11 @@
+
+.cardStatus {
+    font-family: var(--font-accent);
+    font-size: var(--text-sm);
+    color: var(--color-brand);
+    text-transform: uppercase;
+    border: 0.5px solid var(--color-brand-deep);
+    border-radius: var(--radius);
+    padding: 0.25rem 0.625rem;
+    align-self: flex-start;
+}

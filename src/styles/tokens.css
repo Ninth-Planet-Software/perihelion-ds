@@ -1,0 +1,17 @@
+
+:root {
+    /*--color-primary: #ffffff;*/
+    /*--color-secondary: #000000;*/
+    /*--color-tertiary: #333333;*/
+    --color-bg-base: #f0f0f0;
+    --color-bg-surface: #ffffff;
+
+    --color-fg-base: #333333;
+    --color-fg-muted: #666666;
+    --color-fg-subtle: #999999;
+    --color-fg-highlight: #ffffff;
+    --color-fg-accent: #ff0000;
+    --color-fg-accent-subtle: #ff6666;
+    --color-fg-accent-highlight: #ffffff;
+    --color-fg-accent-muted: #cccccc;
+}

@@ -1,0 +1,17 @@
+
+.button-base {
+  --button-text-color: #000;
+  --button-background-color: transparent;
+  --button-border: 1px solid var(--button-text-color);
+  background-color: var(--button-background-color);
+  color: var(--button-text-color);
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &.primary {
+    --button-text-color: #fff;
+    --button-background-color: #000;
+    --button-border: none;
+  }
+}
