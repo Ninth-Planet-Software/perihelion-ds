@@ -5,6 +5,6 @@
     text-transform: uppercase;
     border: 1px solid var(--accent-border-color);
     border-radius: var(--radius-sm);
-    padding: 0.25rem 0.625rem;
+    padding: var(--space-1) var(--space-2);
     align-self: flex-start;
 }

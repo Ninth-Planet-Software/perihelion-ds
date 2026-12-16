@@ -6,7 +6,7 @@
   background-color: var(--button-background-color);
   color: var(--button-text-color);
   border: var(--button-border);
-  padding: 0.625rem 1.25rem;
+  padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-sm);
   cursor: pointer;
 

@@ -14,7 +14,8 @@ This is the right approach for this project because components need tokens in tw
 tokens/
   primitive/color.json         ← raw palette: --color-<hue>-<step>
   global/                      ← theme-independent: --font-sans, --font-mono,
-                                 --letter-spacing-wide, --radius-sm, --duration-base
+                                 --letter-spacing-wide, --radius-sm, --duration-base,
+                                 --space-1 … --space-10
   semantic/light/color.json    ← themed roles, light values
   semantic/dark/color.json     ← same roles, dark values
 scripts/buildTokens.ts         ← build script (two Style Dictionary runs)
@@ -30,7 +31,7 @@ src/global.css                 ← imports both CSS files, sets body colours
 Token names follow the custom-property naming rules:
 
 - **Primitive** (`tokens/primitive/`): literal palette values named by hue and step, e.g. `--color-gray-800`. These never change with the theme.
-- **Global** (`tokens/global/`): theme-independent values such as font stacks, radius and motion durations. Components may use these directly. `global.css` sets `--duration-base` to `0s` under `prefers-reduced-motion: reduce`.
+- **Global** (`tokens/global/`): theme-independent values such as font stacks, spacing, radius and motion durations. The spacing scale is numbered in 0.25rem steps (`--space-4` = 1rem); use it for padding, margins and gaps. Components may use these directly. `global.css` sets `--duration-base` to `0s` under `prefers-reduced-motion: reduce`.
 - **Semantic** (`tokens/semantic/<theme>/`): named for what they style, as `--<context>-<property>`, e.g. `--page-bg-color`, `--body-text-color`. They reference primitives. Each theme defines the same names with different references.
 
 Components use only semantic properties, never `--color-*` directly.
