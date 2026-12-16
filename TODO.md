@@ -1,0 +1,3 @@
+- [ ] Modal updates - needs all pieces and use tokens instead of hard-coded colors `high` `feature` _2026-12-16_
+- [x] Button padding and radius to rem `high` `refactor` _2026-12-16_ → _2026-12-16_
+- [ ] Brand palette for accent placeholders `high` `feature` _2026-12-16_
