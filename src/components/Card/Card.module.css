@@ -1,0 +1,22 @@
+
+.cardBase {
+    background: var(--color-bg-surface);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background var(--dur-base);
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--color-brand);
+        opacity: 0;
+        transition: opacity var(--dur-base);
+    }
+}

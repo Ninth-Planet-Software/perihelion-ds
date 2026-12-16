@@ -1,0 +1,9 @@
+
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    color: var(--color-fg-2);
+    font-size: var(--type-body-size);
+}
