@@ -25,3 +25,6 @@ dist-ssr
 
 *storybook.log
 storybook-static
+
+# Generated design tokens (built by style-dictionary)
+src/styles/generated

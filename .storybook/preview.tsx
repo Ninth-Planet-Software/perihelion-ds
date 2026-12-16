@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import '../src/index.css';
+import '../src/styles/generated/tokens.css';
 
 const preview: Preview = {
   parameters: {

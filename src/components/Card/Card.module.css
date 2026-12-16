@@ -1,6 +1,6 @@
 
 .cardBase {
-    background: var(--color-bg-surface);
+    background: var(--surface-bg-color);
     padding: 2.5rem;
     display: flex;
     flex-direction: column;

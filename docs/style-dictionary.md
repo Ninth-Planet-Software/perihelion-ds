@@ -6,97 +6,64 @@ This is the right approach for this project because components need tokens in tw
 1. CSS custom properties — used by stylesheets at runtime
 2. TypeScript constants/types — used for component prop types
 
-## Install
+## Setup (done)
 
-```bash
-pnpm add -D style-dictionary
-```
-
-## File structure
+`style-dictionary` v5 is installed as a dev dependency.
 
 ```
-src/
-  tokens/
-    color.json
-    spacing.json
-    typography.json
-  style-dictionary.config.js   ← build config
+tokens/
+  primitive/color.json      ← raw palette: --color-<hue>-<step>
+  semantic/color.json       ← themed roles: --<context>-<property>
+style-dictionary.config.js  ← build config (repo root)
+src/styles/generated/       ← build output, gitignored
+  tokens.css
+  tokens.js
+  tokens.d.ts
 ```
 
-## Token JSON format
+## Two token layers
 
-src/tokens/color.json
+Token names follow the custom-property naming rules:
+
+- **Primitive** (`tokens/primitive/`): literal palette values named by hue and step. Emitted as `--color-gray-800`, `--color-red-500`. These never change with the theme.
+- **Semantic** (`tokens/semantic/`): named for what they style, as `--<context>-<property>`, e.g. `--page-bg-color`, `--body-text-color`. They reference primitives. Themes (e.g. dark mode) remap these, never the primitives.
+
+Components use only semantic properties, never `--color-*` directly.
+
+Token files use the DTCG format (`$value`, `$type`). The JSON path becomes the property name:
+
 ```json
-
+// tokens/semantic/color.json
 {
-  "color": {
-    "primary":   { "value": "#0070f3" },
-    "secondary": { "value": "#6b7280" },
-    "danger":    { "value": "#ef4444" }
+  "body": {
+    "text-color": { "$type": "color", "$value": "{color.gray.800}" }
   }
 }
 ```
 
-## Style Dictionary config
-
-```js
-// src/style-dictionary.config.js
-export default {
-  source: ['src/tokens/**/*.json'],
-  platforms: {
-    css: {
-      transformGroup: 'css',
-      prefix: 'color',
-      buildPath: 'dist/',
-      files: [{
-        destination: 'tokens.css',
-        format: 'css/variables',
-        options: { selector: ':root' },
-      }],
-    },
-    js: {
-      transformGroup: 'js',
-      buildPath: 'dist/',
-      files: [{
-        destination: 'tokens.js',
-        format: 'javascript/esm',
-      }],
-    },
-    ts: {
-      transformGroup: 'js',
-      buildPath: 'dist/',
-      files: [{
-        destination: 'tokens.d.ts',
-        format: 'typescript/esm-declarations',
-      }],
-    },
-  },
-};
-```
-
 ## Generated output
 
-From the JSON above, Style Dictionary produces:
+`outputReferences` keeps semantic tokens pointing at primitives in the CSS:
 
 ```css
-/* dist/tokens.css */
+/* src/styles/generated/tokens.css */
 :root {
-  --color-primary: #0070f3;
-  --color-secondary: #6b7280;
-  --color-danger: #ef4444;
+  --color-gray-800: #333333;
+  --body-text-color: var(--color-gray-800);
 }
 ```
 
-```ts
-// dist/tokens.js + tokens.d.ts
-export const colorTokens = {
-  primary: '#0070f3',
-  secondary: '#6b7280',
-  danger: '#ef4444',
-};
-```
+The JS output is flat ES6 constants (`export const ColorGray800 = "#333333";`), with matching `.d.ts` declarations.
 
-## Using tokens as component props
+## When the build runs
+
+- A `designTokens()` plugin in `vite.config.ts` builds the tokens when Vite starts. That covers `pnpm dev`, `pnpm storybook`, `pnpm vitest` and `vite build`. It rebuilds whenever a file in `tokens/` changes.
+- `pnpm tokens` runs the build on its own.
+- `pnpm build` runs `pnpm tokens` first, so the output exists before `tsc -b`.
+
+Storybook loads `src/styles/generated/tokens.css` in `.storybook/preview.tsx`.
+
+## Using tokens as component props (not yet implemented)
 
 TypeScript prop types are derived directly from the generated object — adding a token to JSON automatically widens the prop type.
 
@@ -118,21 +85,7 @@ export function Button({ color = 'primary' }: ButtonProps) {
 }
 ```
 
-## Wire up the build
-
-Add a token build step that runs before the Vite library build:
-
-// package.json
-```json
-{
-  "scripts": {
-      "build:tokens": "style-dictionary build --config src/style-dictionary.config.js",
-      "build": "pnpm build:tokens && tsc -b && vite build"
-  }
-}
-```
-
-## Exporting tokens from the package
+## Exporting tokens from the package (not yet implemented)
 
 Add a tokens export to `package.json` so consumers can import just the tokens without importing components:
 
