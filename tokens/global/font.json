@@ -1,0 +1,11 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "sans": { "$value": ["system-ui", "Helvetica", "Arial", "sans-serif"] },
+    "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"] }
+  },
+  "letter-spacing": {
+    "$type": "dimension",
+    "wide": { "$value": "0.05em" }
+  }
+}

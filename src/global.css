@@ -1,7 +1,41 @@
+@import './styles/generated/tokens.css';
+@import './styles/generated/tokens-dark.css';
+
 :root {
-    --base-font-size: 16px;
+    /* Follows the OS setting unless data-theme on <html> forces one. */
+    color-scheme: light dark;
+
+    --base-font-size: 1rem;
     --base-line-height: 1.5;
-    --base-font-family: system-ui, Helvetica, Arial, sans-serif;
-    --base-foreground-color: #333;
-    --base-background-color: #fff;
+}
+
+[data-theme='light'] {
+    color-scheme: light;
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    background-color: var(--page-bg-color);
+    color: var(--body-text-color);
+    font-family: var(--font-sans);
+    font-size: var(--base-font-size);
+    line-height: var(--base-line-height);
+}
+
+/* Form controls don't inherit font by default; use the page font and size. */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-base: 0s;
+    }
 }

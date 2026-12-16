@@ -1,7 +1,6 @@
 
 .cardTag {
-    font-family: var(--font-accent);
-    font-size: var(--text-xs);
+    font-family: var(--font-mono);
     /*color: var(--muted-text-color);*/
     text-transform: uppercase;
 }

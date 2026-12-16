@@ -1,0 +1,63 @@
+{
+  "page": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.950}"
+    }
+  },
+  "surface": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.900}"
+    }
+  },
+  "body": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.gray.100}"
+    }
+  },
+  "heading": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.gray.50}"
+    }
+  },
+  "muted": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.gray.400}"
+    }
+  },
+  "border": {
+    "color": {
+      "$type": "color",
+      "$value": "{color.gray.700}",
+      "$description": "Decorative dividers. Not for control outlines that need 3:1."
+    }
+  },
+  "accent": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$description": "PLACEHOLDER: neutral stand-in until the brand palette is chosen."
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.gray.500}",
+      "$description": "PLACEHOLDER: neutral stand-in until the brand palette is chosen."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$description": "PLACEHOLDER: neutral stand-in until the brand palette is chosen."
+    }
+  },
+  "on-accent": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.gray.950}",
+      "$description": "PLACEHOLDER: neutral stand-in until the brand palette is chosen. Text on --accent-bg-color."
+    }
+  }
+}

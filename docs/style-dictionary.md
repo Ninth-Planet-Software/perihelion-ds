@@ -12,28 +12,33 @@ This is the right approach for this project because components need tokens in tw
 
 ```
 tokens/
-  primitive/color.json      ← raw palette: --color-<hue>-<step>
-  semantic/color.json       ← themed roles: --<context>-<property>
-style-dictionary.config.js  ← build config (repo root)
-src/styles/generated/       ← build output, gitignored
-  tokens.css
-  tokens.js
-  tokens.d.ts
+  primitive/color.json         ← raw palette: --color-<hue>-<step>
+  global/                      ← theme-independent: --font-sans, --font-mono,
+                                 --letter-spacing-wide, --radius-sm, --duration-base
+  semantic/light/color.json    ← themed roles, light values
+  semantic/dark/color.json     ← same roles, dark values
+scripts/buildTokens.ts         ← build script (two Style Dictionary runs)
+src/styles/generated/          ← build output, gitignored
+  tokens.css                   ← primitives, globals + light roles on :root
+  tokens-dark.css              ← dark roles
+  tokens.js / tokens.d.ts      ← light values as JS constants
+src/global.css                 ← imports both CSS files, sets body colours
 ```
 
 ## Two token layers
 
 Token names follow the custom-property naming rules:
 
-- **Primitive** (`tokens/primitive/`): literal palette values named by hue and step. Emitted as `--color-gray-800`, `--color-red-500`. These never change with the theme.
-- **Semantic** (`tokens/semantic/`): named for what they style, as `--<context>-<property>`, e.g. `--page-bg-color`, `--body-text-color`. They reference primitives. Themes (e.g. dark mode) remap these, never the primitives.
+- **Primitive** (`tokens/primitive/`): literal palette values named by hue and step, e.g. `--color-gray-800`. These never change with the theme.
+- **Global** (`tokens/global/`): theme-independent values such as font stacks, radius and motion durations. Components may use these directly. `global.css` sets `--duration-base` to `0s` under `prefers-reduced-motion: reduce`.
+- **Semantic** (`tokens/semantic/<theme>/`): named for what they style, as `--<context>-<property>`, e.g. `--page-bg-color`, `--body-text-color`. They reference primitives. Each theme defines the same names with different references.
 
 Components use only semantic properties, never `--color-*` directly.
 
-Token files use the DTCG format (`$value`, `$type`). The JSON path becomes the property name:
+Token files use the DTCG format (`$value`, `$type`, optional `$description`). The JSON path becomes the property name:
 
 ```json
-// tokens/semantic/color.json
+// tokens/semantic/light/color.json
 {
   "body": {
     "text-color": { "$type": "color", "$value": "{color.gray.800}" }
@@ -41,27 +46,31 @@ Token files use the DTCG format (`$value`, `$type`). The JSON path becomes the p
 }
 ```
 
-## Generated output
+### Current palette
 
-`outputReferences` keeps semantic tokens pointing at primitives in the CSS:
+Only a neutral `gray` scale (0, 50–950) exists so far. The `accent-*` and `on-accent-*` roles are **placeholders** pointing at neutrals (marked with a `$description`) until the brand palette is chosen. To add the brand, add a hue scale to `tokens/primitive/color.json` and repoint those roles in both themes.
+
+Every text/background pair used by the semantic roles was checked against WCAG AA (4.5:1 for text, 3:1 for `--accent-border-color`) in both themes.
+
+## Themes
+
+`tokens-dark.css` applies the dark roles in two cases:
 
 ```css
-/* src/styles/generated/tokens.css */
-:root {
-  --color-gray-800: #333333;
-  --body-text-color: var(--color-gray-800);
+[data-theme='dark'] { /* dark roles */ }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { /* dark roles */ }
 }
 ```
 
-The JS output is flat ES6 constants (`export const ColorGray800 = "#333333";`), with matching `.d.ts` declarations.
+So the OS setting decides by default, and `data-theme="light"` or `"dark"` on `<html>` forces one. Storybook has a **Theme** toolbar menu (System / Light / Dark) that sets this attribute.
 
 ## When the build runs
 
-- A `designTokens()` plugin in `vite.config.ts` builds the tokens when Vite starts. That covers `pnpm dev`, `pnpm storybook`, `pnpm vitest` and `vite build`. It rebuilds whenever a file in `tokens/` changes.
+- A `designTokens()` plugin in `vite.config.ts` calls `buildTokens()` when Vite starts. That covers `pnpm dev`, `pnpm storybook`, `pnpm vitest` and `vite build`. It rebuilds whenever a file in `tokens/` changes.
 - `pnpm tokens` runs the build on its own.
 - `pnpm build` runs `pnpm tokens` first, so the output exists before `tsc -b`.
-
-Storybook loads `src/styles/generated/tokens.css` in `.storybook/preview.tsx`.
 
 ## Using tokens as component props (not yet implemented)
 

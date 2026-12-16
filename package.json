@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "tokens": "style-dictionary build --config style-dictionary.config.js",
+    "tokens": "node scripts/buildTokens.ts",
     "dev": "vite",
     "build": "pnpm tokens && tsc -b && vite build",
     "lint": "eslint .",

@@ -9,7 +9,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import dts from 'vite-plugin-dts';
 import { patchCssModules } from 'vite-css-modules';
-import StyleDictionary from 'style-dictionary';
+import { buildTokens, tokensDir } from './scripts/buildTokens.ts';
 import type { Plugin } from 'vite';
 
 const dirname =
@@ -22,21 +22,14 @@ const src = (p: string) => path.resolve(dirname, 'src', p);
 // Builds design tokens (tokens/**/*.json) into src/styles/generated/ on
 // start, and rebuilds when a token file changes during dev/Storybook.
 function designTokens(): Plugin {
-  const tokensDir = path.resolve(dirname, 'tokens');
-  const buildTokens = async () => {
-    const styleDictionary = new StyleDictionary(
-      path.resolve(dirname, 'style-dictionary.config.js'),
-      { verbosity: 'silent' },
-    );
-    await styleDictionary.buildAllPlatforms();
-  };
+  const rebuildTokens = () => buildTokens({ quiet: true });
   return {
     name: 'design-tokens',
-    buildStart: buildTokens,
+    buildStart: rebuildTokens,
     configureServer(server) {
       server.watcher.add(tokensDir);
       server.watcher.on('change', (changedFile) => {
-        if (changedFile.startsWith(tokensDir)) buildTokens();
+        if (changedFile.startsWith(tokensDir)) rebuildTokens();
       });
     },
   };

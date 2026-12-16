@@ -3,5 +3,5 @@
     display: flex;
     align-items: start;
     letter-spacing: var(--letter-spacing-wide);
-    color: var(--color-sun-core);
+    color: var(--accent-text-color);
 }
