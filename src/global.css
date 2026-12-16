@@ -26,6 +26,25 @@ body {
     line-height: var(--base-line-height);
 }
 
+/* Vertical spacing comes from gap on a flex/grid parent, never margins.
+   Remove the browser's default block margins so they don't add to gap. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl,
+dd,
+blockquote,
+figure,
+pre {
+    margin-block: 0;
+}
+
 /* Form controls don't inherit font by default; use the page font and size. */
 button,
 input,
