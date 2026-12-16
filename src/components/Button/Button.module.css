@@ -6,8 +6,8 @@
   background-color: var(--button-background-color);
   color: var(--button-text-color);
   border: var(--button-border);
-  padding: 10px 20px;
-  border-radius: 5px;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 
   &.primary {
