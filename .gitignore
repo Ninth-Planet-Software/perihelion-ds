@@ -28,3 +28,6 @@ storybook-static
 
 # Generated design tokens (built by style-dictionary)
 src/styles/generated
+
+# Local PR description drafts
+.pull-requests
