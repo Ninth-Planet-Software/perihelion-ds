@@ -1,6 +1,15 @@
 {
   "radius": {
     "$type": "dimension",
-    "sm": { "$value": "0.25rem" }
+    "none": { "$value": "0rem" },
+    "xs": { "$value": "0.125rem" },
+    "sm": { "$value": "0.25rem" },
+    "md": { "$value": "0.5rem" },
+    "lg": { "$value": "0.75rem" },
+    "xl": { "$value": "1rem" },
+    "full": {
+      "$value": "9999px",
+      "$description": "Fully rounded: pills and circles. Exception to the rem rule; a large fixed value rounds any size."
+    }
   }
 }

@@ -39,25 +39,48 @@
   "accent": {
     "text-color": {
       "$type": "color",
-      "$value": "{color.gray.900}",
-      "$description": "PLACEHOLDER: neutral stand-in until the brand palette is chosen."
+      "$value": "{brand.700}"
     },
     "border-color": {
       "$type": "color",
-      "$value": "{color.gray.500}",
-      "$description": "PLACEHOLDER: neutral stand-in until the brand palette is chosen."
+      "$value": "{brand.600}"
     },
     "bg-color": {
       "$type": "color",
-      "$value": "{color.gray.900}",
-      "$description": "PLACEHOLDER: neutral stand-in until the brand palette is chosen."
+      "$value": "{brand.700}"
     }
   },
   "on-accent": {
     "text-color": {
       "$type": "color",
       "$value": "{color.gray.0}",
-      "$description": "PLACEHOLDER: neutral stand-in until the brand palette is chosen. Text on --accent-bg-color."
+      "$description": "Text on --accent-bg-color."
+    }
+  },
+  "overlay": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.black-alpha.50}",
+      "$description": "Backdrop behind modals and dialogs."
+    }
+  },
+  "table-header": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.200}"
+    }
+  },
+  "table-row": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.0}"
+    }
+  },
+  "table-row-alt": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$description": "Alternating (zebra) table rows."
     }
   }
 }

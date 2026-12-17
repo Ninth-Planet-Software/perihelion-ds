@@ -1,0 +1,13 @@
+{
+  "shadow": {
+    "none": {
+      "$value": "none",
+      "$description": "No shadow."
+    },
+    "dialog": {
+      "$type": "shadow",
+      "$value": "{shadow.xl}",
+      "$description": "Role: modals and dialogs. Follows the theme through --shadow-xl."
+    }
+  }
+}

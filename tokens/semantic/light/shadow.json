@@ -1,0 +1,55 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "xs": {
+      "$value": {
+        "color": "{color.black-alpha.8}",
+        "offsetX": "0rem",
+        "offsetY": "0.0625rem",
+        "blur": "0.125rem",
+        "spread": "0rem"
+      },
+      "$description": "Subtle lift: inputs, tags."
+    },
+    "sm": {
+      "$value": {
+        "color": "{color.black-alpha.10}",
+        "offsetX": "0rem",
+        "offsetY": "0.125rem",
+        "blur": "0.25rem",
+        "spread": "0rem"
+      },
+      "$description": "Cards at rest."
+    },
+    "md": {
+      "$value": {
+        "color": "{color.black-alpha.12}",
+        "offsetX": "0rem",
+        "offsetY": "0.25rem",
+        "blur": "0.5rem",
+        "spread": "-0.0625rem"
+      },
+      "$description": "Hovered cards, dropdowns."
+    },
+    "lg": {
+      "$value": {
+        "color": "{color.black-alpha.15}",
+        "offsetX": "0rem",
+        "offsetY": "0.5rem",
+        "blur": "1rem",
+        "spread": "-0.125rem"
+      },
+      "$description": "Popovers, sticky headers."
+    },
+    "xl": {
+      "$value": {
+        "color": "{color.black-alpha.20}",
+        "offsetX": "0rem",
+        "offsetY": "0.75rem",
+        "blur": "1.5rem",
+        "spread": "-0.25rem"
+      },
+      "$description": "Modals and dialogs."
+    }
+  }
+}

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 import { useState } from 'react';
 import Modal from './Modal';
+import { Button } from '@components/Button/Button';
 
 const meta = {
   component: Modal,
@@ -84,5 +85,37 @@ export const Interactive: Story = {
         </Modal>
       </>
     );
+  },
+};
+
+/** Realistic copy and design-system buttons. */
+const handleArchive = fn();
+
+export const WithCopyAndActions: Story = {
+  render: ({ isOpen, onRequestClose }) => (
+    <Modal isOpen={isOpen} onRequestClose={onRequestClose}>
+      <Modal.Title>Archive this project?</Modal.Title>
+      <Modal.Content>
+        <p>
+          Archiving “Perihelion Launch Site” hides it from your dashboard and stops all scheduled
+          deploys. Team members keep read-only access.
+        </p>
+        <p>You can restore it from Settings → Archived projects at any time.</p>
+      </Modal.Content>
+      <Modal.Actions>
+        {/* Cancelling closes the modal. */}
+        <Button onClick={onRequestClose}>Cancel</Button>
+        <Button.Primary onClick={handleArchive}>Archive project</Button.Primary>
+      </Modal.Actions>
+    </Modal>
+  ),
+  play: async ({ canvas, args }) => {
+    handleArchive.mockClear();
+    await expect(canvas.getByRole('heading', { name: /archive this project/i })).toBeVisible();
+    await expect(canvas.getByText(/stops all scheduled deploys/i)).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
+    await expect(args.onRequestClose).toHaveBeenCalledOnce();
+    await userEvent.click(canvas.getByRole('button', { name: 'Archive project' }));
+    await expect(handleArchive).toHaveBeenCalledOnce();
   },
 };

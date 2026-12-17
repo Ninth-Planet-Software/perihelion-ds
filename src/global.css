@@ -1,12 +1,11 @@
 @import './styles/generated/tokens.css';
 @import './styles/generated/tokens-dark.css';
+/* Must come after tokens.css: [data-brand] overrides the default brand on :root. */
+@import './styles/generated/tokens-brands.css';
 
 :root {
     /* Follows the OS setting unless data-theme on <html> forces one. */
     color-scheme: light dark;
-
-    --base-font-size: 1rem;
-    --base-line-height: 1.5;
 }
 
 [data-theme='light'] {
@@ -22,8 +21,63 @@ body {
     background-color: var(--page-bg-color);
     color: var(--body-text-color);
     font-family: var(--font-sans);
-    font-size: var(--base-font-size);
-    line-height: var(--base-line-height);
+    font-size: var(--body-font-size);
+    font-weight: var(--body-font-weight);
+    line-height: var(--body-line-height);
+    letter-spacing: var(--body-letter-spacing);
+}
+
+/* Heading styles come from the heading-1 … heading-6 role tokens.
+   h1–h3 sizes are fluid (clamp), h4–h6 are fixed. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--heading-text-color);
+}
+
+h1 {
+    font-size: var(--heading-1-font-size);
+    font-weight: var(--heading-1-font-weight);
+    line-height: var(--heading-1-line-height);
+    letter-spacing: var(--heading-1-letter-spacing);
+}
+
+h2 {
+    font-size: var(--heading-2-font-size);
+    font-weight: var(--heading-2-font-weight);
+    line-height: var(--heading-2-line-height);
+    letter-spacing: var(--heading-2-letter-spacing);
+}
+
+h3 {
+    font-size: var(--heading-3-font-size);
+    font-weight: var(--heading-3-font-weight);
+    line-height: var(--heading-3-line-height);
+    letter-spacing: var(--heading-3-letter-spacing);
+}
+
+h4 {
+    font-size: var(--heading-4-font-size);
+    font-weight: var(--heading-4-font-weight);
+    line-height: var(--heading-4-line-height);
+    letter-spacing: var(--heading-4-letter-spacing);
+}
+
+h5 {
+    font-size: var(--heading-5-font-size);
+    font-weight: var(--heading-5-font-weight);
+    line-height: var(--heading-5-line-height);
+    letter-spacing: var(--heading-5-letter-spacing);
+}
+
+h6 {
+    font-size: var(--heading-6-font-size);
+    font-weight: var(--heading-6-font-weight);
+    line-height: var(--heading-6-line-height);
+    letter-spacing: var(--heading-6-letter-spacing);
 }
 
 /* Vertical spacing comes from gap on a flex/grid parent, never margins.
@@ -43,6 +97,15 @@ blockquote,
 figure,
 pre {
     margin-block: 0;
+}
+
+/* Browsers shrink plain monospace text to ~13px; keep code at the page size. */
+code,
+kbd,
+samp,
+pre {
+    font-family: var(--font-mono);
+    font-size: 1em;
 }
 
 /* Hidden visually but still read by screen readers. */
