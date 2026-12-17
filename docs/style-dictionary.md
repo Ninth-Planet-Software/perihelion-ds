@@ -13,28 +13,31 @@ This is the right approach for this project because components need tokens in tw
 ```
 tokens/
   primitive/color.json         ← raw palette: --color-<hue>-<step>
+  brand/<name>.json            ← --brand-50 … --brand-950, pointing at one hue
   global/                      ← theme-independent: --font-sans, --font-mono,
                                  --letter-spacing-wide, --radius-sm, --duration-base,
                                  --space-1 … --space-10
   semantic/light/color.json    ← themed roles, light values
   semantic/dark/color.json     ← same roles, dark values
-scripts/buildTokens.ts         ← build script (two Style Dictionary runs)
+scripts/buildTokens.ts         ← build script
 src/styles/generated/          ← build output, gitignored
-  tokens.css                   ← primitives, globals + light roles on :root
+  tokens.css                   ← primitives, default brand, globals + light roles on :root
   tokens-dark.css              ← dark roles
-  tokens.js / tokens.d.ts      ← light values as JS constants
-src/global.css                 ← imports both CSS files, sets body colours
+  tokens-brands.css            ← other brands, under [data-brand='<name>']
+  tokens.js / tokens.d.ts      ← light values (default brand) as JS constants
+src/global.css                 ← imports the CSS files, sets body colours
 ```
 
-## Two token layers
+## Token layers
 
 Token names follow the custom-property naming rules:
 
 - **Primitive** (`tokens/primitive/`): literal palette values named by hue and step, e.g. `--color-gray-800`. These never change with the theme.
 - **Global** (`tokens/global/`): theme-independent values such as font stacks, spacing, radius and motion durations. The spacing scale is numbered in 0.25rem steps (`--space-4` = 1rem); use it for padding, margins and gaps. Components may use these directly. `global.css` sets `--duration-base` to `0s` under `prefers-reduced-motion: reduce`.
-- **Semantic** (`tokens/semantic/<theme>/`): named for what they style, as `--<context>-<property>`, e.g. `--page-bg-color`, `--body-text-color`. They reference primitives. Each theme defines the same names with different references.
+- **Brand** (`tokens/brand/<name>.json`): the `--brand-50` … `--brand-950` scale, each step pointing at the same step of one palette hue. Brand themes remap this scale (see below).
+- **Semantic** (`tokens/semantic/<theme>/`): named for what they style, as `--<context>-<property>`, e.g. `--page-bg-color`, `--body-text-color`. They reference primitives or the brand scale. Each theme defines the same names with different references.
 
-Components use only semantic properties, never `--color-*` directly.
+Components use only semantic properties, never `--color-*` or `--brand-*` directly.
 
 Token files use the DTCG format (`$value`, `$type`, optional `$description`). The JSON path becomes the property name:
 
@@ -47,11 +50,20 @@ Token files use the DTCG format (`$value`, `$type`, optional `$description`). Th
 }
 ```
 
-### Current palette
+### Palette
 
-Only a neutral `gray` scale (0, 50–950) exists so far. The `accent-*` and `on-accent-*` roles are **placeholders** pointing at neutrals (marked with a `$description`) until the brand palette is chosen. To add the brand, add a hue scale to `tokens/primitive/color.json` and repoint those roles in both themes.
+`tokens/primitive/color.json` has a neutral `gray` scale (0, 50–950) and three brand hues (50–950): `amber`, `coral` and `indigo`.
 
-Every text/background pair used by the semantic roles was checked against WCAG AA (4.5:1 for text, 3:1 for `--accent-border-color`) in both themes.
+The accent roles use fixed steps of the brand scale:
+
+| Role | Light | Dark |
+|---|---|---|
+| `--accent-text-color` | `--brand-700` | `--brand-300` |
+| `--accent-bg-color` | `--brand-700` | `--brand-300` |
+| `--accent-border-color` | `--brand-600` | `--brand-400` |
+| `--on-accent-text-color` | `--color-gray-0` | `--color-gray-950` |
+
+Every text/background pair used by the semantic roles passes WCAG AA (4.5:1 for text, 3:1 for `--accent-border-color`) in both themes, for every brand. The **Foundations/Brand Themes** Storybook page shows each brand's scale and the contrast numbers, and its test fails if any brand drops below AA.
 
 ## Themes
 
@@ -66,6 +78,22 @@ Every text/background pair used by the semantic roles was checked against WCAG A
 ```
 
 So the OS setting decides by default, and `data-theme="light"` or `"dark"` on `<html>` forces one. Storybook has a **Theme** toolbar menu (System / Light / Dark) that sets this attribute.
+
+## Brand themes
+
+Brand is a second setting, independent of light/dark:
+
+| Brand | Attribute on `<html>` |
+|---|---|
+| Solar Amber (default) | none |
+| Corona Coral | `data-brand="coral"` |
+| Deep Indigo | `data-brand="indigo"` |
+
+The default brand (`defaultBrand` in `scripts/buildTokens.ts`) sets `--brand-*` on `:root`. Every other file in `tokens/brand/` is built into `tokens-brands.css` as `[data-brand='<name>'] { --brand-*: … }`. `global.css` imports it after `tokens.css` so it wins.
+
+Set `data-brand` on `<html>`, not on an inner element. The accent roles are declared on `:root` and resolve `var(--brand-*)` there, so a `data-brand` on a nested element doesn't change them. Storybook has a **Brand** toolbar menu that sets this attribute.
+
+**Adding a brand:** add its hue scale (50–950) to `tokens/primitive/color.json`, add `tokens/brand/<name>.json` pointing each step at it, and add it to the Storybook Brand menu and the Brand Themes page. Check the Brand Themes page shows it passing AA.
 
 ## When the build runs
 

@@ -29,6 +29,8 @@ export const Default: Story = {
 export const DarkTheme: Story = {
   ...Default,
   globals: { theme: 'dark' },
+  // Test-only: pins the theme/brand, so hidden from the sidebar ('!dev') but still run by vitest.
+  tags: ['!dev'],
   play: async ({ canvas }) => {
     const card = canvas.getByText('Card Title').closest('div')!;
     // --surface-bg-color in dark = --color-gray-900 (#1c1c21)
@@ -42,10 +44,55 @@ export const DarkTheme: Story = {
 export const LightTheme: Story = {
   ...Default,
   globals: { theme: 'light' },
+  // Test-only: pins the theme/brand, so hidden from the sidebar ('!dev') but still run by vitest.
+  tags: ['!dev'],
   play: async ({ canvas }) => {
     const card = canvas.getByText('Card Title').closest('div')!;
     // --surface-bg-color in light = --color-gray-0 (#ffffff)
     await expect(getComputedStyle(card).backgroundColor).toBe('rgb(255, 255, 255)');
+  },
+};
+
+/** Brand themes: accent roles follow data-brand on <html>. Amber is the default. */
+const brandSample = (
+  <>
+    <Card.Title>Brand Card</Card.Title>
+    <Card.Content>Accent colours come from the brand scale.</Card.Content>
+    <Card.Status>Active</Card.Status>
+  </>
+);
+
+export const DefaultBrand: Story = {
+  args: { children: brandSample },
+  globals: { theme: 'light', brand: 'amber' },
+  // Test-only: pins the theme/brand, so hidden from the sidebar ('!dev') but still run by vitest.
+  tags: ['!dev'],
+  play: async ({ canvas }) => {
+    // Light accent text = --brand-700 = --color-amber-700 (#b03f09)
+    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(176, 63, 9)');
+    await expect(document.documentElement).not.toHaveAttribute('data-brand');
+  },
+};
+
+export const CoralBrand: Story = {
+  args: { children: brandSample },
+  globals: { theme: 'light', brand: 'coral' },
+  // Test-only: pins the theme/brand, so hidden from the sidebar ('!dev') but still run by vitest.
+  tags: ['!dev'],
+  play: async ({ canvas }) => {
+    // Light accent text = --brand-700 = --color-coral-700 (#c12d0d)
+    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(193, 45, 13)');
+  },
+};
+
+export const IndigoBrandDark: Story = {
+  args: { children: brandSample },
+  globals: { theme: 'dark', brand: 'indigo' },
+  // Test-only: pins the theme/brand, so hidden from the sidebar ('!dev') but still run by vitest.
+  tags: ['!dev'],
+  play: async ({ canvas }) => {
+    // Dark accent text = --brand-300 = --color-indigo-300 (#a5b4fc)
+    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(165, 180, 252)');
   },
 };
 
@@ -122,6 +169,9 @@ export const AsLink: Story = {
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(link).toHaveAccessibleName(/opens in a new tab/i);
+    // No browser link styling: no underline, text colour matches the page.
+    await expect(getComputedStyle(link).textDecorationLine).toBe('none');
+    await expect(getComputedStyle(link).color).toBe(getComputedStyle(document.body).color);
 
     // Accent line along the top appears on keyboard focus (same rule as
     // :hover; simulated pointer events can't trigger CSS :hover).

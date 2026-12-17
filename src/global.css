@@ -1,5 +1,7 @@
 @import './styles/generated/tokens.css';
 @import './styles/generated/tokens-dark.css';
+/* Must come after tokens.css: [data-brand] overrides the default brand on :root. */
+@import './styles/generated/tokens-brands.css';
 
 :root {
     /* Follows the OS setting unless data-theme on <html> forces one. */

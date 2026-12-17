@@ -1,0 +1,39 @@
+.allComponentsPage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding: var(--space-6);
+}
+
+.componentSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.variantGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+
+    @media (min-width: 1024px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.variantFigure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+}
+
+.variantCaption {
+    color: var(--muted-text-color);
+}
+
+.buttonRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+}

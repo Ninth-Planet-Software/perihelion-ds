@@ -1,0 +1,38 @@
+{
+  "brand": {
+    "$type": "color",
+    "50": {
+      "$value": "{color.amber.50}"
+    },
+    "100": {
+      "$value": "{color.amber.100}"
+    },
+    "200": {
+      "$value": "{color.amber.200}"
+    },
+    "300": {
+      "$value": "{color.amber.300}"
+    },
+    "400": {
+      "$value": "{color.amber.400}"
+    },
+    "500": {
+      "$value": "{color.amber.500}"
+    },
+    "600": {
+      "$value": "{color.amber.600}"
+    },
+    "700": {
+      "$value": "{color.amber.700}"
+    },
+    "800": {
+      "$value": "{color.amber.800}"
+    },
+    "900": {
+      "$value": "{color.amber.900}"
+    },
+    "950": {
+      "$value": "{color.amber.950}"
+    }
+  }
+}
