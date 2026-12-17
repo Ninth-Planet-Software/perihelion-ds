@@ -70,6 +70,16 @@ The accent roles use fixed steps of the brand scale:
 
 Every text/background pair used by the semantic roles passes WCAG AA (4.5:1 for text, 3:1 for `--accent-border-color`) in both themes, for every brand. The **Foundations/Brand Themes** Storybook page shows each brand's scale and the contrast numbers, and its test fails if any brand drops below AA.
 
+### Table colours
+
+| Token | Light | Dark |
+|---|---|---|
+| `--table-header-bg-color` | `--color-gray-200` | `--color-gray-800` |
+| `--table-row-bg-color` | `--color-gray-0` | `--color-gray-900` |
+| `--table-row-alt-bg-color` | `--color-gray-50` | `--color-gray-950` |
+
+Header text uses `--heading-text-color`; rows use the body and muted text colours. All pass WCAG AA on every table background in both themes (lowest: muted text on the dark header, 4.97:1).
+
 ### Typography
 
 Font sizes use a 1.2 (minor third) scale from 16px. There is no step below `--font-size-base` (1rem), because 16px is the minimum font size.

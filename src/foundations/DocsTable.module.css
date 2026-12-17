@@ -20,7 +20,18 @@
     }
 
     & thead th {
+        background-color: var(--table-header-bg-color);
+        color: var(--heading-text-color);
         font-weight: var(--font-weight-semibold);
+    }
+
+    /* Alternating row colours. */
+    & tbody tr {
+        background-color: var(--table-row-bg-color);
+
+        &:nth-child(even) {
+            background-color: var(--table-row-alt-bg-color);
+        }
     }
 
     /* Keep row-header token names on one line; column headers may wrap. */

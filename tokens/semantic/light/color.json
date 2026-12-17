@@ -63,5 +63,24 @@
       "$value": "{color.black-alpha.50}",
       "$description": "Backdrop behind modals and dialogs."
     }
+  },
+  "table-header": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.200}"
+    }
+  },
+  "table-row": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.0}"
+    }
+  },
+  "table-row-alt": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$description": "Alternating (zebra) table rows."
+    }
   }
 }
