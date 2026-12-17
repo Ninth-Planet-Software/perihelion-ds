@@ -6,97 +6,74 @@ This is the right approach for this project because components need tokens in tw
 1. CSS custom properties — used by stylesheets at runtime
 2. TypeScript constants/types — used for component prop types
 
-## Install
+## Setup (done)
 
-```bash
-pnpm add -D style-dictionary
-```
-
-## File structure
+`style-dictionary` v5 is installed as a dev dependency.
 
 ```
-src/
-  tokens/
-    color.json
-    spacing.json
-    typography.json
-  style-dictionary.config.js   ← build config
+tokens/
+  primitive/color.json         ← raw palette: --color-<hue>-<step>
+  global/                      ← theme-independent: --font-sans, --font-mono,
+                                 --letter-spacing-wide, --radius-sm, --duration-base,
+                                 --space-1 … --space-10
+  semantic/light/color.json    ← themed roles, light values
+  semantic/dark/color.json     ← same roles, dark values
+scripts/buildTokens.ts         ← build script (two Style Dictionary runs)
+src/styles/generated/          ← build output, gitignored
+  tokens.css                   ← primitives, globals + light roles on :root
+  tokens-dark.css              ← dark roles
+  tokens.js / tokens.d.ts      ← light values as JS constants
+src/global.css                 ← imports both CSS files, sets body colours
 ```
 
-## Token JSON format
+## Two token layers
 
-src/tokens/color.json
+Token names follow the custom-property naming rules:
+
+- **Primitive** (`tokens/primitive/`): literal palette values named by hue and step, e.g. `--color-gray-800`. These never change with the theme.
+- **Global** (`tokens/global/`): theme-independent values such as font stacks, spacing, radius and motion durations. The spacing scale is numbered in 0.25rem steps (`--space-4` = 1rem); use it for padding, margins and gaps. Components may use these directly. `global.css` sets `--duration-base` to `0s` under `prefers-reduced-motion: reduce`.
+- **Semantic** (`tokens/semantic/<theme>/`): named for what they style, as `--<context>-<property>`, e.g. `--page-bg-color`, `--body-text-color`. They reference primitives. Each theme defines the same names with different references.
+
+Components use only semantic properties, never `--color-*` directly.
+
+Token files use the DTCG format (`$value`, `$type`, optional `$description`). The JSON path becomes the property name:
+
 ```json
-
+// tokens/semantic/light/color.json
 {
-  "color": {
-    "primary":   { "value": "#0070f3" },
-    "secondary": { "value": "#6b7280" },
-    "danger":    { "value": "#ef4444" }
+  "body": {
+    "text-color": { "$type": "color", "$value": "{color.gray.800}" }
   }
 }
 ```
 
-## Style Dictionary config
+### Current palette
 
-```js
-// src/style-dictionary.config.js
-export default {
-  source: ['src/tokens/**/*.json'],
-  platforms: {
-    css: {
-      transformGroup: 'css',
-      prefix: 'color',
-      buildPath: 'dist/',
-      files: [{
-        destination: 'tokens.css',
-        format: 'css/variables',
-        options: { selector: ':root' },
-      }],
-    },
-    js: {
-      transformGroup: 'js',
-      buildPath: 'dist/',
-      files: [{
-        destination: 'tokens.js',
-        format: 'javascript/esm',
-      }],
-    },
-    ts: {
-      transformGroup: 'js',
-      buildPath: 'dist/',
-      files: [{
-        destination: 'tokens.d.ts',
-        format: 'typescript/esm-declarations',
-      }],
-    },
-  },
-};
-```
+Only a neutral `gray` scale (0, 50–950) exists so far. The `accent-*` and `on-accent-*` roles are **placeholders** pointing at neutrals (marked with a `$description`) until the brand palette is chosen. To add the brand, add a hue scale to `tokens/primitive/color.json` and repoint those roles in both themes.
 
-## Generated output
+Every text/background pair used by the semantic roles was checked against WCAG AA (4.5:1 for text, 3:1 for `--accent-border-color`) in both themes.
 
-From the JSON above, Style Dictionary produces:
+## Themes
+
+`tokens-dark.css` applies the dark roles in two cases:
 
 ```css
-/* dist/tokens.css */
-:root {
-  --color-primary: #0070f3;
-  --color-secondary: #6b7280;
-  --color-danger: #ef4444;
+[data-theme='dark'] { /* dark roles */ }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { /* dark roles */ }
 }
 ```
 
-```ts
-// dist/tokens.js + tokens.d.ts
-export const colorTokens = {
-  primary: '#0070f3',
-  secondary: '#6b7280',
-  danger: '#ef4444',
-};
-```
+So the OS setting decides by default, and `data-theme="light"` or `"dark"` on `<html>` forces one. Storybook has a **Theme** toolbar menu (System / Light / Dark) that sets this attribute.
 
-## Using tokens as component props
+## When the build runs
+
+- A `designTokens()` plugin in `vite.config.ts` calls `buildTokens()` when Vite starts. That covers `pnpm dev`, `pnpm storybook`, `pnpm vitest` and `vite build`. It rebuilds whenever a file in `tokens/` changes.
+- `pnpm tokens` runs the build on its own.
+- `pnpm build` runs `pnpm tokens` first, so the output exists before `tsc -b`.
+
+## Using tokens as component props (not yet implemented)
 
 TypeScript prop types are derived directly from the generated object — adding a token to JSON automatically widens the prop type.
 
@@ -118,21 +95,7 @@ export function Button({ color = 'primary' }: ButtonProps) {
 }
 ```
 
-## Wire up the build
-
-Add a token build step that runs before the Vite library build:
-
-// package.json
-```json
-{
-  "scripts": {
-      "build:tokens": "style-dictionary build --config src/style-dictionary.config.js",
-      "build": "pnpm build:tokens && tsc -b && vite build"
-  }
-}
-```
-
-## Exporting tokens from the package
+## Exporting tokens from the package (not yet implemented)
 
 Add a tokens export to `package.json` so consumers can import just the tokens without importing components:
 

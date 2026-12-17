@@ -14,8 +14,14 @@ interface CardProps {
 function Card({ url, children }: CardProps) {
   if (url && isValidUrl(url)) {
     return (
-      <a href={url} target="_blank" className={styles.cardBase}>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.cardBase}
+      >
         {children}
+        <span className="visually-hidden"> (opens in a new tab)</span>
       </a>
     );
   }

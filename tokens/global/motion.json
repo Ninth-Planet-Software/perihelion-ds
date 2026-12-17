@@ -1,0 +1,6 @@
+{
+  "duration": {
+    "$type": "duration",
+    "base": { "$value": "150ms" }
+  }
+}

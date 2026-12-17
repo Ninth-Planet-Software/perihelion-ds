@@ -9,6 +9,8 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import dts from 'vite-plugin-dts';
 import { patchCssModules } from 'vite-css-modules';
+import { buildTokens, tokensDir } from './scripts/buildTokens.ts';
+import type { Plugin } from 'vite';
 
 const dirname =
   typeof __dirname !== 'undefined'
@@ -17,9 +19,25 @@ const dirname =
 
 const src = (p: string) => path.resolve(dirname, 'src', p);
 
+// Builds design tokens (tokens/**/*.json) into src/styles/generated/ on
+// start, and rebuilds when a token file changes during dev/Storybook.
+function designTokens(): Plugin {
+  const rebuildTokens = () => buildTokens({ quiet: true });
+  return {
+    name: 'design-tokens',
+    buildStart: rebuildTokens,
+    configureServer(server) {
+      server.watcher.add(tokensDir);
+      server.watcher.on('change', (changedFile) => {
+        if (changedFile.startsWith(tokensDir)) rebuildTokens();
+      });
+    },
+  };
+}
+
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [react(), dts({ insertTypesEntry: true }), patchCssModules()],
+  plugins: [designTokens(), react(), dts({ insertTypesEntry: true }), patchCssModules()],
   resolve: {
     alias: {
       '@components': src('components'),
