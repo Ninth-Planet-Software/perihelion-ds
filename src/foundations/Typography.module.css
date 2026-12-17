@@ -1,0 +1,21 @@
+.typographyPage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding: var(--space-6);
+}
+
+.typographySection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Specimens set the --sample-* properties inline from the token being shown. */
+.typeSample {
+    font-size: var(--sample-font-size, var(--body-font-size));
+    font-weight: var(--sample-font-weight, var(--body-font-weight));
+    line-height: var(--sample-line-height, var(--line-height-tight));
+    letter-spacing: var(--sample-letter-spacing, var(--body-letter-spacing));
+    white-space: nowrap;
+}

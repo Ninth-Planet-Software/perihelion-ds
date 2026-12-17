@@ -1,0 +1,34 @@
+/* Shared table styling for the Foundations documentation pages. */
+
+.docsTable {
+    /* Size to content, even as a direct child of a flex column. */
+    align-self: flex-start;
+    border-collapse: collapse;
+    text-align: start;
+
+    & caption {
+        text-align: start;
+        color: var(--muted-text-color);
+    }
+
+    & th,
+    & td {
+        padding: var(--space-2) var(--space-3);
+        border-bottom: 1px solid var(--border-color);
+        text-align: start;
+        vertical-align: middle;
+    }
+
+    & thead th {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    /* Keep row-header token names on one line; column headers may wrap. */
+    & tbody th code {
+        white-space: nowrap;
+    }
+}
+
+.tableScroller {
+    overflow-x: auto;
+}

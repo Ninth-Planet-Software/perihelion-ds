@@ -14,9 +14,14 @@ This is the right approach for this project because components need tokens in tw
 tokens/
   primitive/color.json         ← raw palette: --color-<hue>-<step>
   brand/<name>.json            ← --brand-50 … --brand-950, pointing at one hue
-  global/                      ← theme-independent: --font-sans, --font-mono,
-                                 --letter-spacing-wide, --radius-none … --radius-full, --duration-base,
-                                 --space-1 … --space-10, --shadow-dialog
+  global/                      ← theme-independent:
+    font.json                    --font-sans, --font-mono
+    typography.json              --font-size-*, --font-weight-*, --line-height-*, --letter-spacing-*
+    typography-roles.json        --body-*, --heading-1-* … --heading-6-*
+    spacing.json                 --space-1 … --space-10
+    radius.json                  --radius-none … --radius-full
+    shadow.json                  --shadow-dialog
+    motion.json                  --duration-base
   semantic/light/color.json    ← themed roles, light values
   semantic/dark/color.json     ← same roles, dark values
 scripts/buildTokens.ts         ← build script
@@ -64,6 +69,73 @@ The accent roles use fixed steps of the brand scale:
 | `--on-accent-text-color` | `--color-gray-0` | `--color-gray-950` |
 
 Every text/background pair used by the semantic roles passes WCAG AA (4.5:1 for text, 3:1 for `--accent-border-color`) in both themes, for every brand. The **Foundations/Brand Themes** Storybook page shows each brand's scale and the contrast numbers, and its test fails if any brand drops below AA.
+
+### Typography
+
+Font sizes use a 1.2 (minor third) scale from 16px. There is no step below `--font-size-base` (1rem), because 16px is the minimum font size.
+
+**Font sizes**
+
+| Token | Value | Pixels |
+|---|---|---|
+| `--font-size-base` | 1rem | 16 |
+| `--font-size-md` | 1.2rem | 19.2 |
+| `--font-size-lg` | 1.4375rem | 23 |
+| `--font-size-xl` | 1.75rem | 28 |
+| `--font-size-2xl` | 2.0625rem | 33 |
+| `--font-size-3xl` | 2.5rem | 40 |
+| `--font-size-4xl` | 3rem | 48 |
+
+**Font weights**
+
+| Token | Value |
+|---|---|
+| `--font-weight-regular` | 400 |
+| `--font-weight-medium` | 500 |
+| `--font-weight-semibold` | 600 |
+| `--font-weight-bold` | 700 |
+
+**Line heights**
+
+| Token | Value |
+|---|---|
+| `--line-height-tight` | 1.15 |
+| `--line-height-snug` | 1.3 |
+| `--line-height-normal` | 1.5 |
+| `--line-height-relaxed` | 1.7 |
+
+**Letter spacing**
+
+| Token | Value |
+|---|---|
+| `--letter-spacing-tight` | -0.01em |
+| `--letter-spacing-normal` | 0em |
+| `--letter-spacing-wide` | 0.05em |
+| `--letter-spacing-wider` | 0.1em |
+
+**Role tokens** (`typography-roles.json`) set size, weight, line height and letter spacing for `body` and `heading-1` … `heading-6`. `global.css` applies them to `body` and `h1`–`h6`, so headings are styled everywhere without component CSS.
+
+Each column header is a token name: replace `{role}` with the row's role, for example `--heading-1-font-size`.
+
+| Role | Element | `--{role}-font-size` | `--{role}-font-weight` | `--{role}-line-height` | `--{role}-letter-spacing` |
+|---|---|---|---|---|---|
+| `body` | `body` | base | regular | normal | normal |
+| `heading-1` | `h1` | 2xl → 3xl (fluid) | bold | tight | tight |
+| `heading-2` | `h2` | xl → 2xl (fluid) | bold | tight | tight |
+| `heading-3` | `h3` | lg → xl (fluid) | semibold | snug | normal |
+| `heading-4` | `h4` | lg | semibold | snug | normal |
+| `heading-5` | `h5` | md | semibold | snug | normal |
+| `heading-6` | `h6` | md | semibold | snug | normal |
+
+**Fluid headings:** h1–h3 use `$type: "fluidFontSize"` with a `{ min, max }` value. A custom transform in `scripts/buildTokens.ts` turns that into `clamp()`, growing linearly from `min` on a 320px (20rem) viewport to `max` at 1024px (64rem):
+
+| Heading | 320px | 1024px+ |
+|---|---|---|
+| h1 | 2xl (33px) | 3xl (40px) |
+| h2 | xl (28px) | 2xl (33px) |
+| h3 | lg (23px) | xl (28px) |
+
+The `clamp()` includes a rem term, so it still scales with the user's browser font-size setting. The **Foundations/Typography** Storybook page shows every heading and scale step.
 
 ## Themes
 

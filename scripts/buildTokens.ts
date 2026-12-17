@@ -5,8 +5,10 @@
 // Layers (see CSS rules on custom property naming):
 // - tokens/primitive: raw palette, emitted as --color-<hue>-<step>.
 //   Never changes with the theme.
-// - tokens/global: theme-independent values (fonts, radius, motion),
-//   emitted as --font-sans, --radius-sm, --duration-base.
+// - tokens/global: theme-independent values (fonts, typography, spacing,
+//   radius, shadow, motion), emitted as --font-sans, --font-size-lg,
+//   --heading-1-font-size, --space-4, --radius-sm, --duration-base.
+//   Tokens of $type "fluidFontSize" ({ min, max }) become clamp() values.
 // - tokens/brand/<name>: the --brand-50 … --brand-950 scale, pointing at
 //   one palette hue. The default brand is on :root; others apply with
 //   data-brand="<name>" on <html>.
@@ -40,6 +42,41 @@ const brandFile = (brand: string) => path.join(tokensDir, `brand/${brand}.json`)
 
 export const defaultBrand = 'amber';
 
+// Fluid type: grows linearly from `min` on a 20rem (320px) viewport to `max`
+// at 64rem (1024px), clamped outside that range. The rem term keeps it
+// responsive to the user's font-size setting.
+const fluidMinViewportRem = 20;
+const fluidMaxViewportRem = 64;
+
+function remValue(value: string): number {
+  const match = /^(-?[\d.]+)rem$/.exec(String(value).trim());
+  if (!match) throw new Error(`Fluid font sizes need rem values, got "${value}"`);
+  return Number(match[1]);
+}
+
+function roundTo(value: number, places: number): number {
+  const factor = 10 ** places;
+  return Math.round(value * factor) / factor;
+}
+
+StyleDictionary.registerTransform({
+  name: 'fontSize/fluid',
+  type: 'value',
+  transitive: true,
+  filter: (token) => (token.$type ?? token.type) === 'fluidFontSize',
+  transform: (token) => {
+    const { min, max } = (token.$value ?? token.value) as { min: string; max: string };
+    const minRem = remValue(min);
+    const maxRem = remValue(max);
+    const slope = (maxRem - minRem) / (fluidMaxViewportRem - fluidMinViewportRem);
+    const interceptRem = minRem - slope * fluidMinViewportRem;
+    return `clamp(${minRem}rem, ${roundTo(interceptRem, 4)}rem + ${roundTo(slope * 100, 4)}vw, ${maxRem}rem)`;
+  },
+});
+
+const cssTransforms = [...StyleDictionary.hooks.transformGroups.css, 'fontSize/fluid'];
+const jsTransforms = [...StyleDictionary.hooks.transformGroups.js, 'fontSize/fluid'];
+
 StyleDictionary.registerFormat({
   name: 'css/dark-theme',
   format: async ({ dictionary, file }) => {
@@ -71,7 +108,7 @@ function lightConfig(log: LogConfig): Config {
     source: [primitiveSource, brandFile(defaultBrand), globalSource, themeSource('light')],
     platforms: {
       css: {
-        transformGroup: 'css',
+        transforms: cssTransforms,
         buildPath,
         files: [
           {
@@ -82,7 +119,7 @@ function lightConfig(log: LogConfig): Config {
         ],
       },
       js: {
-        transformGroup: 'js',
+        transforms: jsTransforms,
         buildPath,
         files: [
           { destination: 'tokens.js', format: 'javascript/es6' },
