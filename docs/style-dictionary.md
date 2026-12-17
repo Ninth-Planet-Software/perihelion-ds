@@ -15,7 +15,7 @@ tokens/
   primitive/color.json         ← raw palette: --color-<hue>-<step>
   brand/<name>.json            ← --brand-50 … --brand-950, pointing at one hue
   global/                      ← theme-independent: --font-sans, --font-mono,
-                                 --letter-spacing-wide, --radius-sm, --duration-base,
+                                 --letter-spacing-wide, --radius-none … --radius-full, --duration-base,
                                  --space-1 … --space-10, --shadow-dialog
   semantic/light/color.json    ← themed roles, light values
   semantic/dark/color.json     ← same roles, dark values
