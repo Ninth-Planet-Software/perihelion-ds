@@ -1,0 +1,25 @@
+.shadowsPage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding: var(--space-6);
+}
+
+.shadowsSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.shadowSample {
+    width: 6rem;
+    height: 3.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--surface-bg-color);
+    box-shadow: var(--sample-shadow);
+}
+
+/* Extra room so the larger shadows aren't clipped by the row. */
+.sampleCell {
+    padding-block: var(--space-4);
+}

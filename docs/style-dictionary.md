@@ -20,10 +20,11 @@ tokens/
     typography-roles.json        --body-*, --heading-1-* … --heading-6-*
     spacing.json                 --space-1 … --space-10
     radius.json                  --radius-none … --radius-full
-    shadow.json                  --shadow-dialog
+    shadow.json                  --shadow-none, --shadow-dialog (role)
     motion.json                  --duration-base
   semantic/light/color.json    ← themed roles, light values
   semantic/dark/color.json     ← same roles, dark values
+  semantic/<theme>/shadow.json ← --shadow-xs … --shadow-xl, themed
 scripts/buildTokens.ts         ← build script
 src/styles/generated/          ← build output, gitignored
   tokens.css                   ← primitives, default brand, globals + light roles on :root
@@ -57,7 +58,7 @@ Token files use the DTCG format (`$value`, `$type`, optional `$description`). Th
 
 ### Palette
 
-`tokens/primitive/color.json` has a neutral `gray` scale (0, 50–950), three brand hues (50–950): `amber`, `coral` and `indigo`, and translucent `black-alpha` steps (50, 70) for backdrops. `--overlay-bg-color` uses `black-alpha-50` in light and `black-alpha-70` in dark.
+`tokens/primitive/color.json` has a neutral `gray` scale (0, 50–950), three brand hues (50–950): `amber`, `coral` and `indigo`, and translucent `black-alpha` steps (8, 10, 12, 15, 20, 30, 40, 50, 60, 70 percent) for backdrops and shadows. `--overlay-bg-color` uses `black-alpha-50` in light and `black-alpha-70` in dark.
 
 The accent roles use fixed steps of the brand scale:
 
@@ -79,6 +80,25 @@ Every text/background pair used by the semantic roles passes WCAG AA (4.5:1 for 
 | `--table-row-alt-bg-color` | `--color-gray-50` | `--color-gray-950` |
 
 Header text uses `--heading-text-color`; rows use the body and muted text colours. All pass WCAG AA on every table background in both themes (lowest: muted text on the dark header, 4.97:1).
+
+### Shadows
+
+Shadows are themed: dark mode uses stronger colours so elevation stays visible on dark surfaces. There is no horizontal offset (light from above).
+
+| Token | Offset Y | Blur | Spread | Light colour | Dark colour | Use |
+|---|---|---|---|---|---|---|
+| `--shadow-none` | – | – | – | none | none | No shadow |
+| `--shadow-xs` | 0.0625rem | 0.125rem | 0 | `black-alpha-8` | `black-alpha-30` | Inputs, tags |
+| `--shadow-sm` | 0.125rem | 0.25rem | 0 | `black-alpha-10` | `black-alpha-40` | Cards at rest |
+| `--shadow-md` | 0.25rem | 0.5rem | -0.0625rem | `black-alpha-12` | `black-alpha-50` | Hovered cards, dropdowns |
+| `--shadow-lg` | 0.5rem | 1rem | -0.125rem | `black-alpha-15` | `black-alpha-50` | Popovers, sticky headers |
+| `--shadow-xl` | 0.75rem | 1.5rem | -0.25rem | `black-alpha-20` | `black-alpha-60` | Modals, dialogs |
+
+| Role | Points at | Used by |
+|---|---|---|
+| `--shadow-dialog` | `--shadow-xl` | Modal |
+
+The **Foundations/Shadows** Storybook page reads these values from the token JSON and shows a live sample for each.
 
 ### Typography
 
