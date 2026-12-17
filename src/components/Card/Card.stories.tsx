@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { Card } from './Card';
 
 const meta = {
@@ -25,6 +25,30 @@ export const Default: Story = {
   },
 };
 
+/** Dark theme tokens apply when data-theme="dark" is set on <html>. */
+export const DarkTheme: Story = {
+  ...Default,
+  globals: { theme: 'dark' },
+  play: async ({ canvas }) => {
+    const card = canvas.getByText('Card Title').closest('div')!;
+    // --surface-bg-color in dark = --color-gray-900 (#1c1c21)
+    await expect(getComputedStyle(card).backgroundColor).toBe('rgb(28, 28, 33)');
+    // --body-text-color in dark = --color-gray-100 (#ececee)
+    await expect(getComputedStyle(document.body).color).toBe('rgb(236, 236, 238)');
+  },
+};
+
+/** Light theme is the default when no theme is forced. */
+export const LightTheme: Story = {
+  ...Default,
+  globals: { theme: 'light' },
+  play: async ({ canvas }) => {
+    const card = canvas.getByText('Card Title').closest('div')!;
+    // --surface-bg-color in light = --color-gray-0 (#ffffff)
+    await expect(getComputedStyle(card).backgroundColor).toBe('rgb(255, 255, 255)');
+  },
+};
+
 export const WithIcon: Story = {
   args: {
     children: (
@@ -34,6 +58,26 @@ export const WithIcon: Story = {
         <Card.Content>Icon appears above the title.</Card.Content>
       </>
     ),
+  },
+  play: async ({ canvas }) => {
+    // Decorative icons are hidden from screen readers.
+    await expect(canvas.getByText('★')).toHaveAttribute('aria-hidden', 'true');
+    await expect(canvas.queryByRole('img')).toBeNull();
+  },
+};
+
+export const WithLabelledIcon: Story = {
+  args: {
+    children: (
+      <>
+        <Card.Icon label="Featured">★</Card.Icon>
+        <Card.Title>Card with Labelled Icon</Card.Title>
+        <Card.Content>The icon has an accessible name.</Card.Content>
+      </>
+    ),
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('img', { name: 'Featured' })).toBeVisible();
   },
 };
 
@@ -76,6 +120,18 @@ export const AsLink: Story = {
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', 'https://example.com');
     await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(link).toHaveAccessibleName(/opens in a new tab/i);
+
+    // Accent line along the top appears on keyboard focus (same rule as
+    // :hover; simulated pointer events can't trigger CSS :hover).
+    const accentLineOpacity = () => getComputedStyle(link, '::before').opacity;
+    await expect(accentLineOpacity()).toBe('0');
+    await userEvent.tab();
+    await expect(link).toHaveFocus();
+    await waitFor(() => expect(accentLineOpacity()).toBe('1'));
+    await userEvent.tab();
+    await waitFor(() => expect(accentLineOpacity()).toBe('0'));
   },
 };
 
@@ -90,5 +146,11 @@ export const FullComposition: Story = {
         <Card.Status>Published</Card.Status>
       </>
     ),
+  },
+  play: async ({ canvas }) => {
+    // size="medium" = 2rem
+    const icon = canvas.getByText('★');
+    await expect(getComputedStyle(icon).width).toBe('32px');
+    await expect(getComputedStyle(icon).height).toBe('32px');
   },
 };
