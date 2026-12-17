@@ -13,7 +13,7 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--overlay-bg-color);
 
     @media screen and (min-width: 800px) {
         --max-width: 50vw;
@@ -32,16 +32,18 @@
     --modal-min-width: 20rem;
     --modal-min-height: calc(var(--modal-min-width) * 3 / 4);
     box-sizing: border-box;
-    background-color: #fefefe;
+    position: relative;
+    background-color: var(--surface-bg-color);
     /* Flex column so the content area, not the title, takes any extra height. */
     display: flex;
     flex-direction: column;
     min-width: min(var(--modal-min-width), var(--max-width));
     min-height: var(--modal-min-height);
-    border-radius: 5px;
-    padding: 0.4rem;
+    gap: var(--space-4);
+    border-radius: var(--radius-sm);
+    padding: var(--space-6);
     z-index: calc(var(--elevation) + 1);
-    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-dialog);
     max-width: var(--max-width);
 }
 
@@ -56,7 +58,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    padding: 1rem;
 }
 
 .modal-actions {
@@ -66,14 +67,16 @@
 }
 
 .modal-close-container {
-    display: flex;
-    justify-content: flex-end;
+    /* Pinned in the corner so it doesn't take a row above the title. */
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
 }
 
 .modal-close-button {
     width: fit-content;
     background-color: transparent;
-    color: #000000;
+    color: inherit;
     display: flex;
     align-items: center;
     justify-content: center;

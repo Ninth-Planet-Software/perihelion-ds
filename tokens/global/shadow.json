@@ -1,0 +1,15 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "dialog": {
+      "$value": {
+        "color": "#0000004d",
+        "offsetX": "0.1875rem",
+        "offsetY": "0.1875rem",
+        "blur": "0.625rem",
+        "spread": "0rem"
+      },
+      "$description": "Raised surfaces that float above the page, such as modals."
+    }
+  }
+}

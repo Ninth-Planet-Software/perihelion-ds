@@ -16,7 +16,7 @@ tokens/
   brand/<name>.json            ← --brand-50 … --brand-950, pointing at one hue
   global/                      ← theme-independent: --font-sans, --font-mono,
                                  --letter-spacing-wide, --radius-sm, --duration-base,
-                                 --space-1 … --space-10
+                                 --space-1 … --space-10, --shadow-dialog
   semantic/light/color.json    ← themed roles, light values
   semantic/dark/color.json     ← same roles, dark values
 scripts/buildTokens.ts         ← build script
@@ -52,7 +52,7 @@ Token files use the DTCG format (`$value`, `$type`, optional `$description`). Th
 
 ### Palette
 
-`tokens/primitive/color.json` has a neutral `gray` scale (0, 50–950) and three brand hues (50–950): `amber`, `coral` and `indigo`.
+`tokens/primitive/color.json` has a neutral `gray` scale (0, 50–950), three brand hues (50–950): `amber`, `coral` and `indigo`, and translucent `black-alpha` steps (50, 70) for backdrops. `--overlay-bg-color` uses `black-alpha-50` in light and `black-alpha-70` in dark.
 
 The accent roles use fixed steps of the brand scale:
 

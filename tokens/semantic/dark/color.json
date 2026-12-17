@@ -56,5 +56,12 @@
       "$value": "{color.gray.950}",
       "$description": "Text on --accent-bg-color."
     }
+  },
+  "overlay": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.black-alpha.70}",
+      "$description": "Backdrop behind modals and dialogs."
+    }
   }
 }
