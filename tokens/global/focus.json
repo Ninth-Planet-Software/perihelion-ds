@@ -1,0 +1,13 @@
+{
+  "focus-ring": {
+    "$type": "dimension",
+    "width": {
+      "$value": "0.125rem",
+      "$description": "2px: the WCAG 2.4.13 minimum thickness."
+    },
+    "offset": {
+      "$value": "0.125rem",
+      "$description": "Gap between the element and its focus outline."
+    }
+  }
+}

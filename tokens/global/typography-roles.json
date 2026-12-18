@@ -21,10 +21,10 @@
     "font-size": {
       "$type": "fluidFontSize",
       "$value": {
-        "min": "{font-size.2xl}",
+        "min": "{font-size-mobile.3xl}",
         "max": "{font-size.3xl}"
       },
-      "$description": "Fluid: min size on a 20rem viewport, max at 64rem and wider."
+      "$description": "Fluid: --font-size-mobile-3xl on a 20rem viewport, growing to --font-size-3xl at 64rem and wider."
     },
     "font-weight": {
       "$type": "fontWeight",
@@ -43,10 +43,10 @@
     "font-size": {
       "$type": "fluidFontSize",
       "$value": {
-        "min": "{font-size.xl}",
+        "min": "{font-size-mobile.2xl}",
         "max": "{font-size.2xl}"
       },
-      "$description": "Fluid: min size on a 20rem viewport, max at 64rem and wider."
+      "$description": "Fluid: --font-size-mobile-2xl on a 20rem viewport, growing to --font-size-2xl at 64rem and wider."
     },
     "font-weight": {
       "$type": "fontWeight",
@@ -65,10 +65,10 @@
     "font-size": {
       "$type": "fluidFontSize",
       "$value": {
-        "min": "{font-size.lg}",
+        "min": "{font-size-mobile.xl}",
         "max": "{font-size.xl}"
       },
-      "$description": "Fluid: min size on a 20rem viewport, max at 64rem and wider."
+      "$description": "Fluid: --font-size-mobile-xl on a 20rem viewport, growing to --font-size-xl at 64rem and wider."
     },
     "font-weight": {
       "$type": "fontWeight",
@@ -85,8 +85,12 @@
   },
   "heading-4": {
     "font-size": {
-      "$type": "dimension",
-      "$value": "{font-size.lg}"
+      "$type": "fluidFontSize",
+      "$value": {
+        "min": "{font-size-mobile.lg}",
+        "max": "{font-size.lg}"
+      },
+      "$description": "Fluid: --font-size-mobile-lg on a 20rem viewport, growing to --font-size-lg at 64rem and wider."
     },
     "font-weight": {
       "$type": "fontWeight",
@@ -103,8 +107,12 @@
   },
   "heading-5": {
     "font-size": {
-      "$type": "dimension",
-      "$value": "{font-size.md}"
+      "$type": "fluidFontSize",
+      "$value": {
+        "min": "{font-size-mobile.md}",
+        "max": "{font-size.md}"
+      },
+      "$description": "Fluid: --font-size-mobile-md on a 20rem viewport, growing to --font-size-md at 64rem and wider."
     },
     "font-weight": {
       "$type": "fontWeight",
@@ -121,8 +129,12 @@
   },
   "heading-6": {
     "font-size": {
-      "$type": "dimension",
-      "$value": "{font-size.md}"
+      "$type": "fluidFontSize",
+      "$value": {
+        "min": "{font-size-mobile.md}",
+        "max": "{font-size.md}"
+      },
+      "$description": "Fluid: --font-size-mobile-md on a 20rem viewport, growing to --font-size-md at 64rem and wider."
     },
     "font-weight": {
       "$type": "fontWeight",

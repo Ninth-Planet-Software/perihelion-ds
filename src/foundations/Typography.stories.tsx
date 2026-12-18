@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import * as generatedTokens from '../styles/generated/tokens.js';
 import styles from './Typography.module.css';
+import pageStyles from './DocsPage.module.css';
 import tableStyles from './DocsTable.module.css';
 
 // Documents the type scale and the body/heading roles. Headings are styled
@@ -61,14 +62,15 @@ function TypeSample({ sampleProperties, children }: TypeSampleProps) {
 
 function Typography() {
   return (
-    <div className={styles.typographyPage}>
+    <div className={pageStyles.docsPage}>
       <h1>Typography</h1>
       <p>
-        Font sizes use a 1.2 (minor third) scale from 16px, the minimum size. Headings are styled globally from the
-        role tokens. h1–h3 grow fluidly from one step smaller on a 320px screen to full size at 1024px.
+        Font sizes use a 1.2 (minor third) scale from 16px, the minimum size. Small screens use a gentler 1.125 (major
+        second) scale with the same step names. Headings are styled globally from the role tokens, and every heading
+        grows fluidly from its small-screen size on a 320px screen to full size at 1024px.
       </p>
 
-      <section className={styles.typographySection} aria-labelledby="type-roles-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="type-roles-heading">
         <h2 id="type-roles-heading">Type roles</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
@@ -128,15 +130,23 @@ function Typography() {
         </div>
       </section>
 
-      <section className={styles.typographySection} aria-labelledby="font-size-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="font-size-heading">
         <h2 id="font-size-heading">Font sizes</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Font size scale</caption>
+            <caption className="visually-hidden">
+              Font size scales. Each token column header is a token name; replace {'{step}'} with the row's step.
+            </caption>
             <thead>
               <tr>
-                <th scope="col">Token</th>
-                <th scope="col">Value</th>
+                <th scope="col">Step</th>
+                <th scope="col">
+                  <code>--font-size-{'{step}'}</code>
+                </th>
+                <th scope="col">Pixels</th>
+                <th scope="col">
+                  <code>--font-size-mobile-{'{step}'}</code>
+                </th>
                 <th scope="col">Pixels</th>
                 <th scope="col">Sample</th>
               </tr>
@@ -145,10 +155,12 @@ function Typography() {
               {fontSizeSteps.map((step) => (
                 <tr key={step}>
                   <th scope="row">
-                    <code>--font-size-{step}</code>
+                    <code>{step}</code>
                   </th>
                   <td>{tokenValue(`font-size-${step}`)}</td>
                   <td>{remToPixels(tokenValue(`font-size-${step}`))}</td>
+                  <td>{tokenValue(`font-size-mobile-${step}`)}</td>
+                  <td>{remToPixels(tokenValue(`font-size-mobile-${step}`))}</td>
                   <td>
                     <TypeSample sampleProperties={{ '--sample-font-size': `var(--font-size-${step})` }}>
                       Perihelion
@@ -161,7 +173,7 @@ function Typography() {
         </div>
       </section>
 
-      <section className={styles.typographySection} aria-labelledby="font-weight-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="font-weight-heading">
         <h2 id="font-weight-heading">Font weights</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Font weight tokens</caption>
@@ -190,7 +202,7 @@ function Typography() {
         </table>
       </section>
 
-      <section className={styles.typographySection} aria-labelledby="line-height-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="line-height-heading">
         <h2 id="line-height-heading">Line heights</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Line height tokens</caption>
@@ -213,7 +225,7 @@ function Typography() {
         </table>
       </section>
 
-      <section className={styles.typographySection} aria-labelledby="letter-spacing-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="letter-spacing-heading">
         <h2 id="letter-spacing-heading">Letter spacing</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Letter spacing tokens</caption>

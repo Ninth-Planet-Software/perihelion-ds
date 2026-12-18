@@ -1,47 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import * as generatedTokens from '../styles/generated/tokens.js';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import styles from './BrandThemes.module.css';
+import pageStyles from './DocsPage.module.css';
 import tableStyles from './DocsTable.module.css';
+import { brandThemes, contrastRatio, contrastResult, paletteHex } from './tokenUtils';
 
 // Documents the brand themes: each brand's scale and the contrast of the
 // accent roles built from it. Add a brand here when adding tokens/brand/<name>.json.
 
-const tokenValues = generatedTokens as unknown as Record<string, string>;
 const scaleSteps = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
-
-interface BrandTheme {
-  hue: string;
-  name: string;
-  description: string;
-  attribute: string;
-}
-
-const brandThemes: BrandTheme[] = [
-  { hue: 'amber', name: 'Solar Amber', description: 'Warm orange-gold. Default.', attribute: 'none (default)' },
-  { hue: 'coral', name: 'Corona Coral', description: 'Red-orange, like a solar flare.', attribute: 'data-brand="coral"' },
-  { hue: 'indigo', name: 'Deep Indigo', description: 'Cool blue-violet.', attribute: 'data-brand="indigo"' },
-];
-
-function tokenHex(hue: string, step: string): string {
-  return tokenValues[`Color${hue[0].toUpperCase()}${hue.slice(1)}${step}`];
-}
-
-function relativeLuminance(hex: string): number {
-  const [red, green, blue] = [1, 3, 5]
-    .map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255)
-    .map((channel) => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-}
-
-function contrastRatio(foregroundHex: string, backgroundHex: string): number {
-  const [lighter, darker] = [relativeLuminance(foregroundHex), relativeLuminance(backgroundHex)].sort(
-    (first, second) => second - first,
-  );
-  return (lighter + 0.05) / (darker + 0.05);
-}
 
 interface ContrastRole {
   role: string;
@@ -53,17 +22,17 @@ interface ContrastRole {
 // Mirrors tokens/semantic/{light,dark}/color.json: accent text/bg use brand
 // 700 (light) and 300 (dark); borders use 600 and 400; cards sit on gray 0 / 900.
 const contrastRoles: ContrastRole[] = [
-  { role: 'Accent text on card', theme: 'Light', minimum: 4.5, ratioFor: (hue) => contrastRatio(tokenHex(hue, '700'), tokenHex('gray', '0')) },
-  { role: 'Accent border on card', theme: 'Light', minimum: 3, ratioFor: (hue) => contrastRatio(tokenHex(hue, '600'), tokenHex('gray', '0')) },
-  { role: 'Text on accent background', theme: 'Light', minimum: 4.5, ratioFor: (hue) => contrastRatio(tokenHex('gray', '0'), tokenHex(hue, '700')) },
-  { role: 'Accent text on card', theme: 'Dark', minimum: 4.5, ratioFor: (hue) => contrastRatio(tokenHex(hue, '300'), tokenHex('gray', '900')) },
-  { role: 'Accent border on card', theme: 'Dark', minimum: 3, ratioFor: (hue) => contrastRatio(tokenHex(hue, '400'), tokenHex('gray', '900')) },
-  { role: 'Text on accent background', theme: 'Dark', minimum: 4.5, ratioFor: (hue) => contrastRatio(tokenHex('gray', '950'), tokenHex(hue, '300')) },
+  { role: 'Accent text on card', theme: 'Light', minimum: 4.5, ratioFor: (hue) => contrastRatio(paletteHex(hue, '700'), paletteHex('gray', '0')) },
+  { role: 'Accent border on card', theme: 'Light', minimum: 3, ratioFor: (hue) => contrastRatio(paletteHex(hue, '600'), paletteHex('gray', '0')) },
+  { role: 'Text on accent background', theme: 'Light', minimum: 4.5, ratioFor: (hue) => contrastRatio(paletteHex('gray', '0'), paletteHex(hue, '700')) },
+  { role: 'Accent text on card', theme: 'Dark', minimum: 4.5, ratioFor: (hue) => contrastRatio(paletteHex(hue, '300'), paletteHex('gray', '900')) },
+  { role: 'Accent border on card', theme: 'Dark', minimum: 3, ratioFor: (hue) => contrastRatio(paletteHex(hue, '400'), paletteHex('gray', '900')) },
+  { role: 'Text on accent background', theme: 'Dark', minimum: 4.5, ratioFor: (hue) => contrastRatio(paletteHex('gray', '950'), paletteHex(hue, '300')) },
 ];
 
 function BrandThemes() {
   return (
-    <div className={styles.brandThemesPage}>
+    <div className={pageStyles.docsPage}>
       <h1>Brand themes</h1>
       <p>
         Set <code>data-brand</code> on <code>&lt;html&gt;</code> to switch brand. It works with either colour theme. Use
@@ -84,7 +53,7 @@ function BrandThemes() {
         </div>
       </section>
 
-      <section className={styles.brandSection} aria-labelledby="brands-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="brands-heading">
         <h2 id="brands-heading">Brands</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Available brands</caption>
@@ -113,7 +82,7 @@ function BrandThemes() {
         </table>
       </section>
 
-      <section className={styles.brandSection} aria-labelledby="scales-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="scales-heading">
         <h2 id="scales-heading">Brand scales</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
@@ -136,13 +105,13 @@ function BrandThemes() {
                   </th>
                   {brandThemes.map((brand) => (
                     <td key={brand.hue}>
-                      <span className={styles.swatchCell}>
+                      <span className={tableStyles.swatchCell}>
                         <span
-                          className={styles.swatchColor}
+                          className={tableStyles.swatchColor}
                           style={{ '--swatch-color': `var(--color-${brand.hue}-${step})` } as React.CSSProperties}
                           aria-hidden="true"
                         />
-                        <code>{tokenHex(brand.hue, step)}</code>
+                        <code>{paletteHex(brand.hue, step)}</code>
                       </span>
                     </td>
                   ))}
@@ -153,7 +122,7 @@ function BrandThemes() {
         </div>
       </section>
 
-      <section className={styles.brandSection} aria-labelledby="contrast-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="contrast-heading">
         <h2 id="contrast-heading">Accent contrast (WCAG AA)</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
@@ -180,7 +149,7 @@ function BrandThemes() {
                     const ratio = contrastRole.ratioFor(brand.hue);
                     return (
                       <td key={brand.hue}>
-                        {ratio.toFixed(2)}:1 {ratio >= contrastRole.minimum ? 'Pass' : 'Fail'}
+                        {contrastResult(ratio, contrastRole.minimum)}
                       </td>
                     );
                   })}

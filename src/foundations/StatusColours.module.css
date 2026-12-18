@@ -1,0 +1,21 @@
+.statusSamples {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 40rem;
+}
+
+/* Each sample sets --status-sample-* inline to one status's tokens. */
+.statusSample {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--status-sample-border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--status-sample-bg-color);
+    color: var(--status-sample-text-color);
+}
+
+.statusSampleName {
+    font-weight: var(--font-weight-semibold);
+}
