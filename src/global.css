@@ -129,6 +129,13 @@ textarea {
     font: inherit;
 }
 
+/* One keyboard focus style for everything. :focus-visible leaves mouse clicks
+   without a ring. The offset keeps the ring off the element's own background. */
+:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+}
+
 @media (prefers-reduced-motion: reduce) {
     :root {
         --duration-base: 0s;

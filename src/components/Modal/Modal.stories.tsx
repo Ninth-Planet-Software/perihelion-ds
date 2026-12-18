@@ -88,6 +88,86 @@ export const Interactive: Story = {
   },
 };
 
+/** A title long enough to wrap onto two lines at desktop width. */
+export const LongTitle: Story = {
+  render: ({ isOpen, onRequestClose }) => (
+    <Modal isOpen={isOpen} onRequestClose={onRequestClose}>
+      <Modal.Title>Permanently delete all archived projects and their deploy history?</Modal.Title>
+      <Modal.Content>
+        <p>This removes 12 archived projects and every deploy log they contain. It can't be undone.</p>
+      </Modal.Content>
+      <Modal.Actions>
+        <Button onClick={onRequestClose}>Cancel</Button>
+        <Button.Primary onClick={() => {}}>Delete projects</Button.Primary>
+      </Modal.Actions>
+    </Modal>
+  ),
+  play: async ({ canvas }) => {
+    const title = canvas.getByRole('heading', { name: /permanently delete all archived projects/i });
+    await expect(title).toBeVisible();
+
+    // The title wraps rather than overflowing or stretching the dialog.
+    const titleStyles = getComputedStyle(title);
+    const lineCount = Math.round(title.getBoundingClientRect().height / parseFloat(titleStyles.lineHeight));
+    await expect(lineCount).toBeGreaterThanOrEqual(2);
+    await expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth);
+
+    // A full line of title text can't reach the close button. Checks the
+    // title's text area (inside its padding), not where this copy happens to
+    // break, so it holds at any viewport width.
+    const closeBox = canvas.getByRole('button', { name: /close modal/i }).getBoundingClientRect();
+    const titleBox = title.getBoundingClientRect();
+    const textAreaRight = titleBox.right - parseFloat(titleStyles.paddingRight);
+    const sharesRowWithCloseButton = titleBox.top < closeBox.bottom && titleBox.bottom > closeBox.top;
+    await expect(sharesRowWithCloseButton).toBe(true);
+    await expect(textAreaRight).toBeLessThanOrEqual(closeBox.left);
+  },
+};
+
+/** The long-title modal at desktop width: action buttons sit side by side. */
+export const LongTitleActionsInRow: Story = {
+  ...LongTitle,
+  tags: ['!dev'],
+  play: async ({ canvas }) => {
+    const cancelBox = canvas.getByRole('button', { name: 'Cancel' }).getBoundingClientRect();
+    const deleteBox = canvas.getByRole('button', { name: 'Delete projects' }).getBoundingClientRect();
+    await expect(cancelBox.top).toBeCloseTo(deleteBox.top, 0);
+    await expect(cancelBox.right).toBeLessThan(deleteBox.left);
+  },
+};
+
+/** Each action button's text sits on one line. */
+async function expectSingleLineButtons(buttons: HTMLElement[]) {
+  for (const button of buttons) {
+    const buttonStyles = getComputedStyle(button);
+    const textHeight =
+      button.clientHeight - parseFloat(buttonStyles.paddingTop) - parseFloat(buttonStyles.paddingBottom);
+    await expect(Math.round(textHeight / parseFloat(buttonStyles.lineHeight))).toBe(1);
+  }
+}
+
+/** The long-title modal on a 320px phone: action buttons stack and fill the width. */
+export const SmallScreen: Story = {
+  ...LongTitle,
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async (context) => {
+    await LongTitle.play?.(context);
+    const { canvas } = context;
+    const cancelButton = canvas.getByRole('button', { name: 'Cancel' });
+    const deleteButton = canvas.getByRole('button', { name: 'Delete projects' });
+    const actionsBox = cancelButton.parentElement!.getBoundingClientRect();
+
+    // Stacked in DOM order, so the visual order matches the tab order.
+    await expect(cancelButton.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      deleteButton.getBoundingClientRect().top,
+    );
+    for (const button of [cancelButton, deleteButton]) {
+      await expect(button.getBoundingClientRect().width).toBeCloseTo(actionsBox.width, 0);
+    }
+    await expectSingleLineButtons([cancelButton, deleteButton]);
+  },
+};
+
 /** Realistic copy and design-system buttons. */
 const handleArchive = fn();
 

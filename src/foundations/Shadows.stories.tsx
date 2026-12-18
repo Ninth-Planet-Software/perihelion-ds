@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import lightShadowTokens from '../../tokens/semantic/light/shadow.json';
 import darkShadowTokens from '../../tokens/semantic/dark/shadow.json';
 import styles from './Shadows.module.css';
+import pageStyles from './DocsPage.module.css';
 import tableStyles from './DocsTable.module.css';
 
 // Documents the shadow scale. Values are read from the token JSON so this
@@ -35,14 +36,14 @@ function describeColor(reference: string): string {
 
 function Shadows() {
   return (
-    <div className={styles.shadowsPage}>
+    <div className={pageStyles.docsPage}>
       <h1>Shadows</h1>
       <p>
         Shadows are themed: dark mode uses stronger colours so elevation stays visible on dark surfaces. Light comes
         from above, so there is no horizontal offset. Samples follow the Theme toolbar menu.
       </p>
 
-      <section className={styles.shadowsSection} aria-labelledby="shadow-scale-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="shadow-scale-heading">
         <h2 id="shadow-scale-heading">Shadow scale</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
@@ -112,7 +113,7 @@ function Shadows() {
         </div>
       </section>
 
-      <section className={styles.shadowsSection} aria-labelledby="shadow-roles-heading">
+      <section className={pageStyles.docsSection} aria-labelledby="shadow-roles-heading">
         <h2 id="shadow-roles-heading">Shadow roles</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Shadow role tokens</caption>
