@@ -1,0 +1,18 @@
+{
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Reference values. CSS custom properties don't work inside @media, so media queries use these values literally: @media (min-width: 481px).",
+    "tablet": {
+      "$value": "481px",
+      "$description": "Tablet and up."
+    },
+    "desktop": {
+      "$value": "769px",
+      "$description": "Desktop and up."
+    },
+    "wide": {
+      "$value": "1024px",
+      "$description": "Layouts switch from one column to several."
+    }
+  }
+}

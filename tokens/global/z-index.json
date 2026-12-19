@@ -1,0 +1,42 @@
+{
+  "z-index": {
+    "$type": "number",
+    "$description": "Stacking order for layers. Gaps of 100 leave room between layers without renumbering.",
+    "base": {
+      "$value": 0,
+      "$description": "Normal document flow."
+    },
+    "raised": {
+      "$value": 1,
+      "$description": "Lifted above siblings, such as a hovered card."
+    },
+    "dropdown": {
+      "$value": 1000,
+      "$description": "Menus and select lists."
+    },
+    "sticky": {
+      "$value": 1100,
+      "$description": "Sticky headers and toolbars."
+    },
+    "overlay": {
+      "$value": 1200,
+      "$description": "Backdrops for drawers and sheets."
+    },
+    "modal": {
+      "$value": 1300,
+      "$description": "Modal dialogs, including their own backdrop."
+    },
+    "popover": {
+      "$value": 1400,
+      "$description": "Popovers that can open from inside a modal."
+    },
+    "toast": {
+      "$value": 1500,
+      "$description": "Notifications above everything else the user works in."
+    },
+    "tooltip": {
+      "$value": 1600,
+      "$description": "Tooltips, always on top."
+    }
+  }
+}

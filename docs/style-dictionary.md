@@ -21,8 +21,12 @@ tokens/
     spacing.json                 --space-1 … --space-10
     radius.json                  --radius-none … --radius-full
     shadow.json                  --shadow-none, --shadow-dialog (role)
-    motion.json                  --duration-base
+    motion.json                  --duration-*, --easing-*
     focus.json                   --focus-ring-width, --focus-ring-offset
+    border.json                  --border-width-thin, --border-width-thick
+    size.json                    --icon-size-*, --control-height-*, --container-width-*
+    breakpoint.json              --breakpoint-tablet, -desktop, -wide (reference values)
+    z-index.json                 --z-index-base … --z-index-tooltip
   semantic/light/color.json    ← themed roles, light values
   semantic/dark/color.json     ← same roles, dark values
   semantic/<theme>/shadow.json ← --shadow-xs … --shadow-xl, themed
@@ -40,7 +44,7 @@ src/global.css                 ← imports the CSS files, sets body colours
 Token names follow the custom-property naming rules:
 
 - **Primitive** (`tokens/primitive/`): literal palette values named by hue and step, e.g. `--color-gray-800`. These never change with the theme.
-- **Global** (`tokens/global/`): theme-independent values such as font stacks, spacing, radius and motion durations. The spacing scale is numbered in 0.25rem steps (`--space-4` = 1rem); use it for padding, margins and gaps. Components may use these directly. `global.css` sets `--duration-base` to `0s` under `prefers-reduced-motion: reduce`.
+- **Global** (`tokens/global/`): theme-independent values such as font stacks, spacing, radius and motion durations. The spacing scale is numbered in 0.25rem steps (`--space-4` = 1rem); use it for padding, margins and gaps. Components may use these directly. `global.css` sets every `--duration-*` to `0s` under `prefers-reduced-motion: reduce`.
 - **Brand** (`tokens/brand/<name>.json`): the `--brand-50` … `--brand-950` scale, each step pointing at the same step of one palette hue. Brand themes remap this scale (see below).
 - **Semantic** (`tokens/semantic/<theme>/`): named for what they style, as `--<context>-<property>`, e.g. `--page-bg-color`, `--body-text-color`. They reference primitives or the brand scale. Each theme defines the same names with different references.
 
@@ -153,6 +157,64 @@ Shadows are themed: dark mode uses stronger colours so elevation stays visible o
 | `--shadow-dialog` | `--shadow-xl` | Modal |
 
 The **Foundations/Shadows** Storybook page reads these values from the token JSON and shows a live sample for each.
+
+### Motion
+
+| Token | Value | Use |
+|---|---|---|
+| `--duration-fast` | 100ms | Small changes: colour, opacity |
+| `--duration-base` | 150ms | Default for hover and focus feedback |
+| `--duration-slow` | 250ms | Elements entering or leaving: dropdowns, toasts |
+| `--duration-slower` | 400ms | Large movements: drawers, page-level transitions |
+
+| Token | Value | Use |
+|---|---|---|
+| `--easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default: things that change in place |
+| `--easing-enter` | `cubic-bezier(0, 0, 0, 1)` | Decelerate: things arriving on screen |
+| `--easing-exit` | `cubic-bezier(0.3, 0, 1, 1)` | Accelerate: things leaving the screen |
+| `--easing-linear` | `cubic-bezier(0, 0, 1, 1)` | Constant speed: progress and spinners |
+
+Durations are written in ms in the JSON; the CSS output uses seconds (`0.15s`). Under `prefers-reduced-motion: reduce`, `global.css` sets every duration to `0s`. The **Foundations/Motion** page plays each duration and curve side by side.
+
+### Layout and sizing
+
+| Token | Value | Use |
+|---|---|---|
+| `--border-width-thin` | 1px | Default borders and dividers |
+| `--border-width-thick` | 0.125rem (2px) | Emphasis; `--focus-ring-width` points here |
+
+| Token | sm | md | lg | xl |
+|---|---|---|---|---|
+| `--icon-size-*` | 1rem (16px) | 1.5rem (24px) | 2rem (32px) | 3rem (48px) |
+| `--control-height-*` | 2rem (32px) | 2.75rem (44px) | 3rem (48px) | – |
+| `--container-width-*` | 40rem (640px) | 48rem (768px) | 64rem (1024px) | 80rem (1280px) |
+
+- `--control-height-md` (44px) is Button's minimum height: the WCAG 2.5.5 enhanced target size. `sm` (32px) still meets the 24px WCAG 2.5.8 minimum.
+- Modal is as wide as its content needs, up to `--container-width-sm`, with at least `--space-4` clear of each screen edge.
+
+**Breakpoints** are reference values. CSS custom properties don't work inside `@media`, so media queries write the value itself (mobile-first, `min-width`), with a comment naming the token:
+
+| Token | Value | Media query |
+|---|---|---|
+| `--breakpoint-tablet` | 481px | `@media (min-width: 481px)` |
+| `--breakpoint-desktop` | 769px | `@media (min-width: 769px)` |
+| `--breakpoint-wide` | 1024px | `@media (min-width: 1024px)` |
+
+**Stacking order:**
+
+| Token | Value | Use |
+|---|---|---|
+| `--z-index-base` | 0 | Normal document flow |
+| `--z-index-raised` | 1 | Lifted above siblings |
+| `--z-index-dropdown` | 1000 | Menus and select lists |
+| `--z-index-sticky` | 1100 | Sticky headers and toolbars |
+| `--z-index-overlay` | 1200 | Backdrops for drawers and sheets |
+| `--z-index-modal` | 1300 | Modal dialogs, including their own backdrop |
+| `--z-index-popover` | 1400 | Popovers that can open from inside a modal |
+| `--z-index-toast` | 1500 | Notifications |
+| `--z-index-tooltip` | 1600 | Tooltips, always on top |
+
+The **Foundations/Layout and Sizing** page shows every value, with samples.
 
 ### Typography
 

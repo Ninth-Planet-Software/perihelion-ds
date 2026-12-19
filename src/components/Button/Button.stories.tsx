@@ -15,6 +15,8 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: /button/i });
     await expect(button).toBeVisible();
+    // At least --control-height-md (44px): the WCAG 2.5.5 enhanced target size.
+    await expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
   },
 };
 

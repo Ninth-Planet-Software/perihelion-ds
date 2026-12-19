@@ -1,0 +1,57 @@
+{
+  "icon-size": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "1rem",
+      "$description": "16px: inline with body text."
+    },
+    "md": {
+      "$value": "1.5rem",
+      "$description": "24px: default icon size."
+    },
+    "lg": {
+      "$value": "2rem",
+      "$description": "32px: emphasis, such as feature icons."
+    },
+    "xl": {
+      "$value": "3rem",
+      "$description": "48px: illustrations and empty states."
+    }
+  },
+  "control-height": {
+    "$type": "dimension",
+    "$description": "Minimum heights for buttons and inputs.",
+    "sm": {
+      "$value": "2rem",
+      "$description": "32px: compact controls. Meets the 24px WCAG 2.5.8 minimum target size."
+    },
+    "md": {
+      "$value": "2.75rem",
+      "$description": "44px: default. Meets the 44px WCAG 2.5.5 enhanced target size."
+    },
+    "lg": {
+      "$value": "3rem",
+      "$description": "48px: prominent controls."
+    }
+  },
+  "container-width": {
+    "$type": "dimension",
+    "$description": "Maximum widths for content containers and dialogs.",
+    "sm": {
+      "$value": "40rem",
+      "$description": "640px: dialogs, narrow forms."
+    },
+    "md": {
+      "$value": "48rem",
+      "$description": "768px: reading width for articles."
+    },
+    "lg": {
+      "$value": "64rem",
+      "$description": "1024px: standard page content."
+    },
+    "xl": {
+      "$value": "80rem",
+      "$description": "1280px: wide dashboards."
+    }
+  }
+}
