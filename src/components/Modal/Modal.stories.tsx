@@ -133,6 +133,11 @@ export const LongTitleActionsInRow: Story = {
     const deleteBox = canvas.getByRole('button', { name: 'Delete projects' }).getBoundingClientRect();
     await expect(cancelBox.top).toBeCloseTo(deleteBox.top, 0);
     await expect(cancelBox.right).toBeLessThan(deleteBox.left);
+
+    // The dialog stops at --container-width-sm (40rem, 640px).
+    // Modal has no dialog role yet, so find the dialog box through its title.
+    const dialogBox = canvas.getByRole('heading', { level: 2 }).closest('section')!.getBoundingClientRect();
+    await expect(dialogBox.width).toBeLessThanOrEqual(640);
   },
 };
 
@@ -165,6 +170,12 @@ export const SmallScreen: Story = {
       await expect(button.getBoundingClientRect().width).toBeCloseTo(actionsBox.width, 0);
     }
     await expectSingleLineButtons([cancelButton, deleteButton]);
+
+    // The dialog keeps at least --space-4 (16px) clear of each screen edge.
+    // Modal has no dialog role yet, so find the dialog box through its title.
+    const dialogBox = canvas.getByRole('heading', { level: 2 }).closest('section')!.getBoundingClientRect();
+    await expect(dialogBox.left).toBeGreaterThanOrEqual(16);
+    await expect(window.innerWidth - dialogBox.right).toBeGreaterThanOrEqual(16);
   },
 };
 

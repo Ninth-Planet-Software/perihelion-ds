@@ -1,6 +1,4 @@
 .modal-wrapper {
-    --elevation: 100;
-    --max-width: 90vw;
     position: fixed;
     top: 0;
     right: 0;
@@ -9,42 +7,41 @@
     display: flex;
     width: 100%;
     height: 100%;
-    z-index: var(--elevation);
+    z-index: var(--z-index-modal);
     align-items: center;
     justify-content: center;
     flex-direction: column;
     background-color: var(--overlay-bg-color);
-
-    @media screen and (min-width: 800px) {
-        --max-width: 50vw;
-    }
 }
 
 .modal-overlay {
     position: absolute;
     width: 100%;
     height: 100%;
-    z-index: calc(var(--elevation) - 1);
+    /* The wrapper is the stacking context, so these only order its children. */
+    z-index: var(--z-index-base);
 }
 
 .modal-dialog {
     /* Minimum size is 4:3 (20rem x 15rem); content can make it larger. */
     --modal-min-width: 20rem;
     --modal-min-height: calc(var(--modal-min-width) * 3 / 4);
+    /* Up to the small container width, keeping a gap at the screen edges. */
+    --modal-max-width: min(100% - var(--space-4) * 2, var(--container-width-sm));
     box-sizing: border-box;
     position: relative;
     background-color: var(--surface-bg-color);
     /* Flex column so the content area, not the title, takes any extra height. */
     display: flex;
     flex-direction: column;
-    min-width: min(var(--modal-min-width), var(--max-width));
+    min-width: min(var(--modal-min-width), var(--modal-max-width));
     min-height: var(--modal-min-height);
     gap: var(--space-4);
     border-radius: var(--radius-sm);
     padding: var(--space-6);
-    z-index: calc(var(--elevation) + 1);
+    z-index: var(--z-index-raised);
     box-shadow: var(--shadow-dialog);
-    max-width: var(--max-width);
+    max-width: var(--modal-max-width);
 }
 
 .modal-title {
@@ -74,6 +71,7 @@
     justify-content: space-between;
     gap: var(--space-3);
 
+    /* --breakpoint-tablet */
     @media (min-width: 481px) {
         --modal-actions-direction: row;
     }

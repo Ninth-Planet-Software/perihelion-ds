@@ -2,7 +2,7 @@
   "focus-ring": {
     "$type": "dimension",
     "width": {
-      "$value": "0.125rem",
+      "$value": "{border-width.thick}",
       "$description": "2px: the WCAG 2.4.13 minimum thickness."
     },
     "offset": {

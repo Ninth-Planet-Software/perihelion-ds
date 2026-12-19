@@ -1,6 +1,61 @@
 {
   "duration": {
     "$type": "duration",
-    "base": { "$value": "150ms" }
+    "$description": "global.css sets every duration to 0s under prefers-reduced-motion: reduce.",
+    "fast": {
+      "$value": "100ms",
+      "$description": "Small changes: colour, opacity."
+    },
+    "base": {
+      "$value": "150ms",
+      "$description": "Default for hover and focus feedback."
+    },
+    "slow": {
+      "$value": "250ms",
+      "$description": "Elements entering or leaving: dropdowns, toasts."
+    },
+    "slower": {
+      "$value": "400ms",
+      "$description": "Large movements: drawers, page-level transitions."
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": {
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$description": "Default: things that change in place."
+    },
+    "enter": {
+      "$value": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "$description": "Decelerate: things arriving on screen."
+    },
+    "exit": {
+      "$value": [
+        0.3,
+        0,
+        1,
+        1
+      ],
+      "$description": "Accelerate: things leaving the screen."
+    },
+    "linear": {
+      "$value": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "$description": "Constant speed: progress and spinners."
+    }
   }
 }

@@ -3,7 +3,7 @@
     font-family: var(--font-mono);
     color: var(--accent-text-color);
     text-transform: uppercase;
-    border: 1px solid var(--accent-border-color);
+    border: var(--border-width-thin) solid var(--accent-border-color);
     border-radius: var(--radius-sm);
     padding: var(--space-1) var(--space-2);
     align-self: flex-start;

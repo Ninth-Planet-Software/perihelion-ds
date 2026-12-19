@@ -1,0 +1,23 @@
+/* Samples set --layout-sample-size inline from the token being shown. */
+.borderSample {
+    display: block;
+    width: 6rem;
+    height: var(--layout-sample-size);
+    background-color: var(--body-text-color);
+}
+
+.sizeSample {
+    display: block;
+    width: var(--layout-sample-size);
+    height: var(--layout-sample-size);
+    border-radius: var(--radius-xs);
+    background-color: var(--accent-bg-color);
+}
+
+.controlSample {
+    display: block;
+    width: 6rem;
+    height: var(--layout-sample-size);
+    border: var(--border-width-thin) solid var(--body-text-color);
+    border-radius: var(--radius-sm);
+}

@@ -1,0 +1,13 @@
+{
+  "border-width": {
+    "$type": "dimension",
+    "thin": {
+      "$value": "1px",
+      "$description": "Default for borders and dividers. Stays 1px at any zoom."
+    },
+    "thick": {
+      "$value": "0.125rem",
+      "$description": "2px: emphasis and focus rings."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+.motionControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* A dot that slides along a track when the samples play. Each sample sets
+   --motion-sample-duration and --motion-sample-easing inline. */
+.motionTrack {
+    display: block;
+    position: relative;
+    width: 12rem;
+    height: var(--icon-size-sm);
+    border-radius: var(--radius-full);
+    background-color: var(--table-header-bg-color);
+}
+
+.motionDot {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--icon-size-sm);
+    border-radius: var(--radius-full);
+    background-color: var(--accent-bg-color);
+    transition: transform var(--motion-sample-duration) var(--motion-sample-easing);
+
+    &.motionDotPlaying {
+        transform: translateX(calc(12rem - var(--icon-size-sm)));
+    }
+}
