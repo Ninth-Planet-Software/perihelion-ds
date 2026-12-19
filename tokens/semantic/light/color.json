@@ -48,6 +48,16 @@
     "bg-color": {
       "$type": "color",
       "$value": "{brand.700}"
+    },
+    "bg-hover-color": {
+      "$type": "color",
+      "$value": "{brand.800}",
+      "$description": "Hovered accent (primary) background."
+    },
+    "bg-active-color": {
+      "$type": "color",
+      "$value": "{brand.900}",
+      "$description": "Pressed accent (primary) background."
     }
   },
   "on-accent": {
@@ -148,6 +158,47 @@
       "$type": "color",
       "$value": "{brand.700}",
       "$description": "Keyboard focus outline. Follows the brand."
+    }
+  },
+  "neutral": {
+    "bg-hover-color": {
+      "$type": "color",
+      "$value": "{color.gray.100}",
+      "$description": "Hovered background for neutral controls, such as the default button."
+    },
+    "bg-active-color": {
+      "$type": "color",
+      "$value": "{color.gray.200}",
+      "$description": "Pressed background for neutral controls."
+    }
+  },
+  "link": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{brand.700}",
+      "$description": "Links. Keep the underline: colour alone doesn't set links apart from body text."
+    },
+    "text-hover-color": {
+      "$type": "color",
+      "$value": "{brand.800}",
+      "$description": "Hovered links."
+    }
+  },
+  "disabled": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.gray.500}",
+      "$description": "Disabled controls. Exempt from WCAG contrast minimums, but kept readable."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.100}",
+      "$description": "Disabled control background."
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.gray.200}",
+      "$description": "Disabled control border."
     }
   }
 }

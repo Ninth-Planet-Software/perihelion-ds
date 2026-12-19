@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent } from 'storybook/test';
 import { Button } from './Button';
 
 const meta = {
@@ -32,5 +32,59 @@ export const ClickInteraction: Story = {
     const button = canvas.getByRole('button', { name: /click me/i });
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledOnce();
+  },
+};
+
+/** Resolves a custom property to the colour the browser computes for it. */
+function computedTokenColor(propertyName: string): string {
+  const probe = document.createElement('div');
+  probe.style.color = `var(${propertyName})`;
+  document.body.append(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
+}
+
+async function expectDisabledButton(button: HTMLElement, onClick: () => void) {
+  await expect(button).toBeDisabled();
+  const buttonStyles = getComputedStyle(button);
+  await expect(buttonStyles.color).toBe(computedTokenColor('--disabled-text-color'));
+  await expect(buttonStyles.backgroundColor).toBe(computedTokenColor('--disabled-bg-color'));
+  await expect(buttonStyles.borderTopColor).toBe(computedTokenColor('--disabled-border-color'));
+  await expect(buttonStyles.cursor).toBe('not-allowed');
+
+  // Clicking does nothing, and Tab skips it.
+  await userEvent.click(button, { pointerEventsCheck: 0 });
+  await expect(onClick).not.toHaveBeenCalled();
+  await userEvent.tab();
+  await expect(button).not.toHaveFocus();
+}
+
+export const Disabled: Story = {
+  args: { disabled: true, children: 'Disabled' },
+  play: async ({ canvas, args }) => {
+    await expectDisabledButton(canvas.getByRole('button', { name: 'Disabled' }), args.onClick);
+  },
+};
+
+export const PrimaryDisabled: Story = {
+  args: { disabled: true, children: 'Disabled' },
+  render: (args) => <Button.Primary {...args} />,
+  play: async ({ canvas, args }) => {
+    await expectDisabledButton(canvas.getByRole('button', { name: 'Disabled' }), args.onClick);
+  },
+};
+
+export const KeyboardPress: Story = {
+  args: { children: 'Press me' },
+  play: async ({ canvas, args }) => {
+    // A native <button type="button">: Enter and Space both activate it.
+    const button = canvas.getByRole('button', { name: 'Press me' });
+    await expect(button).toHaveAttribute('type', 'button');
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
   },
 };

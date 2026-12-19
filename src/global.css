@@ -129,6 +129,17 @@ textarea {
     font: inherit;
 }
 
+/* Links keep their underline: the link colour alone is too close to body
+   text to set them apart (WCAG 1.4.1). */
+a {
+    color: var(--link-text-color);
+    text-decoration-line: underline;
+
+    &:hover {
+        color: var(--link-text-hover-color);
+    }
+}
+
 /* One keyboard focus style for everything. :focus-visible leaves mouse clicks
    without a ring. The offset keeps the ring off the element's own background. */
 :focus-visible {
