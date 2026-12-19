@@ -7,21 +7,19 @@ import focusTokens from '../../tokens/global/focus.json';
 import styles from './FocusRing.module.css';
 import pageStyles from './DocsPage.module.css';
 import tableStyles from './DocsTable.module.css';
-import { brandThemes, contrastRatio, contrastResult, paletteHex, parseColorReference } from './tokenUtils';
+import {
+  brandThemes,
+  contrastRatio,
+  contrastResult,
+  paletteHex,
+  parseBrandReference,
+  parseColorReference,
+} from './tokenUtils';
 
 // Documents the keyboard focus ring. global.css applies it to every
 // :focus-visible element. Values are read from the token JSON.
 
 const minimumRingContrast = 3;
-
-// "{brand.700}" -> "700"
-function brandStep(reference: string): string {
-  const stepMatch = /^\{brand\.(\d+)\}$/.exec(reference);
-  if (!stepMatch) {
-    throw new Error(`Not a brand reference: ${reference}`);
-  }
-  return stepMatch[1];
-}
 
 interface ThemeRing {
   name: 'Light' | 'Dark';
@@ -35,7 +33,7 @@ function themeRing(name: ThemeRing['name'], tokens: typeof lightColorTokens): Th
   const surface = parseColorReference(tokens.surface['bg-color'].$value);
   return {
     name,
-    ringStep: brandStep(tokens['focus-ring'].color.$value),
+    ringStep: parseBrandReference(tokens['focus-ring'].color.$value),
     pageHex: paletteHex(page.hue, page.step),
     surfaceHex: paletteHex(surface.hue, surface.step),
   };

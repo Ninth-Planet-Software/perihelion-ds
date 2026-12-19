@@ -5,7 +5,10 @@ import darkColorTokens from '../../tokens/semantic/dark/color.json';
 import styles from './StatusColours.module.css';
 import pageStyles from './DocsPage.module.css';
 import tableStyles from './DocsTable.module.css';
-import { contrastRatio, contrastResult, paletteHex, parseColorReference } from './tokenUtils';
+import { brandThemes, contrastRatio, contrastResult, referenceHex as brandReferenceHex, referenceLabel } from './tokenUtils';
+
+// Status colours don't use the brand scale, so any brand resolves them.
+const referenceHex = (reference: string) => brandReferenceHex(reference, brandThemes[0].hue);
 
 // Documents the status colours. Values are read from the semantic token JSON,
 // so this page can't drift from the source.
@@ -31,17 +34,6 @@ const themes: ThemeColors[] = [
   { name: 'Light', tokens: lightColorTokens as unknown as SemanticColors },
   { name: 'Dark', tokens: darkColorTokens as unknown as SemanticColors },
 ];
-
-function referenceHex(reference: string): string {
-  const { hue, step } = parseColorReference(reference);
-  return paletteHex(hue, step);
-}
-
-// "{color.green.800}" -> "green-800"
-function referenceLabel(reference: string): string {
-  const { hue, step } = parseColorReference(reference);
-  return `${hue}-${step}`;
-}
 
 interface ContrastCheck {
   label: string;

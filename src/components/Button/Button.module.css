@@ -2,17 +2,39 @@
 .button-base {
   --button-text-color: var(--body-text-color);
   --button-background-color: transparent;
-  --button-border: 1px solid var(--button-text-color);
+  --button-hover-background-color: var(--neutral-bg-hover-color);
+  --button-active-background-color: var(--neutral-bg-active-color);
+  --button-border-color: var(--button-text-color);
   background-color: var(--button-background-color);
   color: var(--button-text-color);
-  border: var(--button-border);
+  border: 1px solid var(--button-border-color);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background-color var(--duration-base);
+
+  &:hover:not(:disabled) {
+    background-color: var(--button-hover-background-color);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--button-active-background-color);
+  }
 
   &.primary {
     --button-text-color: var(--on-accent-text-color);
     --button-background-color: var(--accent-bg-color);
-    --button-border: 1px solid var(--button-background-color);
+    --button-hover-background-color: var(--accent-bg-hover-color);
+    --button-active-background-color: var(--accent-bg-active-color);
+    /* The background shows through, so the edge follows hover and press. */
+    --button-border-color: transparent;
+  }
+
+  /* After .primary so it wins for disabled primary buttons too. */
+  &:disabled {
+    --button-text-color: var(--disabled-text-color);
+    --button-background-color: var(--disabled-bg-color);
+    --button-border-color: var(--disabled-border-color);
+    cursor: not-allowed;
   }
 }

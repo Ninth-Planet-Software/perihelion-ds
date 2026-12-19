@@ -5,25 +5,27 @@ interface ButtonProps {
   onClick: () => void;
   children: React.ReactNode;
   className?: string;
+  /** Disabled buttons can't be clicked or focused. */
+  disabled?: boolean;
 }
 
-function Primary({ onClick, children, className = '' }: ButtonProps) {
+function Primary({ onClick, children, className = '', disabled = false }: ButtonProps) {
   const btnClass = useClassNames(styles.primary, {
     [className]: className !== '',
   });
   return (
-    <Button onClick={onClick} className={btnClass}>
+    <Button onClick={onClick} className={btnClass} disabled={disabled}>
       {children}
     </Button>
   );
 }
 
-function Button({ onClick, children, className = '' }: ButtonProps) {
+function Button({ onClick, children, className = '', disabled = false }: ButtonProps) {
   const btnClass = useClassNames(styles.buttonBase, {
     [className]: className !== '',
   });
   return (
-    <button className={btnClass} onClick={onClick}>
+    <button type="button" className={btnClass} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   );

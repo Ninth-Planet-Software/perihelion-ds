@@ -105,6 +105,26 @@ Text passes 4.5:1 on its status background, the surface and the page, and border
 
 The ring passes 3:1 against the page and surface for every brand in both themes; the lowest is Corona Coral on the light page, at 5.33:1. The **Foundations/Focus Ring** page shows the values and contrast, and its test checks that a focused button actually gets the ring.
 
+### Interactive states
+
+Hover and pressed colours for buttons, link colours and disabled styles. Hover and press go darker in light mode and lighter in dark mode, so text contrast only goes up.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--accent-bg-hover-color` | `--brand-800` | `--brand-200` | Hovered primary button |
+| `--accent-bg-active-color` | `--brand-900` | `--brand-100` | Pressed primary button |
+| `--neutral-bg-hover-color` | `--color-gray-100` | `--color-gray-800` | Hovered default button |
+| `--neutral-bg-active-color` | `--color-gray-200` | `--color-gray-700` | Pressed default button |
+| `--link-text-color` | `--brand-700` | `--brand-300` | Links |
+| `--link-text-hover-color` | `--brand-800` | `--brand-200` | Hovered links |
+| `--disabled-text-color` | `--color-gray-500` | `--color-gray-500` | Disabled controls |
+| `--disabled-bg-color` | `--color-gray-100` | `--color-gray-800` | Disabled controls |
+| `--disabled-border-color` | `--color-gray-200` | `--color-gray-700` | Disabled controls |
+
+- **Contrast:** primary button text passes 4.5:1 on hover and press, and links pass 4.5:1 on the page and surface, for every brand in both themes. The lowest is a Corona Coral link on the light page, at 5.33:1. Disabled controls are exempt from contrast minimums (WCAG 1.4.3) but stay readable.
+- **Links keep their underline.** The link colour is only 1.5–2.4:1 against body text, so colour alone can't mark a link (WCAG 1.4.1). `global.css` styles every `<a>` with the link tokens and an underline.
+- **Button** uses these tokens for hover, press and its `disabled` prop. The **Foundations/Interactive States** page shows the tokens and checks the contrast in its test.
+
 ### Table colours
 
 | Token | Light | Dark |
