@@ -82,5 +82,72 @@
       "$value": "{color.gray.50}",
       "$description": "Alternating (zebra) table rows."
     }
+  },
+  "success": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.green.800}",
+      "$description": "Confirmations and completed actions."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.green.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.green.700}"
+    }
+  },
+  "warning": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.yellow.800}",
+      "$description": "Cautions that need attention but don't block."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.yellow.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.yellow.700}"
+    }
+  },
+  "danger": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.red.800}",
+      "$description": "Errors and destructive actions."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.red.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.red.700}"
+    }
+  },
+  "info": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.blue.800}",
+      "$description": "Neutral, helpful information."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.blue.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.blue.700}"
+    }
+  },
+  "focus-ring": {
+    "color": {
+      "$type": "color",
+      "$value": "{brand.700}",
+      "$description": "Keyboard focus outline. Follows the brand."
+    }
   }
 }

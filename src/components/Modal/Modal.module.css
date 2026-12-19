@@ -51,6 +51,10 @@
     text-align: center;
     width: 100%;
     margin: 0;
+    /* Keep wrapped lines clear of the close button in the corner. Both sides
+       get the same padding so the title stays centred. */
+    padding-inline: var(--space-6);
+    box-sizing: border-box;
 }
 
 .modal-content {
@@ -61,9 +65,18 @@
 }
 
 .modal-actions {
+    /* Mobile first: buttons stack and fill the width, so their text never
+       wraps. From tablet width they sit in a row at either end. */
+    --modal-actions-direction: column;
     width: 100%;
     display: flex;
+    flex-direction: var(--modal-actions-direction);
     justify-content: space-between;
+    gap: var(--space-3);
+
+    @media (min-width: 481px) {
+        --modal-actions-direction: row;
+    }
 }
 
 .modal-close-container {

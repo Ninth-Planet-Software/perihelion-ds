@@ -16,12 +16,13 @@ tokens/
   brand/<name>.json            ← --brand-50 … --brand-950, pointing at one hue
   global/                      ← theme-independent:
     font.json                    --font-sans, --font-mono
-    typography.json              --font-size-*, --font-weight-*, --line-height-*, --letter-spacing-*
+    typography.json              --font-size-*, --font-size-mobile-*, --font-weight-*, --line-height-*, --letter-spacing-*
     typography-roles.json        --body-*, --heading-1-* … --heading-6-*
     spacing.json                 --space-1 … --space-10
     radius.json                  --radius-none … --radius-full
     shadow.json                  --shadow-none, --shadow-dialog (role)
     motion.json                  --duration-base
+    focus.json                   --focus-ring-width, --focus-ring-offset
   semantic/light/color.json    ← themed roles, light values
   semantic/dark/color.json     ← same roles, dark values
   semantic/<theme>/shadow.json ← --shadow-xs … --shadow-xl, themed
@@ -58,7 +59,7 @@ Token files use the DTCG format (`$value`, `$type`, optional `$description`). Th
 
 ### Palette
 
-`tokens/primitive/color.json` has a neutral `gray` scale (0, 50–950), three brand hues (50–950): `amber`, `coral` and `indigo`, and translucent `black-alpha` steps (8, 10, 12, 15, 20, 30, 40, 50, 60, 70 percent) for backdrops and shadows. `--overlay-bg-color` uses `black-alpha-50` in light and `black-alpha-70` in dark.
+`tokens/primitive/color.json` has a neutral `gray` scale (0, 50–950), three brand hues (50–950): `amber`, `coral` and `indigo`, four status hues (50–950): `green`, `yellow`, `red` and `blue`, and translucent `black-alpha` steps (8, 10, 12, 15, 20, 30, 40, 50, 60, 70 percent) for backdrops and shadows. `--overlay-bg-color` uses `black-alpha-50` in light and `black-alpha-70` in dark.
 
 The accent roles use fixed steps of the brand scale:
 
@@ -70,6 +71,39 @@ The accent roles use fixed steps of the brand scale:
 | `--on-accent-text-color` | `--color-gray-0` | `--color-gray-950` |
 
 Every text/background pair used by the semantic roles passes WCAG AA (4.5:1 for text, 3:1 for `--accent-border-color`) in both themes, for every brand. The **Foundations/Brand Themes** Storybook page shows each brand's scale and the contrast numbers, and its test fails if any brand drops below AA.
+
+### Status colours
+
+Each status has a text, background and border colour, named `--{status}-text-color`, `--{status}-bg-color` and `--{status}-border-color`. Use all three together for alerts and messages, or the text colour alone on a surface. Pair colour with a word or icon; don't rely on colour alone.
+
+| Status | Hue | Use |
+|---|---|---|
+| `success` | `green` | Confirmations and completed actions |
+| `warning` | `yellow` | Cautions that need attention but don't block |
+| `danger` | `red` | Errors and destructive actions |
+| `info` | `blue` | Neutral, helpful information |
+
+Every status uses the same steps of its hue:
+
+| Token | Light | Dark |
+|---|---|---|
+| `--{status}-text-color` | 800 | 300 |
+| `--{status}-bg-color` | 50 | 950 |
+| `--{status}-border-color` | 700 | 400 |
+
+Text passes 4.5:1 on its status background, the surface and the page, and borders pass 3:1 on the surface, in both themes. The lowest is warning text on the light page, at 6.34:1. Yellow's 600 step only reaches 2.94:1 as a border on white, which is why light mode uses 700 for borders. The **Foundations/Status Colours** page shows every value and checks the contrast in its test.
+
+### Focus ring
+
+`global.css` gives every element the same keyboard focus outline with `:focus-visible`, so mouse clicks don't show it. Components shouldn't remove or restyle it.
+
+| Token | Light | Dark | Notes |
+|---|---|---|---|
+| `--focus-ring-color` | `--brand-700` | `--brand-300` | Follows the brand |
+| `--focus-ring-width` | 0.125rem (2px) | 0.125rem (2px) | WCAG 2.4.13 minimum thickness |
+| `--focus-ring-offset` | 0.125rem (2px) | 0.125rem (2px) | Keeps the ring off the element's own background |
+
+The ring passes 3:1 against the page and surface for every brand in both themes; the lowest is Corona Coral on the light page, at 5.33:1. The **Foundations/Focus Ring** page shows the values and contrast, and its test checks that a focused button actually gets the ring.
 
 ### Table colours
 
@@ -150,20 +184,35 @@ Each column header is a token name: replace `{role}` with the row's role, for ex
 | Role | Element | `--{role}-font-size` | `--{role}-font-weight` | `--{role}-line-height` | `--{role}-letter-spacing` |
 |---|---|---|---|---|---|
 | `body` | `body` | base | regular | normal | normal |
-| `heading-1` | `h1` | 2xl → 3xl (fluid) | bold | tight | tight |
-| `heading-2` | `h2` | xl → 2xl (fluid) | bold | tight | tight |
-| `heading-3` | `h3` | lg → xl (fluid) | semibold | snug | normal |
-| `heading-4` | `h4` | lg | semibold | snug | normal |
-| `heading-5` | `h5` | md | semibold | snug | normal |
-| `heading-6` | `h6` | md | semibold | snug | normal |
+| `heading-1` | `h1` | 3xl (fluid) | bold | tight | tight |
+| `heading-2` | `h2` | 2xl (fluid) | bold | tight | tight |
+| `heading-3` | `h3` | xl (fluid) | semibold | snug | normal |
+| `heading-4` | `h4` | lg (fluid) | semibold | snug | normal |
+| `heading-5` | `h5` | md (fluid) | semibold | snug | normal |
+| `heading-6` | `h6` | md (fluid) | semibold | snug | normal |
 
-**Fluid headings:** h1–h3 use `$type: "fluidFontSize"` with a `{ min, max }` value. A custom transform in `scripts/buildTokens.ts` turns that into `clamp()`, growing linearly from `min` on a 320px (20rem) viewport to `max` at 1024px (64rem):
+**Mobile scale:** small screens use a gentler 1.125 (major second) scale with the same step names, rounded to whole pixels:
 
-| Heading | 320px | 1024px+ |
+| Step | `--font-size-{step}` | `--font-size-mobile-{step}` |
 |---|---|---|
-| h1 | 2xl (33px) | 3xl (40px) |
-| h2 | xl (28px) | 2xl (33px) |
-| h3 | lg (23px) | xl (28px) |
+| base | 1rem (16px) | 1rem (16px) |
+| md | 1.2rem (19.2px) | 1.125rem (18px) |
+| lg | 1.4375rem (23px) | 1.25rem (20px) |
+| xl | 1.75rem (28px) | 1.4375rem (23px) |
+| 2xl | 2.0625rem (33px) | 1.625rem (26px) |
+| 3xl | 2.5rem (40px) | 1.8125rem (29px) |
+| 4xl | 3rem (48px) | 2rem (32px) |
+
+**Fluid headings:** every heading uses `$type: "fluidFontSize"` with a `{ min, max }` value: the mobile step as `min` and the same desktop step as `max`. A custom transform in `scripts/buildTokens.ts` turns that into `clamp()`, growing linearly from `min` on a 320px (20rem) viewport to `max` at 1024px (64rem):
+
+| Heading | Step | 320px | 1024px+ |
+|---|---|---|---|
+| h1 | 3xl | 29px | 40px |
+| h2 | 2xl | 26px | 33px |
+| h3 | xl | 23px | 28px |
+| h4 | lg | 20px | 23px |
+| h5 | md | 18px | 19.2px |
+| h6 | md | 18px | 19.2px |
 
 The `clamp()` includes a rem term, so it still scales with the user's browser font-size setting. The **Foundations/Typography** Storybook page shows every heading and scale step.
 
