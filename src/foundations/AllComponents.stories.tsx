@@ -1,12 +1,33 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { useState } from 'react';
+import { expect, userEvent } from 'storybook/test';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
+import Modal from '@components/Modal/Modal';
 import styles from './AllComponents.module.css';
 
 // Every component on one page, following the Theme and Brand toolbar menus.
-// Add new components here as they're built. Modal is left out until its
-// in-progress PR lands.
+// Add new components here as they're built.
+
+function ModalDemo() {
+  const [isOpen, setIsOpen] = useState(false);
+  const closeModal = () => setIsOpen(false);
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Open dialog</Button>
+      <Modal isOpen={isOpen} onRequestClose={closeModal}>
+        <Modal.Title>Archive this project?</Modal.Title>
+        <Modal.Content>
+          <p>It's hidden from your dashboard, and you can restore it at any time.</p>
+        </Modal.Content>
+        <Modal.Actions>
+          <Button onClick={closeModal}>Cancel</Button>
+          <Button.Primary onClick={closeModal}>Archive project</Button.Primary>
+        </Modal.Actions>
+      </Modal>
+    </>
+  );
+}
 
 interface VariantProps {
   caption: string;
@@ -36,6 +57,16 @@ function AllComponents() {
           </Variant>
           <Variant caption="Primary">
             <Button.Primary onClick={() => {}}>Primary</Button.Primary>
+          </Variant>
+          <Variant caption="Disabled">
+            <Button onClick={() => {}} disabled>
+              Disabled
+            </Button>
+          </Variant>
+          <Variant caption="Primary disabled">
+            <Button.Primary onClick={() => {}} disabled>
+              Primary disabled
+            </Button.Primary>
           </Variant>
         </div>
       </section>
@@ -67,6 +98,11 @@ function AllComponents() {
           </Variant>
         </div>
       </section>
+
+      <section className={styles.componentSection} aria-labelledby="modal-heading">
+        <h2 id="modal-heading">Modal</h2>
+        <ModalDemo />
+      </section>
     </div>
   );
 }
@@ -84,7 +120,14 @@ export const Gallery: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 2, name: 'Button' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Card' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(2);
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Modal' })).toBeVisible();
+    await expect(canvas.getAllByRole('button')).toHaveLength(5);
     await expect(canvas.getByRole('link', { name: /linked card/i })).toBeVisible();
+
+    // The modal opens from its button and closes again.
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
+    await expect(canvas.getByRole('dialog', { name: 'Archive this project?' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
+    await expect(canvas.queryByRole('dialog')).toBeNull();
   },
 };

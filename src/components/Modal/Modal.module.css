@@ -1,47 +1,37 @@
-.modal-wrapper {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: flex;
-    width: 100%;
-    height: 100%;
-    z-index: var(--z-index-modal);
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    background-color: var(--overlay-bg-color);
-}
-
-.modal-overlay {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    /* The wrapper is the stacking context, so these only order its children. */
-    z-index: var(--z-index-base);
-}
-
 .modal-dialog {
     /* Minimum size is 4:3 (20rem x 15rem); content can make it larger. */
     --modal-min-width: 20rem;
     --modal-min-height: calc(var(--modal-min-width) * 3 / 4);
     /* Up to the small container width, keeping a gap at the screen edges. */
     --modal-max-width: min(100% - var(--space-4) * 2, var(--container-width-sm));
+    /* A native <dialog> opened with showModal() sits in the browser's top
+       layer, centred, above every z-index. Reset its default box. */
+    box-sizing: border-box;
+    border: none;
+    padding: 0;
+    color: var(--body-text-color);
+    background-color: var(--surface-bg-color);
+    min-width: min(var(--modal-min-width), var(--modal-max-width));
+    max-width: var(--modal-max-width);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-dialog);
+
+    &::backdrop {
+        background-color: var(--overlay-bg-color);
+    }
+}
+
+/* Fills the dialog, so a click whose target is the <dialog> itself can only
+   be on the backdrop. */
+.modal-panel {
     box-sizing: border-box;
     position: relative;
-    background-color: var(--surface-bg-color);
     /* Flex column so the content area, not the title, takes any extra height. */
     display: flex;
     flex-direction: column;
-    min-width: min(var(--modal-min-width), var(--modal-max-width));
-    min-height: var(--modal-min-height);
     gap: var(--space-4);
-    border-radius: var(--radius-sm);
+    min-height: var(--modal-min-height);
     padding: var(--space-6);
-    z-index: var(--z-index-raised);
-    box-shadow: var(--shadow-dialog);
-    max-width: var(--modal-max-width);
 }
 
 .modal-title {
@@ -85,17 +75,27 @@
 }
 
 .modal-close-button {
-    width: fit-content;
+    /* 32px square: comfortably over the 24px minimum target size. */
+    width: var(--control-height-sm);
+    height: var(--control-height-sm);
+    padding: 0;
     background-color: transparent;
     color: inherit;
     display: flex;
     align-items: center;
     justify-content: center;
     border: none;
+    border-radius: var(--radius-sm);
     cursor: pointer;
+    transition: background-color var(--duration-base) var(--easing-standard);
+
+    &:hover {
+        background-color: var(--neutral-bg-hover-color);
+    }
 
     &::before {
         content: "\00d7";
-        font-size: 1.5rem;
+        font-size: var(--font-size-lg);
+        line-height: 1;
     }
 }

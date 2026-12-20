@@ -30,8 +30,14 @@ export const Default: Story = {
     ),
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { name: /modal title/i })).toBeVisible();
+    // A modal dialog, named by its title.
+    const dialog = canvas.getByRole('dialog', { name: 'Modal Title' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.matches(':modal')).toBe(true);
     await expect(canvas.getByText(/this is the modal body content/i)).toBeVisible();
+
+    // Opening moves keyboard focus into the dialog.
+    await expect(dialog.contains(document.activeElement)).toBe(true);
   },
 };
 
@@ -47,6 +53,7 @@ export const Closed: Story = {
     children: <Modal.Title>You should not see this</Modal.Title>,
   },
   play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('dialog')).toBeNull();
     await expect(canvas.queryByRole('heading')).toBeNull();
   },
 };
@@ -61,30 +68,81 @@ export const CloseButton: Story = {
     ),
   },
   play: async ({ canvas, args }) => {
-    const closeButton = canvas.getByRole('button', { name: /close modal/i });
+    const closeButton = canvas.getByRole('button', { name: 'Close' });
     await userEvent.click(closeButton);
     await expect(args.onRequestClose).toHaveBeenCalledOnce();
   },
 };
 
+/** Escape fires the dialog's "cancel" event; Modal hands it to onRequestClose. */
+export const EscapeKey: Story = {
+  args: {
+    children: <Modal.Title>Press Escape to close</Modal.Title>,
+  },
+  play: async ({ canvas, args }) => {
+    // Scripted key presses can't trigger the browser's own Escape handling,
+    // so send the "cancel" event that a real Escape press produces.
+    const dialog = canvas.getByRole('dialog');
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    await expect(args.onRequestClose).toHaveBeenCalledOnce();
+    // The parent owns isOpen, so the dialog stays open until it says otherwise.
+    await expect(dialog).toHaveAttribute('open');
+  },
+};
+
+/** Clicking the backdrop closes; clicking inside the dialog doesn't. */
+export const BackdropClick: Story = {
+  args: {
+    children: (
+      <>
+        <Modal.Title>Click outside to close</Modal.Title>
+        <Modal.Content>Clicking this text does nothing.</Modal.Content>
+      </>
+    ),
+  },
+  play: async ({ canvas, args }) => {
+    await userEvent.click(canvas.getByText('Clicking this text does nothing.'));
+    await expect(args.onRequestClose).not.toHaveBeenCalled();
+    // The panel fills the dialog, so a click aimed at the <dialog> itself is the backdrop.
+    await userEvent.click(canvas.getByRole('dialog'));
+    await expect(args.onRequestClose).toHaveBeenCalledOnce();
+  },
+};
+
 export const Interactive: Story = {
+  parameters: { layout: 'centered' },
   render: () => {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>
-        <div style={{ padding: '2rem' }}>
-          <button onClick={() => setIsOpen(true)}>Open Modal</button>
-        </div>
+        <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
         <Modal isOpen={isOpen} onRequestClose={() => setIsOpen(false)}>
           <Modal.Title>Interactive Modal</Modal.Title>
           <Modal.Content>This modal can be opened and closed.</Modal.Content>
           <Modal.Actions>
-            <button onClick={() => setIsOpen(false)}>Cancel</button>
-            <button onClick={() => setIsOpen(false)}>Confirm</button>
+            <Button onClick={() => setIsOpen(false)}>Cancel</Button>
+            <Button.Primary onClick={() => setIsOpen(false)}>Confirm</Button.Primary>
           </Modal.Actions>
         </Modal>
       </>
     );
+  },
+  play: async ({ canvas }) => {
+    const openButton = canvas.getByRole('button', { name: 'Open Modal' });
+    await userEvent.click(openButton);
+
+    const dialog = await canvas.findByRole('dialog', { name: 'Interactive Modal' });
+    await expect(dialog.matches(':modal')).toBe(true);
+    await expect(dialog.contains(document.activeElement)).toBe(true);
+
+    // The page behind is inert: its button can't take focus while the dialog is open.
+    openButton.focus();
+    await expect(openButton).not.toHaveFocus();
+
+    // Closing hands focus back to the button that opened the dialog.
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
+    await expect(canvas.queryByRole('dialog')).toBeNull();
+    await expect(openButton).toHaveFocus();
   },
 };
 
@@ -115,7 +173,7 @@ export const LongTitle: Story = {
     // A full line of title text can't reach the close button. Checks the
     // title's text area (inside its padding), not where this copy happens to
     // break, so it holds at any viewport width.
-    const closeBox = canvas.getByRole('button', { name: /close modal/i }).getBoundingClientRect();
+    const closeBox = canvas.getByRole('button', { name: 'Close' }).getBoundingClientRect();
     const titleBox = title.getBoundingClientRect();
     const textAreaRight = titleBox.right - parseFloat(titleStyles.paddingRight);
     const sharesRowWithCloseButton = titleBox.top < closeBox.bottom && titleBox.bottom > closeBox.top;
@@ -135,8 +193,7 @@ export const LongTitleActionsInRow: Story = {
     await expect(cancelBox.right).toBeLessThan(deleteBox.left);
 
     // The dialog stops at --container-width-sm (40rem, 640px).
-    // Modal has no dialog role yet, so find the dialog box through its title.
-    const dialogBox = canvas.getByRole('heading', { level: 2 }).closest('section')!.getBoundingClientRect();
+    const dialogBox = canvas.getByRole('dialog').getBoundingClientRect();
     await expect(dialogBox.width).toBeLessThanOrEqual(640);
   },
 };
@@ -172,8 +229,7 @@ export const SmallScreen: Story = {
     await expectSingleLineButtons([cancelButton, deleteButton]);
 
     // The dialog keeps at least --space-4 (16px) clear of each screen edge.
-    // Modal has no dialog role yet, so find the dialog box through its title.
-    const dialogBox = canvas.getByRole('heading', { level: 2 }).closest('section')!.getBoundingClientRect();
+    const dialogBox = canvas.getByRole('dialog').getBoundingClientRect();
     await expect(dialogBox.left).toBeGreaterThanOrEqual(16);
     await expect(window.innerWidth - dialogBox.right).toBeGreaterThanOrEqual(16);
   },

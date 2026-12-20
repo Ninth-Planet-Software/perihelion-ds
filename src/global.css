@@ -147,6 +147,11 @@ a {
     outline-offset: var(--focus-ring-offset);
 }
 
+/* Stop the page scrolling behind an open modal dialog. */
+html:has(dialog:modal) {
+    overflow: hidden;
+}
+
 /* Turn off motion for people who ask for less of it. */
 @media (prefers-reduced-motion: reduce) {
     :root {

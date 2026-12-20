@@ -24,7 +24,7 @@
     },
     "modal": {
       "$value": 1300,
-      "$description": "Modal dialogs, including their own backdrop."
+      "$description": "Modal layers that can't use the native <dialog> top layer. Modal itself uses <dialog>, which sits above every z-index."
     },
     "popover": {
       "$value": 1400,
