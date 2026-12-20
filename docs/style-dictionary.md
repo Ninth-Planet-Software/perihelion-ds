@@ -209,7 +209,7 @@ Durations are written in ms in the JSON; the CSS output uses seconds (`0.15s`). 
 | `--z-index-dropdown` | 1000 | Menus and select lists |
 | `--z-index-sticky` | 1100 | Sticky headers and toolbars |
 | `--z-index-overlay` | 1200 | Backdrops for drawers and sheets |
-| `--z-index-modal` | 1300 | Modal dialogs, including their own backdrop |
+| `--z-index-modal` | 1300 | Modal layers that can't use `<dialog>` (Modal itself is a native `<dialog>` in the top layer, above every z-index) |
 | `--z-index-popover` | 1400 | Popovers that can open from inside a modal |
 | `--z-index-toast` | 1500 | Notifications |
 | `--z-index-tooltip` | 1600 | Tooltips, always on top |

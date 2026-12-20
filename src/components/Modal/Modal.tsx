@@ -1,30 +1,28 @@
 import * as React from "react";
-import {useEffect} from "react";
+import { createContext, useContext, useId, useRef } from "react";
 import styles from "./Modal.module.css";
 import { getChildFromChildren } from "@util/getChildFromChildren";
+import { useModalDialog } from "./useModalDialog";
 
 enum DisplayNames {
     TITLE = "TITLE",
     CONTENT = "CONTENT",
     ACTIONS = "ACTIONS",
 }
-interface BaseModalProps {
+
+interface ModalProps {
+    children?: React.ReactNode;
+    isOpen: boolean;
+    /** Called for the close button, the Escape key and clicks on the backdrop. */
     onRequestClose: VoidFunction;
 }
 
-interface ModalProps extends BaseModalProps {
-    children?: React.ReactNode;
-    isOpen: boolean;
-}
-
-type OverlayProps = BaseModalProps;
-
-function Overlay({ onRequestClose }: OverlayProps) {
-    return (<div onClick={onRequestClose} className={styles.modalOverlay} ></div>);
-}
+// Gives Modal.Title the id that labels the dialog.
+const ModalTitleIdContext = createContext<string | undefined>(undefined);
 
 function Title({ children }: Pick<ModalProps, 'children'>) {
-    return(<h2 className={styles.modalTitle}>{children}</h2>);
+    const titleId = useContext(ModalTitleIdContext);
+    return(<h2 id={titleId} className={styles.modalTitle}>{children}</h2>);
 }
 
 function Content({ children }: Pick<ModalProps, 'children'>){
@@ -35,50 +33,64 @@ function Content({ children }: Pick<ModalProps, 'children'>){
 
 function Actions({ children }: Pick<ModalProps, 'children'>){
     return(
-        <section className={styles.modalActions}>{children}</section>
+        <div className={styles.modalActions}>{children}</div>
     );
 }
 
-
 function Modal({isOpen, children, onRequestClose }:ModalProps) {
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    const titleId = useId();
+    useModalDialog(dialogRef, isOpen);
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === 'Escape') {
+    const TitleChild = getChildFromChildren(children, DisplayNames.TITLE);
+    const ContentChild = getChildFromChildren(children, DisplayNames.CONTENT);
+    const ActionsChild = getChildFromChildren(children, DisplayNames.ACTIONS);
+
+    // Escape fires "cancel". Leave closing to the parent, which owns isOpen.
+    const handleCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+        event.preventDefault();
+        onRequestClose();
+    };
+
+    // The browser can still close the dialog itself (for example a second
+    // Escape press). Tell the parent so isOpen stays in step.
+    const handleClose = () => {
+        if (isOpen) {
             onRequestClose();
         }
     };
 
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = "hidden"; // scroll locking
-            document.addEventListener('keydown', handleKeyDown);
+    // The panel fills the dialog, so a click on the <dialog> itself is on the backdrop.
+    const handleBackdropClick = (event: React.MouseEvent<HTMLDialogElement>) => {
+        if (event.target === event.currentTarget) {
+            onRequestClose();
         }
-
-        return () => {
-
-            document.body.style.overflow = "auto";
-            document.removeEventListener('keydown', handleKeyDown);
-        };
-    });
-
-    if (!isOpen) return null;
-
-    const Title = getChildFromChildren(children, DisplayNames.TITLE);
-    const Content = getChildFromChildren(children, DisplayNames.CONTENT);
-    const Actions = getChildFromChildren(children, DisplayNames.ACTIONS);
+    };
 
     return (
-        <div className={styles.modalWrapper}>
-            <Overlay onRequestClose={onRequestClose} />
-            <section className={styles.modalDialog}>
-                <section className={styles.modalCloseContainer}>
-                    <button className={styles.modalCloseButton} onClick={onRequestClose} aria-label="close modal"></button>
-                </section>
-                {Title}
-                {Content}
-                {Actions}
-            </section>
-        </div>
+        // The backdrop click is a mouse shortcut; keyboard users close with
+        // Escape or the close button.
+        <dialog
+            ref={dialogRef}
+            className={styles.modalDialog}
+            aria-labelledby={TitleChild ? titleId : undefined}
+            onCancel={handleCancel}
+            onClose={handleClose}
+            onClick={handleBackdropClick}
+        >
+            {isOpen && (
+                <ModalTitleIdContext value={titleId}>
+                    <div className={styles.modalPanel}>
+                        <div className={styles.modalCloseContainer}>
+                            <button type="button" className={styles.modalCloseButton} onClick={onRequestClose} aria-label="Close"></button>
+                        </div>
+                        {TitleChild}
+                        {ContentChild}
+                        {ActionsChild}
+                    </div>
+                </ModalTitleIdContext>
+            )}
+        </dialog>
     )
 }
 
