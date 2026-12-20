@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
+import { Trash } from 'lucide-react';
+import { Icon } from '@components/Icon/Icon';
 import { Button } from './Button';
 
 const meta = {
@@ -88,5 +90,24 @@ export const KeyboardPress: Story = {
     await userEvent.keyboard('{Enter}');
     await userEvent.keyboard(' ');
     await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+/** Icon-only: aria-label names the button, and the icon stays decorative. */
+export const IconOnly: Story = {
+  args: { 'aria-label': 'Delete', children: <Icon icon={Trash} /> },
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole('button', { name: 'Delete' });
+    await expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledOnce();
+  },
+};
+
+export const PrimaryIconOnly: Story = {
+  args: { 'aria-label': 'Delete', children: <Icon icon={Trash} /> },
+  render: (args) => <Button.Primary {...args} />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Delete' })).toHaveAttribute('aria-label', 'Delete');
   },
 };

@@ -92,10 +92,4 @@
     &:hover {
         background-color: var(--neutral-bg-hover-color);
     }
-
-    &::before {
-        content: "\00d7";
-        font-size: var(--font-size-lg);
-        line-height: 1;
-    }
 }
