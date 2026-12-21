@@ -21,11 +21,11 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    /* Path aliases */
-    "baseUrl": ".",
+    /* Path aliases, relative to this file. TypeScript 6 deprecates baseUrl;
+       paths no longer need it. Keep in step with resolve.alias in vite.config.ts. */
     "paths": {
-      "@components/*": ["src/components/*"],
-      "@util/*": ["src/util/*"]
+      "@components/*": ["./src/components/*"],
+      "@util/*": ["./src/util/*"]
     }
   },
   "include": ["src"]

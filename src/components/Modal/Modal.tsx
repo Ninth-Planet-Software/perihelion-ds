@@ -6,11 +6,13 @@ import styles from './Modal.module.css';
 import { getChildFromChildren } from '@util/getChildFromChildren';
 import { useModalDialog } from './useModalDialog';
 
-enum DisplayNames {
-  TITLE = 'TITLE',
-  CONTENT = 'CONTENT',
-  ACTIONS = 'ACTIONS',
-}
+// A plain object, not an enum: erasableSyntaxOnly allows only TypeScript
+// syntax that compiles away.
+const DisplayNames = {
+  TITLE: 'TITLE',
+  CONTENT: 'CONTENT',
+  ACTIONS: 'ACTIONS',
+} as const;
 
 interface ModalProps {
   children?: React.ReactNode;
