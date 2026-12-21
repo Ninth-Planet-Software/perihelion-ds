@@ -68,7 +68,10 @@ function Button({
   );
 }
 
-interface IconButtonProps extends Omit<ButtonProps, 'children' | 'aria-label' | 'aria-describedby'> {
+interface IconButtonProps extends Omit<
+  ButtonProps,
+  'children' | 'aria-label' | 'aria-describedby'
+> {
   /** A Lucide icon component, e.g. `Trash` from lucide-react. */
   icon: LucideIcon;
   /**
@@ -81,7 +84,14 @@ interface IconButtonProps extends Omit<ButtonProps, 'children' | 'aria-label' | 
 }
 
 /** A square button showing only an icon. Its label names it, and shows as a tooltip. */
-function IconButton({ icon, label, onClick, className = '', disabled = false, primary = false }: IconButtonProps) {
+function IconButton({
+  icon,
+  label,
+  onClick,
+  className = '',
+  disabled = false,
+  primary = false,
+}: IconButtonProps) {
   const iconButtonClass = useClassNames(styles.iconButton, {
     [className]: className !== '',
   });
@@ -89,7 +99,12 @@ function IconButton({ icon, label, onClick, className = '', disabled = false, pr
   return (
     // The tooltip repeats the label, so screen readers hear the name only once.
     <Tooltip content={label} kind="label">
-      <ButtonStyle onClick={onClick} className={iconButtonClass} disabled={disabled} aria-label={label}>
+      <ButtonStyle
+        onClick={onClick}
+        className={iconButtonClass}
+        disabled={disabled}
+        aria-label={label}
+      >
         <Icon icon={icon} />
       </ButtonStyle>
     </Tooltip>

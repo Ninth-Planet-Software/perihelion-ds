@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent } from 'storybook/test';
-import { CircleCheck, Pencil, Plus, Settings, Trash, TriangleExclamationPoint } from 'lucide-react';
+import {
+  CircleCheck,
+  Pencil,
+  Plus,
+  Settings,
+  Trash,
+  TriangleExclamationPoint,
+} from 'lucide-react';
 import { Badge } from '@components/Badge/Badge';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
@@ -22,7 +29,9 @@ function ModalDemo() {
       <Modal isOpen={isOpen} onRequestClose={closeModal}>
         <Modal.Title>Archive this project?</Modal.Title>
         <Modal.Content>
-          <p>It's hidden from your dashboard, and you can restore it at any time.</p>
+          <p>
+            It's hidden from your dashboard, and you can restore it at any time.
+          </p>
         </Modal.Content>
         <Modal.Actions>
           <Button onClick={closeModal}>Cancel</Button>
@@ -51,9 +60,15 @@ function AllComponents() {
   return (
     <div className={styles.allComponentsPage}>
       <h1>All components</h1>
-      <p>Use the Theme and Brand toolbar menus to see every component in that combination.</p>
+      <p>
+        Use the Theme and Brand toolbar menus to see every component in that
+        combination.
+      </p>
 
-      <section className={styles.componentSection} aria-labelledby="button-heading">
+      <section
+        className={styles.componentSection}
+        aria-labelledby="button-heading"
+      >
         <h2 id="button-heading">Button</h2>
         <div className={styles.variantRow}>
           <Variant caption="Default">
@@ -75,7 +90,10 @@ function AllComponents() {
         </div>
       </section>
 
-      <section className={styles.componentSection} aria-labelledby="badge-heading">
+      <section
+        className={styles.componentSection}
+        aria-labelledby="badge-heading"
+      >
         <h2 id="badge-heading">Badge</h2>
         <div className={styles.variantRow}>
           <Variant caption="Neutral">
@@ -104,7 +122,10 @@ function AllComponents() {
         </div>
       </section>
 
-      <section className={styles.componentSection} aria-labelledby="card-heading">
+      <section
+        className={styles.componentSection}
+        aria-labelledby="card-heading"
+      >
         <h2 id="card-heading">Card</h2>
         <div className={styles.variantGrid}>
           <Variant caption="Basic">
@@ -132,7 +153,10 @@ function AllComponents() {
         </div>
       </section>
 
-      <section className={styles.componentSection} aria-labelledby="icon-heading">
+      <section
+        className={styles.componentSection}
+        aria-labelledby="icon-heading"
+      >
         <h2 id="icon-heading">Icon</h2>
         <div className={styles.variantRow}>
           <Variant caption="Sizes sm to xl">
@@ -154,14 +178,27 @@ function AllComponents() {
           <Variant caption="Icon-only buttons (hover or tab to see the label)">
             <div className={styles.iconRow}>
               <Button.Icon icon={Pencil} label="Edit" onClick={() => {}} />
-              <Button.Icon icon={Trash} label="Delete" onClick={() => {}} primary />
-              <Button.Icon icon={Plus} label="Add" onClick={() => {}} disabled />
+              <Button.Icon
+                icon={Trash}
+                label="Delete"
+                onClick={() => {}}
+                primary
+              />
+              <Button.Icon
+                icon={Plus}
+                label="Add"
+                onClick={() => {}}
+                disabled
+              />
             </div>
           </Variant>
         </div>
       </section>
 
-      <section className={styles.componentSection} aria-labelledby="tooltip-heading">
+      <section
+        className={styles.componentSection}
+        aria-labelledby="tooltip-heading"
+      >
         <h2 id="tooltip-heading">Tooltip</h2>
         <Variant caption="Hover or tab to the button">
           <Tooltip content="Saves a draft. Publish it separately.">
@@ -170,7 +207,10 @@ function AllComponents() {
         </Variant>
       </section>
 
-      <section className={styles.componentSection} aria-labelledby="modal-heading">
+      <section
+        className={styles.componentSection}
+        aria-labelledby="modal-heading"
+      >
         <h2 id="modal-heading">Modal</h2>
         <ModalDemo />
       </section>
@@ -189,24 +229,40 @@ type Story = StoryObj<typeof meta>;
 
 export const Gallery: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { level: 2, name: 'Button' })).toBeVisible();
-    await expect(canvas.getByRole('heading', { level: 2, name: 'Badge' })).toBeVisible();
-    await expect(canvas.getByRole('heading', { level: 2, name: 'Card' })).toBeVisible();
-    await expect(canvas.getByRole('heading', { level: 2, name: 'Icon' })).toBeVisible();
-    await expect(canvas.getByRole('heading', { level: 2, name: 'Tooltip' })).toBeVisible();
-    await expect(canvas.getByRole('heading', { level: 2, name: 'Modal' })).toBeVisible();
-    await expect(canvas.getByRole('button', { name: 'Save draft' })).toHaveAccessibleDescription(
-      'Saves a draft. Publish it separately.'
-    );
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Button' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Badge' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Card' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Icon' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Tooltip' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Modal' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('button', { name: 'Save draft' })
+    ).toHaveAccessibleDescription('Saves a draft. Publish it separately.');
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
     await expect(canvas.getAllByRole('button')).toHaveLength(10);
-    await expect(canvas.getByRole('link', { name: /linked card/i })).toBeVisible();
+    await expect(
+      canvas.getByRole('link', { name: /linked card/i })
+    ).toBeVisible();
 
     // The modal opens from its button and closes again.
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
-    await expect(canvas.getByRole('dialog', { name: 'Archive this project?' })).toBeVisible();
+    await expect(
+      canvas.getByRole('dialog', { name: 'Archive this project?' })
+    ).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
     await expect(canvas.queryByRole('dialog')).toBeNull();
   },

@@ -1,4 +1,4 @@
-import styles from "./CardContent.module.css";
+import styles from './CardContent.module.css';
 
 interface CardContentProps {
   children: React.ReactNode;

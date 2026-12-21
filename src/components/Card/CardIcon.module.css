@@ -1,20 +1,19 @@
-
 .cardIcon {
-    /* base size */
-    --icon-size: var(--icon-size-md);
-    width: var(--icon-size);
-    height: var(--icon-size);
-    aspect-ratio: 1;
+  /* base size */
+  --icon-size: var(--icon-size-md);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  aspect-ratio: 1;
 
-    &.small {
-        --icon-size: var(--icon-size-sm);
-    }
+  &.small {
+    --icon-size: var(--icon-size-sm);
+  }
 
-    &.medium {
-        --icon-size: var(--icon-size-lg);
-    }
+  &.medium {
+    --icon-size: var(--icon-size-lg);
+  }
 
-    &.large {
-        --icon-size: var(--icon-size-xl);
-    }
+  &.large {
+    --icon-size: var(--icon-size-xl);
+  }
 }

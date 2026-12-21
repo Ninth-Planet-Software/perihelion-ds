@@ -1,4 +1,4 @@
-import styles from "./CardTag.module.css";
+import styles from './CardTag.module.css';
 
 interface CardTagProps {
   children: React.ReactNode;

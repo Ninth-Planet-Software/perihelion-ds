@@ -15,7 +15,10 @@ export function paletteHex(hue: string, step: string): string {
 }
 
 /** Resolves a token reference such as "{color.green.800}" to its palette hue and step. */
-export function parseColorReference(reference: string): { hue: string; step: string } {
+export function parseColorReference(reference: string): {
+  hue: string;
+  step: string;
+} {
   const referenceMatch = /^\{color\.([a-z-]+)\.(\d+)\}$/.exec(reference);
   if (!referenceMatch) {
     throw new Error(`Not a palette reference: ${reference}`);
@@ -56,15 +59,21 @@ export function referenceLabel(reference: string): string {
 function relativeLuminance(hex: string): number {
   const [red, green, blue] = [1, 3, 5]
     .map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255)
-    .map((channel) => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
+    .map((channel) =>
+      channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    );
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
 /** WCAG contrast ratio between two hex colours. */
-export function contrastRatio(foregroundHex: string, backgroundHex: string): number {
-  const [lighter, darker] = [relativeLuminance(foregroundHex), relativeLuminance(backgroundHex)].sort(
-    (first, second) => second - first,
-  );
+export function contrastRatio(
+  foregroundHex: string,
+  backgroundHex: string
+): number {
+  const [lighter, darker] = [
+    relativeLuminance(foregroundHex),
+    relativeLuminance(backgroundHex),
+  ].sort((first, second) => second - first);
   return (lighter + 0.05) / (darker + 0.05);
 }
 
@@ -82,7 +91,22 @@ export interface BrandTheme {
 }
 
 export const brandThemes: BrandTheme[] = [
-  { hue: 'amber', name: 'Solar Amber', description: 'Warm orange-gold. Default.', attribute: 'none (default)' },
-  { hue: 'coral', name: 'Corona Coral', description: 'Red-orange, like a solar flare.', attribute: 'data-brand="coral"' },
-  { hue: 'indigo', name: 'Deep Indigo', description: 'Cool blue-violet.', attribute: 'data-brand="indigo"' },
+  {
+    hue: 'amber',
+    name: 'Solar Amber',
+    description: 'Warm orange-gold. Default.',
+    attribute: 'none (default)',
+  },
+  {
+    hue: 'coral',
+    name: 'Corona Coral',
+    description: 'Red-orange, like a solar flare.',
+    attribute: 'data-brand="coral"',
+  },
+  {
+    hue: 'indigo',
+    name: 'Deep Indigo',
+    description: 'Cool blue-violet.',
+    attribute: 'data-brand="indigo"',
+  },
 ];

@@ -1,0 +1,7 @@
+# Prettier also skips everything in .gitignore.
+
+# Written by pnpm.
+pnpm-lock.yaml
+
+# Local Claude Code settings, not part of the project.
+.claude/

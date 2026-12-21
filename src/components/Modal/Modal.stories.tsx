@@ -34,7 +34,9 @@ export const Default: Story = {
     const dialog = canvas.getByRole('dialog', { name: 'Modal Title' });
     await expect(dialog).toBeVisible();
     await expect(dialog.matches(':modal')).toBe(true);
-    await expect(canvas.getByText(/this is the modal body content/i)).toBeVisible();
+    await expect(
+      canvas.getByText(/this is the modal body content/i)
+    ).toBeVisible();
 
     // Opening moves keyboard focus into the dialog.
     await expect(dialog.contains(document.activeElement)).toBe(true);
@@ -121,7 +123,9 @@ export const Interactive: Story = {
           <Modal.Content>This modal can be opened and closed.</Modal.Content>
           <Modal.Actions>
             <Button onClick={() => setIsOpen(false)}>Cancel</Button>
-            <Button.Primary onClick={() => setIsOpen(false)}>Confirm</Button.Primary>
+            <Button.Primary onClick={() => setIsOpen(false)}>
+              Confirm
+            </Button.Primary>
           </Modal.Actions>
         </Modal>
       </>
@@ -131,7 +135,9 @@ export const Interactive: Story = {
     const openButton = canvas.getByRole('button', { name: 'Open Modal' });
     await userEvent.click(openButton);
 
-    const dialog = await canvas.findByRole('dialog', { name: 'Interactive Modal' });
+    const dialog = await canvas.findByRole('dialog', {
+      name: 'Interactive Modal',
+    });
     await expect(dialog.matches(':modal')).toBe(true);
     await expect(dialog.contains(document.activeElement)).toBe(true);
 
@@ -150,9 +156,14 @@ export const Interactive: Story = {
 export const LongTitle: Story = {
   render: ({ isOpen, onRequestClose }) => (
     <Modal isOpen={isOpen} onRequestClose={onRequestClose}>
-      <Modal.Title>Permanently delete all archived projects and their deploy history?</Modal.Title>
+      <Modal.Title>
+        Permanently delete all archived projects and their deploy history?
+      </Modal.Title>
       <Modal.Content>
-        <p>This removes 12 archived projects and every deploy log they contain. It can't be undone.</p>
+        <p>
+          This removes 12 archived projects and every deploy log they contain.
+          It can't be undone.
+        </p>
       </Modal.Content>
       <Modal.Actions>
         <Button onClick={onRequestClose}>Cancel</Button>
@@ -161,22 +172,29 @@ export const LongTitle: Story = {
     </Modal>
   ),
   play: async ({ canvas }) => {
-    const title = canvas.getByRole('heading', { name: /permanently delete all archived projects/i });
+    const title = canvas.getByRole('heading', {
+      name: /permanently delete all archived projects/i,
+    });
     await expect(title).toBeVisible();
 
     // The title wraps rather than overflowing or stretching the dialog.
     const titleStyles = getComputedStyle(title);
-    const lineCount = Math.round(title.getBoundingClientRect().height / parseFloat(titleStyles.lineHeight));
+    const lineCount = Math.round(
+      title.getBoundingClientRect().height / parseFloat(titleStyles.lineHeight)
+    );
     await expect(lineCount).toBeGreaterThanOrEqual(2);
     await expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth);
 
     // A full line of title text can't reach the close button. Checks the
     // title's text area (inside its padding), not where this copy happens to
     // break, so it holds at any viewport width.
-    const closeBox = canvas.getByRole('button', { name: 'Close' }).getBoundingClientRect();
+    const closeBox = canvas
+      .getByRole('button', { name: 'Close' })
+      .getBoundingClientRect();
     const titleBox = title.getBoundingClientRect();
     const textAreaRight = titleBox.right - parseFloat(titleStyles.paddingRight);
-    const sharesRowWithCloseButton = titleBox.top < closeBox.bottom && titleBox.bottom > closeBox.top;
+    const sharesRowWithCloseButton =
+      titleBox.top < closeBox.bottom && titleBox.bottom > closeBox.top;
     await expect(sharesRowWithCloseButton).toBe(true);
     await expect(textAreaRight).toBeLessThanOrEqual(closeBox.left);
   },
@@ -187,8 +205,12 @@ export const LongTitleActionsInRow: Story = {
   ...LongTitle,
   tags: ['!dev'],
   play: async ({ canvas }) => {
-    const cancelBox = canvas.getByRole('button', { name: 'Cancel' }).getBoundingClientRect();
-    const deleteBox = canvas.getByRole('button', { name: 'Delete projects' }).getBoundingClientRect();
+    const cancelBox = canvas
+      .getByRole('button', { name: 'Cancel' })
+      .getBoundingClientRect();
+    const deleteBox = canvas
+      .getByRole('button', { name: 'Delete projects' })
+      .getBoundingClientRect();
     await expect(cancelBox.top).toBeCloseTo(deleteBox.top, 0);
     await expect(cancelBox.right).toBeLessThan(deleteBox.left);
 
@@ -203,8 +225,12 @@ async function expectSingleLineButtons(buttons: HTMLElement[]) {
   for (const button of buttons) {
     const buttonStyles = getComputedStyle(button);
     const textHeight =
-      button.clientHeight - parseFloat(buttonStyles.paddingTop) - parseFloat(buttonStyles.paddingBottom);
-    await expect(Math.round(textHeight / parseFloat(buttonStyles.lineHeight))).toBe(1);
+      button.clientHeight -
+      parseFloat(buttonStyles.paddingTop) -
+      parseFloat(buttonStyles.paddingBottom);
+    await expect(
+      Math.round(textHeight / parseFloat(buttonStyles.lineHeight))
+    ).toBe(1);
   }
 }
 
@@ -216,22 +242,29 @@ export const SmallScreen: Story = {
     await LongTitle.play?.(context);
     const { canvas } = context;
     const cancelButton = canvas.getByRole('button', { name: 'Cancel' });
-    const deleteButton = canvas.getByRole('button', { name: 'Delete projects' });
+    const deleteButton = canvas.getByRole('button', {
+      name: 'Delete projects',
+    });
     const actionsBox = cancelButton.parentElement!.getBoundingClientRect();
 
     // Stacked in DOM order, so the visual order matches the tab order.
-    await expect(cancelButton.getBoundingClientRect().bottom).toBeLessThanOrEqual(
-      deleteButton.getBoundingClientRect().top,
-    );
+    await expect(
+      cancelButton.getBoundingClientRect().bottom
+    ).toBeLessThanOrEqual(deleteButton.getBoundingClientRect().top);
     for (const button of [cancelButton, deleteButton]) {
-      await expect(button.getBoundingClientRect().width).toBeCloseTo(actionsBox.width, 0);
+      await expect(button.getBoundingClientRect().width).toBeCloseTo(
+        actionsBox.width,
+        0
+      );
     }
     await expectSingleLineButtons([cancelButton, deleteButton]);
 
     // The dialog keeps at least --space-4 (16px) clear of each screen edge.
     const dialogBox = canvas.getByRole('dialog').getBoundingClientRect();
     await expect(dialogBox.left).toBeGreaterThanOrEqual(16);
-    await expect(window.innerWidth - dialogBox.right).toBeGreaterThanOrEqual(16);
+    await expect(window.innerWidth - dialogBox.right).toBeGreaterThanOrEqual(
+      16
+    );
   },
 };
 
@@ -244,8 +277,8 @@ export const WithCopyAndActions: Story = {
       <Modal.Title>Archive this project?</Modal.Title>
       <Modal.Content>
         <p>
-          Archiving “Perihelion Launch Site” hides it from your dashboard and stops all scheduled
-          deploys. Team members keep read-only access.
+          Archiving “Perihelion Launch Site” hides it from your dashboard and
+          stops all scheduled deploys. Team members keep read-only access.
         </p>
         <p>You can restore it from Settings → Archived projects at any time.</p>
       </Modal.Content>
@@ -258,11 +291,17 @@ export const WithCopyAndActions: Story = {
   ),
   play: async ({ canvas, args }) => {
     handleArchive.mockClear();
-    await expect(canvas.getByRole('heading', { name: /archive this project/i })).toBeVisible();
-    await expect(canvas.getByText(/stops all scheduled deploys/i)).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { name: /archive this project/i })
+    ).toBeVisible();
+    await expect(
+      canvas.getByText(/stops all scheduled deploys/i)
+    ).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
     await expect(args.onRequestClose).toHaveBeenCalledOnce();
-    await userEvent.click(canvas.getByRole('button', { name: 'Archive project' }));
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Archive project' })
+    );
     await expect(handleArchive).toHaveBeenCalledOnce();
   },
 };

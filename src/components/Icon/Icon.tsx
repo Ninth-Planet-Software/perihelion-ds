@@ -24,7 +24,12 @@ const sizeClassNames: Record<IconSize, string> = {
   xl: styles.iconXl,
 };
 
-function Icon({ icon: IconGraphic, size = 'md', label, className = '' }: IconProps) {
+function Icon({
+  icon: IconGraphic,
+  size = 'md',
+  label,
+  className = '',
+}: IconProps) {
   const iconClass = useClassNames(styles.icon, sizeClassNames[size], {
     [className]: className !== '',
   });

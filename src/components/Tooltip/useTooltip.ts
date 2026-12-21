@@ -52,7 +52,10 @@ export function useTooltip(preferredSide: TooltipSide) {
     const preferredRect = tooltip.getBoundingClientRect();
     if (preferredSide === 'top' && preferredRect.top < viewportMargin) {
       tooltip.dataset.side = 'bottom';
-    } else if (preferredSide === 'bottom' && preferredRect.bottom > window.innerHeight - viewportMargin) {
+    } else if (
+      preferredSide === 'bottom' &&
+      preferredRect.bottom > window.innerHeight - viewportMargin
+    ) {
       tooltip.dataset.side = 'top';
     }
 

@@ -5,7 +5,10 @@ import * as React from 'react';
 // fragment as one opaque child.
 function flattenChildren(children: React.ReactNode): React.ReactNode[] {
   return React.Children.toArray(children).flatMap((child) => {
-    if (React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment) {
+    if (
+      React.isValidElement<{ children?: React.ReactNode }>(child) &&
+      child.type === React.Fragment
+    ) {
       return flattenChildren(child.props.children);
     }
     return [child];

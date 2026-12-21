@@ -18,7 +18,9 @@ export const Default: Story = {
     const button = canvas.getByRole('button', { name: /button/i });
     await expect(button).toBeVisible();
     // At least --control-height-md (44px): the WCAG 2.5.5 enhanced target size.
-    await expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    await expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(
+      44
+    );
   },
 };
 
@@ -42,9 +44,15 @@ export const ClickInteraction: Story = {
 async function expectDisabledButton(button: HTMLElement, onClick: () => void) {
   await expect(button).toBeDisabled();
   const buttonStyles = getComputedStyle(button);
-  await expect(buttonStyles.color).toBe(computedTokenColor('--disabled-text-color'));
-  await expect(buttonStyles.backgroundColor).toBe(computedTokenColor('--disabled-bg-color'));
-  await expect(buttonStyles.borderTopColor).toBe(computedTokenColor('--disabled-border-color'));
+  await expect(buttonStyles.color).toBe(
+    computedTokenColor('--disabled-text-color')
+  );
+  await expect(buttonStyles.backgroundColor).toBe(
+    computedTokenColor('--disabled-bg-color')
+  );
+  await expect(buttonStyles.borderTopColor).toBe(
+    computedTokenColor('--disabled-border-color')
+  );
   await expect(buttonStyles.cursor).toBe('not-allowed');
 
   // Clicking does nothing, and Tab skips it.
@@ -57,7 +65,10 @@ async function expectDisabledButton(button: HTMLElement, onClick: () => void) {
 export const Disabled: Story = {
   args: { disabled: true, children: 'Disabled' },
   play: async ({ canvas, args }) => {
-    await expectDisabledButton(canvas.getByRole('button', { name: 'Disabled' }), args.onClick);
+    await expectDisabledButton(
+      canvas.getByRole('button', { name: 'Disabled' }),
+      args.onClick
+    );
   },
 };
 
@@ -65,7 +76,10 @@ export const PrimaryDisabled: Story = {
   args: { disabled: true, children: 'Disabled' },
   render: (args) => <Button.Primary {...args} />,
   play: async ({ canvas, args }) => {
-    await expectDisabledButton(canvas.getByRole('button', { name: 'Disabled' }), args.onClick);
+    await expectDisabledButton(
+      canvas.getByRole('button', { name: 'Disabled' }),
+      args.onClick
+    );
   },
 };
 
@@ -87,7 +101,9 @@ export const KeyboardPress: Story = {
 export const AriaLabel: Story = {
   args: { 'aria-label': 'Delete draft', children: 'Delete' },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Delete draft' })).toBeVisible();
+    await expect(
+      canvas.getByRole('button', { name: 'Delete draft' })
+    ).toBeVisible();
   },
 };
 
@@ -97,12 +113,17 @@ async function expectIconButton(button: HTMLElement) {
   await expect(width).toBe(44);
   await expect(height).toBe(44);
   // The icon is decorative: the label is the only name.
-  await expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  await expect(button.querySelector('svg')).toHaveAttribute(
+    'aria-hidden',
+    'true'
+  );
 }
 
 /** Icon-only: a square button named by its label. */
 export const IconOnly: Story = {
-  render: (args) => <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} />,
+  render: (args) => (
+    <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} />
+  ),
   play: async ({ canvas, args }) => {
     const button = canvas.getByRole('button', { name: 'Delete' });
     await expectIconButton(button);
@@ -113,7 +134,9 @@ export const IconOnly: Story = {
 
 /** The label shows as a tooltip on hover, but screen readers hear it only once, as the name. */
 export const IconOnlyTooltip: Story = {
-  render: (args) => <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} />,
+  render: (args) => (
+    <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} />
+  ),
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Delete' });
     await expect(button).not.toHaveAttribute('aria-describedby');
@@ -121,28 +144,40 @@ export const IconOnlyTooltip: Story = {
     await expect(tooltip).toHaveAttribute('aria-hidden', 'true');
 
     await userEvent.hover(button);
-    await waitFor(() => expect(getComputedStyle(tooltip).visibility).toBe('visible'));
+    await waitFor(() =>
+      expect(getComputedStyle(tooltip).visibility).toBe('visible')
+    );
     await userEvent.unhover(button);
-    await waitFor(() => expect(getComputedStyle(tooltip).visibility).toBe('hidden'));
+    await waitFor(() =>
+      expect(getComputedStyle(tooltip).visibility).toBe('hidden')
+    );
 
     // Keyboard focus shows it too.
     await userEvent.tab();
     await expect(button).toHaveFocus();
-    await waitFor(() => expect(getComputedStyle(tooltip).visibility).toBe('visible'));
+    await waitFor(() =>
+      expect(getComputedStyle(tooltip).visibility).toBe('visible')
+    );
   },
 };
 
 export const PrimaryIconOnly: Story = {
-  render: (args) => <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} primary />,
+  render: (args) => (
+    <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} primary />
+  ),
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Delete' });
     await expectIconButton(button);
-    await expect(getComputedStyle(button).backgroundColor).toBe(computedTokenColor('--accent-bg-color'));
+    await expect(getComputedStyle(button).backgroundColor).toBe(
+      computedTokenColor('--accent-bg-color')
+    );
   },
 };
 
 export const DisabledIconOnly: Story = {
-  render: (args) => <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} disabled />,
+  render: (args) => (
+    <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} disabled />
+  ),
   play: async ({ canvas, args }) => {
     const button = canvas.getByRole('button', { name: 'Delete' });
     await expectIconButton(button);

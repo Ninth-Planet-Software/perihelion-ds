@@ -22,7 +22,9 @@ export const Default: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Card Title')).toBeVisible();
-    await expect(canvas.getByText('This is the card body content.')).toBeVisible();
+    await expect(
+      canvas.getByText('This is the card body content.')
+    ).toBeVisible();
   },
 };
 
@@ -35,9 +37,13 @@ export const DarkTheme: Story = {
   play: async ({ canvas }) => {
     const card = canvas.getByText('Card Title').closest('div')!;
     // --surface-bg-color in dark = --color-gray-900 (#1c1c21)
-    await expect(getComputedStyle(card).backgroundColor).toBe('rgb(28, 28, 33)');
+    await expect(getComputedStyle(card).backgroundColor).toBe(
+      'rgb(28, 28, 33)'
+    );
     // --body-text-color in dark = --color-gray-100 (#ececee)
-    await expect(getComputedStyle(document.body).color).toBe('rgb(236, 236, 238)');
+    await expect(getComputedStyle(document.body).color).toBe(
+      'rgb(236, 236, 238)'
+    );
   },
 };
 
@@ -50,7 +56,9 @@ export const LightTheme: Story = {
   play: async ({ canvas }) => {
     const card = canvas.getByText('Card Title').closest('div')!;
     // --surface-bg-color in light = --color-gray-0 (#ffffff)
-    await expect(getComputedStyle(card).backgroundColor).toBe('rgb(255, 255, 255)');
+    await expect(getComputedStyle(card).backgroundColor).toBe(
+      'rgb(255, 255, 255)'
+    );
   },
 };
 
@@ -71,7 +79,9 @@ export const DefaultBrand: Story = {
   play: async ({ canvas }) => {
     // Card.Status is an accent Badge. Light text = --accent-subtle-text-color
     // = --brand-800 = --color-amber-800 (#8f320e)
-    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(143, 50, 14)');
+    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe(
+      'rgb(143, 50, 14)'
+    );
     await expect(document.documentElement).not.toHaveAttribute('data-brand');
   },
 };
@@ -83,7 +93,9 @@ export const CoralBrand: Story = {
   tags: ['!dev'],
   play: async ({ canvas }) => {
     // Light text = --accent-subtle-text-color = --brand-800 = --color-coral-800 (#a0280f)
-    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(160, 40, 15)');
+    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe(
+      'rgb(160, 40, 15)'
+    );
   },
 };
 
@@ -94,7 +106,9 @@ export const IndigoBrandDark: Story = {
   tags: ['!dev'],
   play: async ({ canvas }) => {
     // Dark text = --accent-subtle-text-color = --brand-300 = --color-indigo-300 (#a5b4fc)
-    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(165, 180, 252)');
+    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe(
+      'rgb(165, 180, 252)'
+    );
   },
 };
 
@@ -160,8 +174,12 @@ export const WithStatus: Story = {
     const statusRect = status.getBoundingClientRect();
     const cardRect = card.getBoundingClientRect();
     const cardPaddingRight = parseFloat(getComputedStyle(card).paddingRight);
-    await expect(Math.round(statusRect.right)).toBe(Math.round(cardRect.right - cardPaddingRight));
-    await expect(statusRect.bottom).toBeLessThanOrEqual(title.getBoundingClientRect().top);
+    await expect(Math.round(statusRect.right)).toBe(
+      Math.round(cardRect.right - cardPaddingRight)
+    );
+    await expect(statusRect.bottom).toBeLessThanOrEqual(
+      title.getBoundingClientRect().top
+    );
   },
 };
 
@@ -172,7 +190,9 @@ export const WithStatusAndIcon: Story = {
       <>
         <Card.Icon>★</Card.Icon>
         <Card.Tag>Featured</Card.Tag>
-        <Card.Title>A card title long enough to wrap onto a second line</Card.Title>
+        <Card.Title>
+          A card title long enough to wrap onto a second line
+        </Card.Title>
         <Card.Content>Content below.</Card.Content>
         <Card.Status>Active</Card.Status>
       </>
@@ -186,10 +206,14 @@ export const WithStatusAndIcon: Story = {
   play: async ({ canvas }) => {
     const statusRect = canvas.getByText('Active').getBoundingClientRect();
     const tag = canvas.getByText('Featured');
-    await expect(statusRect.bottom).toBeLessThanOrEqual(tag.getBoundingClientRect().top);
+    await expect(statusRect.bottom).toBeLessThanOrEqual(
+      tag.getBoundingClientRect().top
+    );
     // The title isn't squeezed beside the status: it runs past the status's left edge.
     const title = canvas.getByRole('heading', { name: /long enough to wrap/ });
-    await expect(title.getBoundingClientRect().right).toBeGreaterThan(statusRect.left);
+    await expect(title.getBoundingClientRect().right).toBeGreaterThan(
+      statusRect.left
+    );
   },
 };
 
@@ -206,7 +230,9 @@ export const WithStatusTone: Story = {
   },
   play: async ({ canvas }) => {
     const status = canvas.getByText('Failed');
-    await expect(getComputedStyle(status).color).toBe(computedTokenColor('--danger-text-color'));
+    await expect(getComputedStyle(status).color).toBe(
+      computedTokenColor('--danger-text-color')
+    );
   },
 };
 
@@ -229,7 +255,9 @@ export const AsLink: Story = {
     await expect(link).toHaveAccessibleName(/opens in a new tab/i);
     // No browser link styling: no underline, text colour matches the page.
     await expect(getComputedStyle(link).textDecorationLine).toBe('none');
-    await expect(getComputedStyle(link).color).toBe(getComputedStyle(document.body).color);
+    await expect(getComputedStyle(link).color).toBe(
+      getComputedStyle(document.body).color
+    );
 
     // Accent line along the top appears on keyboard focus (same rule as
     // :hover; simulated pointer events can't trigger CSS :hover).

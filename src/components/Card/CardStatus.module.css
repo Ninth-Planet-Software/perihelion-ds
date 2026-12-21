@@ -1,6 +1,6 @@
 /* Its own row at the top of the card, on the right, wherever it sits in the
    markup. The card is a flex column, so order moves it first. */
 .card-status {
-    order: -1;
-    align-self: flex-end;
+  order: -1;
+  align-self: flex-end;
 }

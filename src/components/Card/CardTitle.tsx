@@ -1,4 +1,4 @@
-import styles from "./CardTitle.module.css";
+import styles from './CardTitle.module.css';
 
 interface CardTitleProps {
   children: React.ReactNode;
