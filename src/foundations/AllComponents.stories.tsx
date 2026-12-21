@@ -6,6 +6,7 @@ import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Icon } from '@components/Icon/Icon';
 import Modal from '@components/Modal/Modal';
+import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
 
 // Every component on one page, following the Theme and Brand toolbar menus.
@@ -120,7 +121,7 @@ function AllComponents() {
               <Icon icon={Plus} size="sm" /> Add item
             </Button>
           </Variant>
-          <Variant caption="Icon-only buttons">
+          <Variant caption="Icon-only buttons (hover or tab to see the label)">
             <div className={styles.iconRow}>
               <Button.Icon icon={Pencil} label="Edit" onClick={() => {}} />
               <Button.Icon icon={Trash} label="Delete" onClick={() => {}} primary />
@@ -128,6 +129,15 @@ function AllComponents() {
             </div>
           </Variant>
         </div>
+      </section>
+
+      <section className={styles.componentSection} aria-labelledby="tooltip-heading">
+        <h2 id="tooltip-heading">Tooltip</h2>
+        <Variant caption="Hover or tab to the button">
+          <Tooltip content="Saves a draft. Publish it separately.">
+            <Button onClick={() => {}}>Save draft</Button>
+          </Tooltip>
+        </Variant>
       </section>
 
       <section className={styles.componentSection} aria-labelledby="modal-heading">
@@ -152,11 +162,15 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('heading', { level: 2, name: 'Button' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Card' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Icon' })).toBeVisible();
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Tooltip' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Modal' })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Save draft' })).toHaveAccessibleDescription(
+      'Saves a draft. Publish it separately.'
+    );
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(9);
+    await expect(canvas.getAllByRole('button')).toHaveLength(10);
     await expect(canvas.getByRole('link', { name: /linked card/i })).toBeVisible();
 
     // The modal opens from its button and closes again.

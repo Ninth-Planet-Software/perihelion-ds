@@ -211,7 +211,7 @@ function Icons() {
                 <td>
                   <code>{'<Button.Icon icon={Trash} label="Delete" onClick={…} />'}</code>
                 </td>
-                <td>"Delete, button"</td>
+                <td>"Delete, button". The label also shows as a tooltip on hover and focus</td>
               </tr>
             </tbody>
           </table>

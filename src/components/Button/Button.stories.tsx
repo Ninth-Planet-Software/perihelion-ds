@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent } from 'storybook/test';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import { Trash } from 'lucide-react';
 import { Button } from './Button';
 
@@ -117,6 +117,27 @@ export const IconOnly: Story = {
     await expectIconButton(button);
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledOnce();
+  },
+};
+
+/** The label shows as a tooltip on hover, but screen readers hear it only once, as the name. */
+export const IconOnlyTooltip: Story = {
+  render: (args) => <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} />,
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Delete' });
+    await expect(button).not.toHaveAttribute('aria-describedby');
+    const tooltip = canvas.getByText('Delete');
+    await expect(tooltip).toHaveAttribute('aria-hidden', 'true');
+
+    await userEvent.hover(button);
+    await waitFor(() => expect(getComputedStyle(tooltip).visibility).toBe('visible'));
+    await userEvent.unhover(button);
+    await waitFor(() => expect(getComputedStyle(tooltip).visibility).toBe('hidden'));
+
+    // Keyboard focus shows it too.
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await waitFor(() => expect(getComputedStyle(tooltip).visibility).toBe('visible'));
   },
 };
 
