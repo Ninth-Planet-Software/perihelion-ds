@@ -1,3 +1,4 @@
+- [ ] Give theme toggle a show/hide menu option or option to exclude system `medium` `feature` _2026-12-21_
 - [x] Modal updates - needs all pieces and use tokens instead of hard-coded colors (box background `#fefefe` breaks dark mode: heading contrast 1.16:1 in TitleOnly story) `high` `feature` _2026-12-16_ → _2026-12-17_
 - [x] Button padding and radius to rem `high` `refactor` _2026-12-16_ → _2026-12-16_
 - [x] Brand palette for accent placeholders `high` `feature` _2026-12-16_ → _2026-12-17_
