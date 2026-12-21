@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
+import { computedTokenColor } from '@util/computedTokenColor';
 import { Card } from './Card';
 
 const meta = {
@@ -68,8 +69,9 @@ export const DefaultBrand: Story = {
   // Test-only: pins the theme/brand, so hidden from the sidebar ('!dev') but still run by vitest.
   tags: ['!dev'],
   play: async ({ canvas }) => {
-    // Light accent text = --brand-700 = --color-amber-700 (#b03f09)
-    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(176, 63, 9)');
+    // Card.Status is an accent Badge. Light text = --accent-subtle-text-color
+    // = --brand-800 = --color-amber-800 (#8f320e)
+    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(143, 50, 14)');
     await expect(document.documentElement).not.toHaveAttribute('data-brand');
   },
 };
@@ -80,8 +82,8 @@ export const CoralBrand: Story = {
   // Test-only: pins the theme/brand, so hidden from the sidebar ('!dev') but still run by vitest.
   tags: ['!dev'],
   play: async ({ canvas }) => {
-    // Light accent text = --brand-700 = --color-coral-700 (#c12d0d)
-    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(193, 45, 13)');
+    // Light text = --accent-subtle-text-color = --brand-800 = --color-coral-800 (#a0280f)
+    await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(160, 40, 15)');
   },
 };
 
@@ -91,7 +93,7 @@ export const IndigoBrandDark: Story = {
   // Test-only: pins the theme/brand, so hidden from the sidebar ('!dev') but still run by vitest.
   tags: ['!dev'],
   play: async ({ canvas }) => {
-    // Dark accent text = --brand-300 = --color-indigo-300 (#a5b4fc)
+    // Dark text = --accent-subtle-text-color = --brand-300 = --color-indigo-300 (#a5b4fc)
     await expect(getComputedStyle(canvas.getByText('Active')).color).toBe('rgb(165, 180, 252)');
   },
 };
@@ -149,6 +151,62 @@ export const WithStatus: Story = {
         <Card.Status>Active</Card.Status>
       </>
     ),
+  },
+  play: async ({ canvas }) => {
+    // The status gets its own row at the top right, above the title, whatever its order in the markup.
+    const status = canvas.getByText('Active');
+    const title = canvas.getByRole('heading', { name: 'Card with Status' });
+    const card = status.parentElement!;
+    const statusRect = status.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const cardPaddingRight = parseFloat(getComputedStyle(card).paddingRight);
+    await expect(Math.round(statusRect.right)).toBe(Math.round(cardRect.right - cardPaddingRight));
+    await expect(statusRect.bottom).toBeLessThanOrEqual(title.getBoundingClientRect().top);
+  },
+};
+
+/** The status sits above everything else, including an icon and tag, and the title keeps the full width. */
+export const WithStatusAndIcon: Story = {
+  args: {
+    children: (
+      <>
+        <Card.Icon>★</Card.Icon>
+        <Card.Tag>Featured</Card.Tag>
+        <Card.Title>A card title long enough to wrap onto a second line</Card.Title>
+        <Card.Content>Content below.</Card.Content>
+        <Card.Status>Active</Card.Status>
+      </>
+    ),
+  },
+  render: (args) => (
+    <div style={{ width: '20rem' }}>
+      <Card {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const statusRect = canvas.getByText('Active').getBoundingClientRect();
+    const tag = canvas.getByText('Featured');
+    await expect(statusRect.bottom).toBeLessThanOrEqual(tag.getBoundingClientRect().top);
+    // The title isn't squeezed beside the status: it runs past the status's left edge.
+    const title = canvas.getByRole('heading', { name: /long enough to wrap/ });
+    await expect(title.getBoundingClientRect().right).toBeGreaterThan(statusRect.left);
+  },
+};
+
+/** Card.Status takes any Badge tone. */
+export const WithStatusTone: Story = {
+  args: {
+    children: (
+      <>
+        <Card.Title>Deploy failed</Card.Title>
+        <Card.Content>The last build didn't finish.</Card.Content>
+        <Card.Status tone="danger">Failed</Card.Status>
+      </>
+    ),
+  },
+  play: async ({ canvas }) => {
+    const status = canvas.getByText('Failed');
+    await expect(getComputedStyle(status).color).toBe(computedTokenColor('--danger-text-color'));
   },
 };
 

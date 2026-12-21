@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
+import { computedTokenColor } from '@util/computedTokenColor';
 import { Button } from '@components/Button/Button';
 import lightColorTokens from '../../tokens/semantic/light/color.json';
 import darkColorTokens from '../../tokens/semantic/dark/color.json';
@@ -214,11 +215,7 @@ export const Overview: Story = {
   play: async ({ canvas }) => {
     // Links use the link token and keep their underline.
     const link = canvas.getByRole('link', { name: 'A link' });
-    const probe = document.createElement('div');
-    probe.style.color = 'var(--link-text-color)';
-    document.body.append(probe);
-    const linkColor = getComputedStyle(probe).color;
-    probe.remove();
+    const linkColor = computedTokenColor('--link-text-color');
     await expect(getComputedStyle(link).color).toBe(linkColor);
     await expect(getComputedStyle(link).textDecorationLine).toBe('underline');
 

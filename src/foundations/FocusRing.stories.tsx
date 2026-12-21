@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
+import { computedTokenColor } from '@util/computedTokenColor';
 import { Button } from '@components/Button/Button';
 import lightColorTokens from '../../tokens/semantic/light/color.json';
 import darkColorTokens from '../../tokens/semantic/dark/color.json';
@@ -178,11 +179,7 @@ export const Overview: Story = {
     const defaultButton = canvas.getByRole('button', { name: 'Default button' });
     await expect(defaultButton).toHaveFocus();
 
-    const probe = document.createElement('div');
-    probe.style.color = 'var(--focus-ring-color)';
-    document.body.append(probe);
-    const expectedColor = getComputedStyle(probe).color;
-    probe.remove();
+    const expectedColor = computedTokenColor('--focus-ring-color');
 
     const focusedStyles = getComputedStyle(defaultButton);
     await expect(focusedStyles.outlineStyle).toBe('solid');
