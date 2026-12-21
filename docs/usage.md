@@ -1,0 +1,154 @@
+# Using perihelion-ds in an app
+
+How to install the design system in a React app, load its styles, and use its components and helpers.
+
+## Requirements
+
+- React 19 and React DOM 19. They're peer dependencies, so the app supplies them.
+- A bundler that understands ES modules and CSS imports, such as Vite or Next.js.
+
+`lucide-react` is installed with the package; components that take an icon expect a Lucide icon.
+
+## Install
+
+The package is private, so it isn't on npm. Build it and install the packed file:
+
+```bash
+# In perihelion-ds
+pnpm build
+pnpm pack            # writes perihelion-ds-<version>.tgz
+
+# In the app
+pnpm add ../perihelion-ds/perihelion-ds-0.1.0.tgz
+```
+
+## Load the styles
+
+Import the stylesheet once, at the app's entry point or root layout. It holds the tokens, the base page styles, the light, dark and brand themes, and every component's styles.
+
+```tsx
+import 'perihelion-ds/styles.css';
+```
+
+The base styles set the page background, text colour and font on `body`, so the app doesn't need its own.
+
+## Import components
+
+Everything comes from the package root:
+
+```tsx
+import { Button, Card, Nav, PageHeader } from 'perihelion-ds';
+```
+
+Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.Link`, `Nav.Link`, `StatGroup.Stat`, `Modal.Title`, `Modal.Content`, `Modal.Actions`, `Card.Tag`.
+
+| Component    | What it's for                                                       |
+| ------------ | ------------------------------------------------------------------- |
+| Badge        | A short status or category label                                    |
+| Breadcrumbs  | The trail of pages leading to this one                              |
+| Button       | Actions; `Button.Link` styles a link as a button                    |
+| Card         | A boxed piece of content, optionally a link                         |
+| Eyebrow      | A small uppercase label above a heading or value                    |
+| ExternalLink | A link that opens in a new tab, with an icon and screen reader note |
+| FilterChips  | Filters as chips: one at a time, or several with `multiple`         |
+| Icon         | A Lucide icon at a token size                                       |
+| Modal        | A dialog over the page                                              |
+| Nav          | A navigation landmark with a list of links                          |
+| PageHeader   | The page's heading, with eyebrow, subtitle, breadcrumbs and actions |
+| StatGroup    | A row of figures with labels and optional details                   |
+| ThemeToggle  | Light, Dark and System theme choice                                 |
+| Tooltip      | A short description shown on hover and keyboard focus               |
+
+Each component's props, variants and examples are in Storybook (`pnpm storybook` in this repo).
+
+## Themes
+
+### Light and dark
+
+With no setting, the page follows the visitor's OS. `data-theme="light"` or `data-theme="dark"` on `<html>` forces one.
+
+`ThemeToggle` handles this: it sets `data-theme`, saves the choice in `localStorage`, and keeps other open tabs in step. Choosing System removes both.
+
+```tsx
+import { ThemeToggle } from 'perihelion-ds';
+
+<ThemeToggle />;
+```
+
+To stop a visitor who chose dark from seeing a flash of the light theme, add `themeScript()` to the top of `<head>`. It applies the saved choice before the page first paints.
+
+```tsx
+// Next.js root layout
+import { themeScript } from 'perihelion-ds';
+
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+  </head>
+  <body>{children}</body>
+</html>;
+```
+
+`suppressHydrationWarning` is needed because the script can set `data-theme` before React hydrates.
+
+To build your own control, use `useThemeChoice()`. Like `useState`, it returns the current choice and a function to change it: `const [themeChoice, chooseTheme] = useThemeChoice();`. `applyThemeChoice` and `currentThemeChoice` work without React.
+
+If the app stores the choice under its own key, pass the same key to `ThemeToggle` (`storageKey`), `useThemeChoice` and `themeScript`. The default is `THEME_STORAGE_KEY`.
+
+### Brands
+
+The accent colours come from the brand. Amber is the default; `data-brand="coral"` or `data-brand="indigo"` on `<html>` switches to another.
+
+```html
+<html lang="en" data-brand="coral"></html>
+```
+
+## Router links
+
+Breadcrumbs, Nav and `Button.Link` render a plain `<a>` by default. For client-side navigation, pass the router's link component as `linkComponent`:
+
+```tsx
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Nav, navCurrent } from 'perihelion-ds';
+
+function MainNav() {
+  const pathname = usePathname();
+
+  return (
+    <Nav label="Main" linkComponent={Link}>
+      <Nav.Link href="/" current={navCurrent(pathname, '/')}>
+        Home
+      </Nav.Link>
+      <Nav.Link href="/blog" current={navCurrent(pathname, '/blog')}>
+        Blog
+      </Nav.Link>
+    </Nav>
+  );
+}
+```
+
+The link component receives `href`, `className`, `aria-current` and `children` (`LinkComponentProps`). A router whose link takes `to` instead of `href`, such as React Router, needs a small wrapper:
+
+```tsx
+import { Link } from 'react-router';
+import type { LinkComponentProps } from 'perihelion-ds';
+
+function RouterLink({ href, ...props }: LinkComponentProps) {
+  return <Link to={href} {...props} />;
+}
+```
+
+`navCurrent(pathname, href)` marks a link as the current `'page'`, or as the `'section'` the page is in: `/blog` is the section for `/blog/my-post`. Home (`/`) only matches itself.
+
+## Customising
+
+Components read the tokens as CSS custom properties, such as `--accent-subtle-bg-color`, `--space-3` and `--radius-md`. Override a themed property in the app's CSS to change it everywhere it's used:
+
+```css
+:root {
+  --radius-md: 0.5rem;
+}
+```
+
+Override the role properties (`--page-bg-color`, `--body-text-color`, `--border-color` and so on), not the raw `--color-*` palette, so light and dark themes keep working. The full token list is in Storybook under Foundations.
