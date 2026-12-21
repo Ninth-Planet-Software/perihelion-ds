@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent } from 'storybook/test';
-import { Pencil, Plus, Settings, Trash, TriangleExclamationPoint } from 'lucide-react';
+import { CircleCheck, Pencil, Plus, Settings, Trash, TriangleExclamationPoint } from 'lucide-react';
+import { Badge } from '@components/Badge/Badge';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Icon } from '@components/Icon/Icon';
@@ -70,6 +71,35 @@ function AllComponents() {
             <Button.Primary onClick={() => {}} disabled>
               Primary disabled
             </Button.Primary>
+          </Variant>
+        </div>
+      </section>
+
+      <section className={styles.componentSection} aria-labelledby="badge-heading">
+        <h2 id="badge-heading">Badge</h2>
+        <div className={styles.variantRow}>
+          <Variant caption="Neutral">
+            <Badge>Draft</Badge>
+          </Variant>
+          <Variant caption="Accent">
+            <Badge tone="accent">New</Badge>
+          </Variant>
+          <Variant caption="Success">
+            <Badge tone="success">Live</Badge>
+          </Variant>
+          <Variant caption="Warning">
+            <Badge tone="warning">In progress</Badge>
+          </Variant>
+          <Variant caption="Danger">
+            <Badge tone="danger">Rejected</Badge>
+          </Variant>
+          <Variant caption="Info">
+            <Badge tone="info">Beta</Badge>
+          </Variant>
+          <Variant caption="With icon">
+            <Badge tone="success" icon={CircleCheck}>
+              Published
+            </Badge>
           </Variant>
         </div>
       </section>
@@ -160,6 +190,7 @@ type Story = StoryObj<typeof meta>;
 export const Gallery: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 2, name: 'Button' })).toBeVisible();
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Badge' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Card' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Icon' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Tooltip' })).toBeVisible();

@@ -1,0 +1,50 @@
+/* Every badge has a tone class, which sets the three --badge colours. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* Hug the text, even inside a flex or grid parent that stretches its children. */
+  width: fit-content;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-thin) solid var(--badge-border-color);
+  border-radius: var(--radius-full);
+  background-color: var(--badge-bg-color);
+  color: var(--badge-text-color);
+  white-space: nowrap;
+}
+
+.badge-neutral {
+  --badge-text-color: var(--neutral-subtle-text-color);
+  --badge-bg-color: var(--neutral-subtle-bg-color);
+  --badge-border-color: var(--neutral-subtle-border-color);
+}
+
+.badge-accent {
+  --badge-text-color: var(--accent-subtle-text-color);
+  --badge-bg-color: var(--accent-subtle-bg-color);
+  --badge-border-color: var(--accent-subtle-border-color);
+}
+
+.badge-success {
+  --badge-text-color: var(--success-text-color);
+  --badge-bg-color: var(--success-bg-color);
+  --badge-border-color: var(--success-border-color);
+}
+
+.badge-warning {
+  --badge-text-color: var(--warning-text-color);
+  --badge-bg-color: var(--warning-bg-color);
+  --badge-border-color: var(--warning-border-color);
+}
+
+.badge-danger {
+  --badge-text-color: var(--danger-text-color);
+  --badge-bg-color: var(--danger-bg-color);
+  --badge-border-color: var(--danger-border-color);
+}
+
+.badge-info {
+  --badge-text-color: var(--info-text-color);
+  --badge-bg-color: var(--info-bg-color);
+  --badge-border-color: var(--info-border-color);
+}

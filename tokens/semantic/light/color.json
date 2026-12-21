@@ -172,6 +172,40 @@
       "$description": "Pressed background for neutral controls."
     }
   },
+  "neutral-subtle": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.gray.700}",
+      "$description": "Text on a subtle neutral background, such as a neutral badge."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.100}",
+      "$description": "Subtle neutral background, such as a neutral badge."
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.gray.300}",
+      "$description": "Border around a subtle neutral background."
+    }
+  },
+  "accent-subtle": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{brand.800}",
+      "$description": "Text on a subtle accent background, such as an accent badge."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{brand.50}",
+      "$description": "Subtle accent background, such as an accent badge. The solid accent is --accent-bg-color."
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{brand.700}",
+      "$description": "Border around a subtle accent background."
+    }
+  },
   "link": {
     "text-color": {
       "$type": "color",

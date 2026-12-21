@@ -97,6 +97,21 @@ Every status uses the same steps of its hue:
 
 Text passes 4.5:1 on its status background, the surface and the page, and borders pass 3:1 on the surface, in both themes. The lowest is warning text on the light page, at 6.34:1. Yellow's 600 step only reaches 2.94:1 as a border on white, which is why light mode uses 700 for borders. The **Foundations/Status Colours** page shows every value and checks the contrast in its test.
 
+### Subtle neutral and accent
+
+The same text, background and border trio as the status colours, for things that aren't a status: a neutral label, or something new or featured. Badge uses them for its `neutral` and `accent` tones. The solid accent (`--accent-bg-color`) stays for primary buttons.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--neutral-subtle-text-color` | `--color-gray-700` | `--color-gray-200` |
+| `--neutral-subtle-bg-color` | `--color-gray-100` | `--color-gray-800` |
+| `--neutral-subtle-border-color` | `--color-gray-300` | `--color-gray-600` |
+| `--accent-subtle-text-color` | `--brand-800` | `--brand-300` |
+| `--accent-subtle-bg-color` | `--brand-50` | `--brand-950` |
+| `--accent-subtle-border-color` | `--brand-700` | `--brand-400` |
+
+Text passes 4.5:1 on its background, the surface and the page, for every brand in both themes. The lowest is Corona Coral accent text on the light page, at 6.93:1. The Badge `Tones` story checks every tone, brand and theme.
+
 ### Focus ring
 
 `global.css` gives every element the same keyboard focus outline with `:focus-visible`, so mouse clicks don't show it. Components shouldn't remove or restyle it.

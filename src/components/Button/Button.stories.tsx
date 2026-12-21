@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import { Trash } from 'lucide-react';
+import { computedTokenColor } from '@util/computedTokenColor';
 import { Button } from './Button';
 
 const meta = {
@@ -37,16 +38,6 @@ export const ClickInteraction: Story = {
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
 };
-
-/** Resolves a custom property to the colour the browser computes for it. */
-function computedTokenColor(propertyName: string): string {
-  const probe = document.createElement('div');
-  probe.style.color = `var(${propertyName})`;
-  document.body.append(probe);
-  const color = getComputedStyle(probe).color;
-  probe.remove();
-  return color;
-}
 
 async function expectDisabledButton(button: HTMLElement, onClick: () => void) {
   await expect(button).toBeDisabled();
