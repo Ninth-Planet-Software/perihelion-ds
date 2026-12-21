@@ -9,7 +9,10 @@ import tableStyles from './DocsTable.module.css';
 // globally in global.css from the heading-1 … heading-6 tokens; h1–h3 are
 // fluid, so resize the canvas to see them change between 320px and 1024px.
 
-const tokenValues = generatedTokens as unknown as Record<string, string | number>;
+const tokenValues = generatedTokens as unknown as Record<
+  string,
+  string | number
+>;
 const remInPixels = 16;
 
 const fontSizeSteps = ['base', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'];
@@ -54,7 +57,10 @@ interface TypeSampleProps {
 
 function TypeSample({ sampleProperties, children }: TypeSampleProps) {
   return (
-    <span className={styles.typeSample} style={sampleProperties as React.CSSProperties}>
+    <span
+      className={styles.typeSample}
+      style={sampleProperties as React.CSSProperties}
+    >
       {children}
     </span>
   );
@@ -65,17 +71,23 @@ function Typography() {
     <div className={pageStyles.docsPage}>
       <h1>Typography</h1>
       <p>
-        Font sizes use a 1.2 (minor third) scale from 16px, the minimum size. Small screens use a gentler 1.125 (major
-        second) scale with the same step names. Headings are styled globally from the role tokens, and every heading
-        grows fluidly from its small-screen size on a 320px screen to full size at 1024px.
+        Font sizes use a 1.2 (minor third) scale from 16px, the minimum size.
+        Small screens use a gentler 1.125 (major second) scale with the same
+        step names. Headings are styled globally from the role tokens, and every
+        heading grows fluidly from its small-screen size on a 320px screen to
+        full size at 1024px.
       </p>
 
-      <section className={pageStyles.docsSection} aria-labelledby="type-roles-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="type-roles-heading"
+      >
         <h2 id="type-roles-heading">Type roles</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
             <caption className="visually-hidden">
-              Body and heading role tokens. Each column header is a token name; replace {'{role}'} with the row's role.
+              Body and heading role tokens. Each column header is a token name;
+              replace {'{role}'} with the row's role.
             </caption>
             <thead>
               <tr>
@@ -118,7 +130,9 @@ function Typography() {
                     </TypeSample>
                   </td>
                   <td>
-                    <code>{displayFontSize(tokenValue(`${role}-font-size`))}</code>
+                    <code>
+                      {displayFontSize(tokenValue(`${role}-font-size`))}
+                    </code>
                   </td>
                   <td>{tokenValue(`${role}-font-weight`)}</td>
                   <td>{tokenValue(`${role}-line-height`)}</td>
@@ -130,12 +144,16 @@ function Typography() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="font-size-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="font-size-heading"
+      >
         <h2 id="font-size-heading">Font sizes</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
             <caption className="visually-hidden">
-              Font size scales. Each token column header is a token name; replace {'{step}'} with the row's step.
+              Font size scales. Each token column header is a token name;
+              replace {'{step}'} with the row's step.
             </caption>
             <thead>
               <tr>
@@ -162,7 +180,11 @@ function Typography() {
                   <td>{tokenValue(`font-size-mobile-${step}`)}</td>
                   <td>{remToPixels(tokenValue(`font-size-mobile-${step}`))}</td>
                   <td>
-                    <TypeSample sampleProperties={{ '--sample-font-size': `var(--font-size-${step})` }}>
+                    <TypeSample
+                      sampleProperties={{
+                        '--sample-font-size': `var(--font-size-${step})`,
+                      }}
+                    >
                       Perihelion
                     </TypeSample>
                   </td>
@@ -173,7 +195,10 @@ function Typography() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="font-weight-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="font-weight-heading"
+      >
         <h2 id="font-weight-heading">Font weights</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Font weight tokens</caption>
@@ -192,7 +217,11 @@ function Typography() {
                 </th>
                 <td>{tokenValue(`font-weight-${step}`)}</td>
                 <td>
-                  <TypeSample sampleProperties={{ '--sample-font-weight': `var(--font-weight-${step})` }}>
+                  <TypeSample
+                    sampleProperties={{
+                      '--sample-font-weight': `var(--font-weight-${step})`,
+                    }}
+                  >
                     Perihelion
                   </TypeSample>
                 </td>
@@ -202,7 +231,10 @@ function Typography() {
         </table>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="line-height-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="line-height-heading"
+      >
         <h2 id="line-height-heading">Line heights</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Line height tokens</caption>
@@ -225,7 +257,10 @@ function Typography() {
         </table>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="letter-spacing-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="letter-spacing-heading"
+      >
         <h2 id="letter-spacing-heading">Letter spacing</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Letter spacing tokens</caption>
@@ -244,7 +279,11 @@ function Typography() {
                 </th>
                 <td>{tokenValue(`letter-spacing-${step}`)}</td>
                 <td>
-                  <TypeSample sampleProperties={{ '--sample-letter-spacing': `var(--letter-spacing-${step})` }}>
+                  <TypeSample
+                    sampleProperties={{
+                      '--sample-letter-spacing': `var(--letter-spacing-${step})`,
+                    }}
+                  >
                     PERIHELION
                   </TypeSample>
                 </td>
@@ -268,23 +307,32 @@ type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {
   play: async ({ canvas }) => {
-    const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const sizeInRem = (element: HTMLElement) => parseFloat(getComputedStyle(element).fontSize) / rootFontSize;
+    const rootFontSize = parseFloat(
+      getComputedStyle(document.documentElement).fontSize
+    );
+    const sizeInRem = (element: HTMLElement) =>
+      parseFloat(getComputedStyle(element).fontSize) / rootFontSize;
 
     // The page's h1 uses the global heading-1 role. The test viewport is wider
     // than 1024px, so the fluid h1 is at its max (3xl).
-    await expect(sizeInRem(canvas.getByRole('heading', { level: 1 }))).toBeCloseTo(2.5, 2);
+    await expect(
+      sizeInRem(canvas.getByRole('heading', { level: 1 }))
+    ).toBeCloseTo(2.5, 2);
 
     // Every data set is a table with column headers.
     const tables = canvas.getAllByRole('table');
     await expect(tables).toHaveLength(5);
     for (const table of tables) {
-      await expect(table.querySelectorAll('th[scope="col"]').length).toBeGreaterThan(1);
+      await expect(
+        table.querySelectorAll('th[scope="col"]').length
+      ).toBeGreaterThan(1);
     }
 
     // Nothing on the page is below the 16px minimum.
     for (const element of canvas.getAllByText(/./)) {
-      await expect(parseFloat(getComputedStyle(element).fontSize)).toBeGreaterThanOrEqual(16);
+      await expect(
+        parseFloat(getComputedStyle(element).fontSize)
+      ).toBeGreaterThanOrEqual(16);
     }
   },
 };

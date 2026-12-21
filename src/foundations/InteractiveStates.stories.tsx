@@ -7,7 +7,13 @@ import darkColorTokens from '../../tokens/semantic/dark/color.json';
 import styles from './InteractiveStates.module.css';
 import pageStyles from './DocsPage.module.css';
 import tableStyles from './DocsTable.module.css';
-import { brandThemes, contrastRatio, contrastResult, referenceHex, referenceLabel } from './tokenUtils';
+import {
+  brandThemes,
+  contrastRatio,
+  contrastResult,
+  referenceHex,
+  referenceLabel,
+} from './tokenUtils';
 
 // Documents hover, pressed, link and disabled colours. Values are read from
 // the semantic token JSON, so this page can't drift from the source.
@@ -52,25 +58,57 @@ interface ContrastCheck {
 
 // Pairs that depend on the brand: checked for every brand in both themes.
 const brandChecks: ContrastCheck[] = [
-  { label: 'Primary text on hover', foreground: ['on-accent', 'text-color'], background: ['accent', 'bg-hover-color'] },
-  { label: 'Primary text on press', foreground: ['on-accent', 'text-color'], background: ['accent', 'bg-active-color'] },
-  { label: 'Link on page', foreground: ['link', 'text-color'], background: ['page', 'bg-color'] },
-  { label: 'Link on surface', foreground: ['link', 'text-color'], background: ['surface', 'bg-color'] },
-  { label: 'Hovered link on page', foreground: ['link', 'text-hover-color'], background: ['page', 'bg-color'] },
+  {
+    label: 'Primary text on hover',
+    foreground: ['on-accent', 'text-color'],
+    background: ['accent', 'bg-hover-color'],
+  },
+  {
+    label: 'Primary text on press',
+    foreground: ['on-accent', 'text-color'],
+    background: ['accent', 'bg-active-color'],
+  },
+  {
+    label: 'Link on page',
+    foreground: ['link', 'text-color'],
+    background: ['page', 'bg-color'],
+  },
+  {
+    label: 'Link on surface',
+    foreground: ['link', 'text-color'],
+    background: ['surface', 'bg-color'],
+  },
+  {
+    label: 'Hovered link on page',
+    foreground: ['link', 'text-hover-color'],
+    background: ['page', 'bg-color'],
+  },
 ];
 
 // Pairs that don't use the brand: checked once per theme.
 const neutralChecks: ContrastCheck[] = [
-  { label: 'Text on hover', foreground: ['body', 'text-color'], background: ['neutral', 'bg-hover-color'] },
-  { label: 'Text on press', foreground: ['body', 'text-color'], background: ['neutral', 'bg-active-color'] },
+  {
+    label: 'Text on hover',
+    foreground: ['body', 'text-color'],
+    background: ['neutral', 'bg-hover-color'],
+  },
+  {
+    label: 'Text on press',
+    foreground: ['body', 'text-color'],
+    background: ['neutral', 'bg-active-color'],
+  },
 ];
 
-function checkRatio(check: ContrastCheck, tokens: SemanticColors, brandHue: string): number {
+function checkRatio(
+  check: ContrastCheck,
+  tokens: SemanticColors,
+  brandHue: string
+): number {
   const [foregroundGroup, foregroundProperty] = check.foreground;
   const [backgroundGroup, backgroundProperty] = check.background;
   return contrastRatio(
     referenceHex(tokens[foregroundGroup][foregroundProperty].$value, brandHue),
-    referenceHex(tokens[backgroundGroup][backgroundProperty].$value, brandHue),
+    referenceHex(tokens[backgroundGroup][backgroundProperty].$value, brandHue)
   );
 }
 
@@ -80,14 +118,21 @@ function InteractiveStates() {
     <div className={pageStyles.docsPage}>
       <h1>Interactive states</h1>
       <p>
-        Hover and pressed colours for buttons, link colours, and disabled styles. Hover and press go darker in light mode
-        and lighter in dark mode, so text contrast only goes up. Links keep their underline, because the link colour is
-        too close to body text to set them apart on its own.
+        Hover and pressed colours for buttons, link colours, and disabled
+        styles. Hover and press go darker in light mode and lighter in dark
+        mode, so text contrast only goes up. Links keep their underline, because
+        the link colour is too close to body text to set them apart on its own.
       </p>
 
-      <section className={pageStyles.docsSection} aria-labelledby="states-sample-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="states-sample-heading"
+      >
         <h2 id="states-sample-heading">Try it</h2>
-        <p>Hover, press or Tab to the samples. Disabled buttons can't be clicked or focused.</p>
+        <p>
+          Hover, press or Tab to the samples. Disabled buttons can't be clicked
+          or focused.
+        </p>
         <div className={styles.stateSamples}>
           <Button onClick={() => {}}>Default</Button>
           <Button.Primary onClick={() => {}}>Primary</Button.Primary>
@@ -101,11 +146,16 @@ function InteractiveStates() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="states-tokens-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="states-tokens-heading"
+      >
         <h2 id="states-tokens-heading">State tokens</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Interactive state tokens with light and dark values</caption>
+            <caption className="visually-hidden">
+              Interactive state tokens with light and dark values
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Token</th>
@@ -124,7 +174,9 @@ function InteractiveStates() {
                   </th>
                   {themes.map((theme) => (
                     <td key={theme.name}>
-                      <code>{referenceLabel(theme.tokens[group][property].$value)}</code>
+                      <code>
+                        {referenceLabel(theme.tokens[group][property].$value)}
+                      </code>
                     </td>
                   ))}
                   <td>{lightTokens[group][property].$description}</td>
@@ -135,15 +187,20 @@ function InteractiveStates() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="states-contrast-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="states-contrast-heading"
+      >
         <h2 id="states-contrast-heading">Contrast (WCAG AA)</h2>
         <p>
-          Text needs at least {minimumTextContrast}:1. Disabled controls are exempt from contrast minimums, so they
-          aren't checked here.
+          Text needs at least {minimumTextContrast}:1. Disabled controls are
+          exempt from contrast minimums, so they aren't checked here.
         </p>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Brand-dependent state contrast for each brand and theme</caption>
+            <caption className="visually-hidden">
+              Brand-dependent state contrast for each brand and theme
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Brand</th>
@@ -163,17 +220,22 @@ function InteractiveStates() {
                     <td>{theme.name}</td>
                     {brandChecks.map((check) => (
                       <td key={check.label}>
-                        {contrastResult(checkRatio(check, theme.tokens, brand.hue), minimumTextContrast)}
+                        {contrastResult(
+                          checkRatio(check, theme.tokens, brand.hue),
+                          minimumTextContrast
+                        )}
                       </td>
                     ))}
                   </tr>
-                )),
+                ))
               )}
             </tbody>
           </table>
         </div>
         <table className={tableStyles.docsTable}>
-          <caption className="visually-hidden">Neutral button state contrast for each theme</caption>
+          <caption className="visually-hidden">
+            Neutral button state contrast for each theme
+          </caption>
           <thead>
             <tr>
               <th scope="col">Theme</th>
@@ -190,7 +252,10 @@ function InteractiveStates() {
                 <th scope="row">{theme.name}</th>
                 {neutralChecks.map((check) => (
                   <td key={check.label}>
-                    {contrastResult(checkRatio(check, theme.tokens, brandThemes[0].hue), minimumTextContrast)}
+                    {contrastResult(
+                      checkRatio(check, theme.tokens, brandThemes[0].hue),
+                      minimumTextContrast
+                    )}
                   </td>
                 ))}
               </tr>
@@ -220,7 +285,9 @@ export const Overview: Story = {
     await expect(getComputedStyle(link).textDecorationLine).toBe('underline');
 
     // Every state passes AA for every brand and theme.
-    const expectedPasses = brandThemes.length * themes.length * brandChecks.length + themes.length * neutralChecks.length;
+    const expectedPasses =
+      brandThemes.length * themes.length * brandChecks.length +
+      themes.length * neutralChecks.length;
     await expect(canvas.queryAllByText(/Fail$/)).toHaveLength(0);
     await expect(canvas.getAllByText(/Pass$/)).toHaveLength(expectedPasses);
   },

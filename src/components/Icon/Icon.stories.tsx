@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { Check, Plus, Settings, Trash, TriangleExclamationPoint } from 'lucide-react';
+import {
+  Check,
+  Plus,
+  Settings,
+  Trash,
+  TriangleExclamationPoint,
+} from 'lucide-react';
 import { Button } from '@components/Button/Button';
 import { Icon, type IconSize } from './Icon';
 
@@ -45,7 +51,9 @@ export const Default: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
+    <div
+      style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}
+    >
       <Icon {...args} size="sm" />
       <Icon {...args} size="md" />
       <Icon {...args} size="lg" />
@@ -57,7 +65,9 @@ export const Sizes: Story = {
     // --icon-size-sm, md, lg and xl.
     await expect(icons.map(renderedWidth)).toEqual([16, 24, 32, 48]);
     for (const icon of icons) {
-      await expect(renderedWidth(icon)).toBe(icon.getBoundingClientRect().height);
+      await expect(renderedWidth(icon)).toBe(
+        icon.getBoundingClientRect().height
+      );
     }
   },
 };
@@ -90,7 +100,9 @@ export const InheritsTextColour: Story = {
   play: async ({ canvas, canvasElement }) => {
     const text = canvas.getByText('Payment failed');
     const icon = canvasElement.querySelector('svg')!;
-    await expect(getComputedStyle(icon).stroke).toBe(getComputedStyle(text).color);
+    await expect(getComputedStyle(icon).stroke).toBe(
+      getComputedStyle(text).color
+    );
   },
 };
 
@@ -104,6 +116,8 @@ export const InButton: Story = {
   ),
   play: async ({ canvas }) => {
     // The button's name is its text alone.
-    await expect(canvas.getByRole('button', { name: 'Add item' })).toBeVisible();
+    await expect(
+      canvas.getByRole('button', { name: 'Add item' })
+    ).toBeVisible();
   },
 };

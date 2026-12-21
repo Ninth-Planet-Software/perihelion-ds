@@ -20,7 +20,12 @@ interface TooltipProps {
   kind?: TooltipKind;
 }
 
-function Tooltip({ content, children, side = 'top', kind = 'description' }: TooltipProps) {
+function Tooltip({
+  content,
+  children,
+  side = 'top',
+  kind = 'description',
+}: TooltipProps) {
   const tooltipId = useId();
   const { isOpen, tooltipRef, anchorHandlers } = useTooltip(side);
 

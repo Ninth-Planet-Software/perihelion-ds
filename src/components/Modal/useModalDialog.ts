@@ -7,7 +7,10 @@ import { useEffect } from 'react';
  * the rest of the page inert (no Tab, clicks or screen reader access). close()
  * returns focus to whatever had it before the dialog opened.
  */
-export function useModalDialog(dialogRef: React.RefObject<HTMLDialogElement | null>, isOpen: boolean) {
+export function useModalDialog(
+  dialogRef: React.RefObject<HTMLDialogElement | null>,
+  isOpen: boolean
+) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) {

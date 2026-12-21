@@ -1,61 +1,61 @@
 /* Shared table styling for the Foundations documentation pages. */
 
 .docsTable {
-    /* Size to content, even as a direct child of a flex column. */
-    align-self: flex-start;
-    border-collapse: collapse;
+  /* Size to content, even as a direct child of a flex column. */
+  align-self: flex-start;
+  border-collapse: collapse;
+  text-align: start;
+
+  & caption {
     text-align: start;
+    color: var(--muted-text-color);
+  }
 
-    & caption {
-        text-align: start;
-        color: var(--muted-text-color);
+  & th,
+  & td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-width-thin) solid var(--border-color);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  & thead th {
+    background-color: var(--table-header-bg-color);
+    color: var(--heading-text-color);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Alternating row colours. */
+  & tbody tr {
+    background-color: var(--table-row-bg-color);
+
+    &:nth-child(even) {
+      background-color: var(--table-row-alt-bg-color);
     }
+  }
 
-    & th,
-    & td {
-        padding: var(--space-2) var(--space-3);
-        border-bottom: var(--border-width-thin) solid var(--border-color);
-        text-align: start;
-        vertical-align: middle;
-    }
-
-    & thead th {
-        background-color: var(--table-header-bg-color);
-        color: var(--heading-text-color);
-        font-weight: var(--font-weight-semibold);
-    }
-
-    /* Alternating row colours. */
-    & tbody tr {
-        background-color: var(--table-row-bg-color);
-
-        &:nth-child(even) {
-            background-color: var(--table-row-alt-bg-color);
-        }
-    }
-
-    /* Keep row-header token names on one line; column headers may wrap. */
-    & tbody th code {
-        white-space: nowrap;
-    }
+  /* Keep row-header token names on one line; column headers may wrap. */
+  & tbody th code {
+    white-space: nowrap;
+  }
 }
 
 .tableScroller {
-    overflow-x: auto;
+  overflow-x: auto;
 }
 
 /* A colour swatch beside its value, for colour token tables. */
 .swatchCell {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .swatchColor {
-    flex-shrink: 0;
-    width: 3rem;
-    height: 2rem;
-    border: var(--border-width-thin) solid var(--border-color);
-    border-radius: var(--radius-sm);
-    background-color: var(--swatch-color);
+  flex-shrink: 0;
+  width: 3rem;
+  height: 2rem;
+  border: var(--border-width-thin) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--swatch-color);
 }

@@ -32,7 +32,11 @@ function rgbToHex(rgb: string): string {
 
 /** The tooltip is in the page while hidden, so check what's actually visible. */
 async function expectTooltipShown(tooltip: HTMLElement, isShown: boolean) {
-  await waitFor(() => expect(getComputedStyle(tooltip).visibility).toBe(isShown ? 'visible' : 'hidden'));
+  await waitFor(() =>
+    expect(getComputedStyle(tooltip).visibility).toBe(
+      isShown ? 'visible' : 'hidden'
+    )
+  );
 }
 
 /** Shows on hover and hides when the pointer leaves. */
@@ -43,14 +47,19 @@ export const Default: Story = {
     await expectTooltipShown(tooltip, false);
 
     // Screen readers hear the tooltip as the button's description, even before it shows.
-    await expect(button).toHaveAccessibleDescription('Saves a draft. Publish it separately.');
+    await expect(button).toHaveAccessibleDescription(
+      'Saves a draft. Publish it separately.'
+    );
 
     await userEvent.hover(button);
     await expectTooltipShown(tooltip, true);
 
     // Text contrast passes WCAG AA.
     const tooltipStyles = getComputedStyle(tooltip);
-    const ratio = contrastRatio(rgbToHex(tooltipStyles.color), rgbToHex(tooltipStyles.backgroundColor));
+    const ratio = contrastRatio(
+      rgbToHex(tooltipStyles.color),
+      rgbToHex(tooltipStyles.backgroundColor)
+    );
     await expect(ratio).toBeGreaterThanOrEqual(4.5);
 
     await userEvent.unhover(button);
@@ -108,14 +117,19 @@ export const FlipsBelow: Story = {
     const tooltip = canvas.getByRole('tooltip', { hidden: true });
     await userEvent.hover(button);
     await expectTooltipShown(tooltip, true);
-    await expect(tooltip.getBoundingClientRect().top).toBeGreaterThan(button.getBoundingClientRect().bottom);
+    await expect(tooltip.getBoundingClientRect().top).toBeGreaterThan(
+      button.getBoundingClientRect().bottom
+    );
   },
 };
 
 /** Near the left edge, it slides right to stay on screen. */
 export const StaysOnScreen: Story = {
   parameters: { layout: 'fullscreen' },
-  args: { content: 'A longer tooltip that would run off the left edge if it stayed centred.' },
+  args: {
+    content:
+      'A longer tooltip that would run off the left edge if it stayed centred.',
+  },
   render: (args) => (
     <div style={{ padding: 'var(--space-10) var(--space-1)' }}>
       <Tooltip {...args}>
@@ -130,7 +144,9 @@ export const StaysOnScreen: Story = {
     await expectTooltipShown(tooltip, true);
     const tooltipRect = tooltip.getBoundingClientRect();
     await expect(tooltipRect.left).toBeGreaterThanOrEqual(8);
-    await expect(tooltipRect.right).toBeLessThanOrEqual(document.documentElement.clientWidth - 8);
+    await expect(tooltipRect.right).toBeLessThanOrEqual(
+      document.documentElement.clientWidth - 8
+    );
   },
 };
 
@@ -157,7 +173,13 @@ export const AsLabel: Story = {
 export const InStretchingParent: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (
-    <div style={{ display: 'flex', flexDirection: 'column', paddingTop: 'var(--space-10)' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        paddingTop: 'var(--space-10)',
+      }}
+    >
       <Tooltip {...args}>
         <Button onClick={fn()}>Save</Button>
       </Tooltip>

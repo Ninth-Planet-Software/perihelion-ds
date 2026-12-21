@@ -25,8 +25,14 @@ interface ShadowToken {
 const shadowSteps = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 type ShadowStep = (typeof shadowSteps)[number];
 
-const lightScale = lightShadowTokens.shadow as unknown as Record<ShadowStep, ShadowToken>;
-const darkScale = darkShadowTokens.shadow as unknown as Record<ShadowStep, ShadowToken>;
+const lightScale = lightShadowTokens.shadow as unknown as Record<
+  ShadowStep,
+  ShadowToken
+>;
+const darkScale = darkShadowTokens.shadow as unknown as Record<
+  ShadowStep,
+  ShadowToken
+>;
 
 // "{color.black-alpha.20}" -> "black 20%"
 function describeColor(reference: string): string {
@@ -39,15 +45,21 @@ function Shadows() {
     <div className={pageStyles.docsPage}>
       <h1>Shadows</h1>
       <p>
-        Shadows are themed: dark mode uses stronger colours so elevation stays visible on dark surfaces. Light comes
-        from above, so there is no horizontal offset. Samples follow the Theme toolbar menu.
+        Shadows are themed: dark mode uses stronger colours so elevation stays
+        visible on dark surfaces. Light comes from above, so there is no
+        horizontal offset. Samples follow the Theme toolbar menu.
       </p>
 
-      <section className={pageStyles.docsSection} aria-labelledby="shadow-scale-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="shadow-scale-heading"
+      >
         <h2 id="shadow-scale-heading">Shadow scale</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Shadow tokens with geometry, colour per theme and a sample</caption>
+            <caption className="visually-hidden">
+              Shadow tokens with geometry, colour per theme and a sample
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Token</th>
@@ -74,7 +86,11 @@ function Shadows() {
                 <td className={styles.sampleCell}>
                   <div
                     className={styles.shadowSample}
-                    style={{ '--sample-shadow': 'var(--shadow-none)' } as React.CSSProperties}
+                    style={
+                      {
+                        '--sample-shadow': 'var(--shadow-none)',
+                      } as React.CSSProperties
+                    }
                     aria-hidden="true"
                   />
                 </td>
@@ -101,7 +117,11 @@ function Shadows() {
                     <td className={styles.sampleCell}>
                       <div
                         className={styles.shadowSample}
-                        style={{ '--sample-shadow': `var(--shadow-${step})` } as React.CSSProperties}
+                        style={
+                          {
+                            '--sample-shadow': `var(--shadow-${step})`,
+                          } as React.CSSProperties
+                        }
                         aria-hidden="true"
                       />
                     </td>
@@ -113,7 +133,10 @@ function Shadows() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="shadow-roles-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="shadow-roles-heading"
+      >
         <h2 id="shadow-roles-heading">Shadow roles</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Shadow role tokens</caption>
@@ -153,10 +176,14 @@ type Story = StoryObj<typeof meta>;
 export const Overview: Story = {
   play: async ({ canvas }) => {
     // One row per scale step plus --shadow-none.
-    await expect(canvas.getAllByRole('row')).toHaveLength(1 + shadowSteps.length + 1 + 2);
+    await expect(canvas.getAllByRole('row')).toHaveLength(
+      1 + shadowSteps.length + 1 + 2
+    );
     // The dialog role resolves to the same shadow as --shadow-xl.
     const rootStyles = getComputedStyle(document.documentElement);
-    await expect(rootStyles.getPropertyValue('--shadow-dialog').trim()).not.toBe('');
+    await expect(
+      rootStyles.getPropertyValue('--shadow-dialog').trim()
+    ).not.toBe('');
     const probe = document.createElement('div');
     document.body.append(probe);
     probe.style.boxShadow = 'var(--shadow-dialog)';

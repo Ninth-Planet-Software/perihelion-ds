@@ -18,7 +18,10 @@ interface Token<Value> {
 
 /** Token entries of a group, skipping $type and $description. */
 function tokenEntries<Value>(group: object): [string, Token<Value>][] {
-  return Object.entries(group).filter(([name]) => !name.startsWith('$')) as [string, Token<Value>][];
+  return Object.entries(group).filter(([name]) => !name.startsWith('$')) as [
+    string,
+    Token<Value>,
+  ][];
 }
 
 function toPixels(value: string): string {
@@ -36,7 +39,13 @@ interface SizeTableProps {
   sampleClassName?: string;
 }
 
-function SizeTable({ id, title, prefix, group, sampleClassName }: SizeTableProps) {
+function SizeTable({
+  id,
+  title,
+  prefix,
+  group,
+  sampleClassName,
+}: SizeTableProps) {
   return (
     <section className={pageStyles.docsSection} aria-labelledby={id}>
       <h2 id={id}>{title}</h2>
@@ -69,7 +78,11 @@ function SizeTable({ id, title, prefix, group, sampleClassName }: SizeTableProps
                   <td>
                     <span
                       className={sampleClassName}
-                      style={{ '--layout-sample-size': `var(--${prefix}-${name})` } as React.CSSProperties}
+                      style={
+                        {
+                          '--layout-sample-size': `var(--${prefix}-${name})`,
+                        } as React.CSSProperties
+                      }
                       aria-hidden="true"
                     />
                   </td>
@@ -87,7 +100,10 @@ function LayoutAndSizing() {
   return (
     <div className={pageStyles.docsPage}>
       <h1>Layout and sizing</h1>
-      <p>Border widths, icon and control sizes, container widths, breakpoints and stacking order.</p>
+      <p>
+        Border widths, icon and control sizes, container widths, breakpoints and
+        stacking order.
+      </p>
 
       <SizeTable
         id="border-width-heading"
@@ -117,14 +133,20 @@ function LayoutAndSizing() {
         group={sizeTokens['container-width']}
       />
 
-      <section className={pageStyles.docsSection} aria-labelledby="breakpoint-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="breakpoint-heading"
+      >
         <h2 id="breakpoint-heading">Breakpoints</h2>
         <p>
-          CSS custom properties don't work inside <code>@media</code>, so write the value itself in media queries. Styles
-          are mobile-first: use <code>min-width</code>.
+          CSS custom properties don't work inside <code>@media</code>, so write
+          the value itself in media queries. Styles are mobile-first: use{' '}
+          <code>min-width</code>.
         </p>
         <table className={tableStyles.docsTable}>
-          <caption className="visually-hidden">Breakpoint tokens and how to use them in media queries</caption>
+          <caption className="visually-hidden">
+            Breakpoint tokens and how to use them in media queries
+          </caption>
           <thead>
             <tr>
               <th scope="col">Token</th>
@@ -134,28 +156,35 @@ function LayoutAndSizing() {
             </tr>
           </thead>
           <tbody>
-            {tokenEntries<string>(breakpointTokens.breakpoint).map(([name, token]) => (
-              <tr key={name}>
-                <th scope="row">
-                  <code>--breakpoint-{name}</code>
-                </th>
-                <td>
-                  <code>{token.$value}</code>
-                </td>
-                <td>{token.$description}</td>
-                <td>
-                  <code>@media (min-width: {token.$value})</code>
-                </td>
-              </tr>
-            ))}
+            {tokenEntries<string>(breakpointTokens.breakpoint).map(
+              ([name, token]) => (
+                <tr key={name}>
+                  <th scope="row">
+                    <code>--breakpoint-{name}</code>
+                  </th>
+                  <td>
+                    <code>{token.$value}</code>
+                  </td>
+                  <td>{token.$description}</td>
+                  <td>
+                    <code>@media (min-width: {token.$value})</code>
+                  </td>
+                </tr>
+              )
+            )}
           </tbody>
         </table>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="z-index-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="z-index-heading"
+      >
         <h2 id="z-index-heading">Stacking order</h2>
         <table className={tableStyles.docsTable}>
-          <caption className="visually-hidden">z-index tokens, lowest to highest</caption>
+          <caption className="visually-hidden">
+            z-index tokens, lowest to highest
+          </caption>
           <thead>
             <tr>
               <th scope="col">Token</th>
@@ -164,17 +193,19 @@ function LayoutAndSizing() {
             </tr>
           </thead>
           <tbody>
-            {tokenEntries<number>(zIndexTokens['z-index']).map(([name, token]) => (
-              <tr key={name}>
-                <th scope="row">
-                  <code>--z-index-{name}</code>
-                </th>
-                <td>
-                  <code>{token.$value}</code>
-                </td>
-                <td>{token.$description}</td>
-              </tr>
-            ))}
+            {tokenEntries<number>(zIndexTokens['z-index']).map(
+              ([name, token]) => (
+                <tr key={name}>
+                  <th scope="row">
+                    <code>--z-index-{name}</code>
+                  </th>
+                  <td>
+                    <code>{token.$value}</code>
+                  </td>
+                  <td>{token.$description}</td>
+                </tr>
+              )
+            )}
           </tbody>
         </table>
       </section>
@@ -197,10 +228,16 @@ export const Overview: Story = {
     const tables = canvas.getAllByRole('table');
     await expect(tables).toHaveLength(6);
     for (const table of tables) {
-      await expect(table.querySelectorAll('th[scope="col"]').length).toBeGreaterThan(1);
+      await expect(
+        table.querySelectorAll('th[scope="col"]').length
+      ).toBeGreaterThan(1);
     }
     // The z-index scale is in ascending order.
-    const zIndexValues = tokenEntries<number>(zIndexTokens['z-index']).map(([, token]) => token.$value);
-    await expect(zIndexValues).toEqual([...zIndexValues].sort((first, second) => first - second));
+    const zIndexValues = tokenEntries<number>(zIndexTokens['z-index']).map(
+      ([, token]) => token.$value
+    );
+    await expect(zIndexValues).toEqual(
+      [...zIndexValues].sort((first, second) => first - second)
+    );
   },
 };

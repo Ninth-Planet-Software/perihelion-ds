@@ -29,7 +29,10 @@ interface ThemeRing {
   surfaceHex: string;
 }
 
-function themeRing(name: ThemeRing['name'], tokens: typeof lightColorTokens): ThemeRing {
+function themeRing(
+  name: ThemeRing['name'],
+  tokens: typeof lightColorTokens
+): ThemeRing {
   const page = parseColorReference(tokens.page['bg-color'].$value);
   const surface = parseColorReference(tokens.surface['bg-color'].$value);
   return {
@@ -40,7 +43,10 @@ function themeRing(name: ThemeRing['name'], tokens: typeof lightColorTokens): Th
   };
 }
 
-const themeRings = [themeRing('Light', lightColorTokens), themeRing('Dark', darkColorTokens)];
+const themeRings = [
+  themeRing('Light', lightColorTokens),
+  themeRing('Dark', darkColorTokens),
+];
 const ringBackgrounds = ['page', 'surface'] as const;
 
 function remToPixels(remValue: string): string {
@@ -52,11 +58,15 @@ function FocusRing() {
     <div className={pageStyles.docsPage}>
       <h1>Focus ring</h1>
       <p>
-        Every element shows the same outline when it gets keyboard focus. <code>global.css</code> applies it with{' '}
-        <code>:focus-visible</code>, so mouse clicks don't show it. Components shouldn't remove or restyle it.
+        Every element shows the same outline when it gets keyboard focus.{' '}
+        <code>global.css</code> applies it with <code>:focus-visible</code>, so
+        mouse clicks don't show it. Components shouldn't remove or restyle it.
       </p>
 
-      <section className={pageStyles.docsSection} aria-labelledby="focus-sample-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="focus-sample-heading"
+      >
         <h2 id="focus-sample-heading">Try it</h2>
         <p>Press Tab to move focus through these samples.</p>
         <div className={styles.focusSamples}>
@@ -66,10 +76,15 @@ function FocusRing() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="focus-tokens-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="focus-tokens-heading"
+      >
         <h2 id="focus-tokens-heading">Focus ring tokens</h2>
         <table className={tableStyles.docsTable}>
-          <caption className="visually-hidden">Focus ring tokens with light and dark values</caption>
+          <caption className="visually-hidden">
+            Focus ring tokens with light and dark values
+          </caption>
           <thead>
             <tr>
               <th scope="col">Token</th>
@@ -113,12 +128,20 @@ function FocusRing() {
         </table>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="focus-contrast-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="focus-contrast-heading"
+      >
         <h2 id="focus-contrast-heading">Contrast (WCAG AA)</h2>
-        <p>The ring needs at least {minimumRingContrast}:1 against whatever is behind it.</p>
+        <p>
+          The ring needs at least {minimumRingContrast}:1 against whatever is
+          behind it.
+        </p>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Focus ring contrast for each brand and theme</caption>
+            <caption className="visually-hidden">
+              Focus ring contrast for each brand and theme
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Brand</th>
@@ -143,17 +166,31 @@ function FocusRing() {
                         <span className={tableStyles.swatchCell}>
                           <span
                             className={tableStyles.swatchColor}
-                            style={{ '--swatch-color': ringHex } as React.CSSProperties}
+                            style={
+                              {
+                                '--swatch-color': ringHex,
+                              } as React.CSSProperties
+                            }
                             aria-hidden="true"
                           />
                           <code>{ringHex}</code>
                         </span>
                       </td>
-                      <td>{contrastResult(contrastRatio(ringHex, theme.pageHex), minimumRingContrast)}</td>
-                      <td>{contrastResult(contrastRatio(ringHex, theme.surfaceHex), minimumRingContrast)}</td>
+                      <td>
+                        {contrastResult(
+                          contrastRatio(ringHex, theme.pageHex),
+                          minimumRingContrast
+                        )}
+                      </td>
+                      <td>
+                        {contrastResult(
+                          contrastRatio(ringHex, theme.surfaceHex),
+                          minimumRingContrast
+                        )}
+                      </td>
                     </tr>
                   );
-                }),
+                })
               )}
             </tbody>
           </table>
@@ -176,7 +213,9 @@ export const Overview: Story = {
   play: async ({ canvas }) => {
     // Keyboard focus shows the token-driven ring.
     await userEvent.tab();
-    const defaultButton = canvas.getByRole('button', { name: 'Default button' });
+    const defaultButton = canvas.getByRole('button', {
+      name: 'Default button',
+    });
     await expect(defaultButton).toHaveFocus();
 
     const expectedColor = computedTokenColor('--focus-ring-color');
@@ -189,6 +228,8 @@ export const Overview: Story = {
 
     // The ring passes 3:1 on page and surface for every brand and theme.
     await expect(canvas.queryAllByText(/Fail$/)).toHaveLength(0);
-    await expect(canvas.getAllByText(/Pass$/)).toHaveLength(brandThemes.length * themeRings.length * ringBackgrounds.length);
+    await expect(canvas.getAllByText(/Pass$/)).toHaveLength(
+      brandThemes.length * themeRings.length * ringBackgrounds.length
+    );
   },
 };

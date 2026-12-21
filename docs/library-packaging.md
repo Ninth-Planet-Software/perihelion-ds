@@ -26,7 +26,10 @@ import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 
-const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+const dirname =
+  typeof __dirname !== 'undefined'
+    ? __dirname
+    : path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
@@ -47,7 +50,9 @@ export default defineConfig({
       },
     },
   },
-  test: { /* keep existing test config unchanged */ },
+  test: {
+    /* keep existing test config unchanged */
+  },
 });
 ```
 
@@ -128,10 +133,10 @@ Storybook (`pnpm storybook`) imports directly from source and is independent of 
 
 No separate repo is needed — this repo produces two independent outputs:
 
-| Output | Command | Directory | Purpose |
-|---|---|---|---|
-| Component library | `pnpm build` | `dist/` | Published to npm, imported by consumers |
-| Storybook site | `pnpm build-storybook` | `storybook-static/` | Static site for public documentation |
+| Output            | Command                | Directory           | Purpose                                 |
+| ----------------- | ---------------------- | ------------------- | --------------------------------------- |
+| Component library | `pnpm build`           | `dist/`             | Published to npm, imported by consumers |
+| Storybook site    | `pnpm build-storybook` | `storybook-static/` | Static site for public documentation    |
 
 `storybook-static/` is a self-contained HTML/JS/CSS site deployable to any static host.
 

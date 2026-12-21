@@ -2,6 +2,14 @@
   "font": {
     "$type": "fontFamily",
     "sans": { "$value": ["system-ui", "Helvetica", "Arial", "sans-serif"] },
-    "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"] }
+    "mono": {
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ]
+    }
   }
 }

@@ -4,10 +4,21 @@ import { CircleCheck } from 'lucide-react';
 import lightColorTokens from '../../../tokens/semantic/light/color.json';
 import darkColorTokens from '../../../tokens/semantic/dark/color.json';
 import { computedTokenColor } from '@util/computedTokenColor';
-import { brandThemes, contrastRatio, referenceHex } from '../../foundations/tokenUtils';
+import {
+  brandThemes,
+  contrastRatio,
+  referenceHex,
+} from '../../foundations/tokenUtils';
 import { Badge, type BadgeTone } from './Badge';
 
-const tones = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const satisfies BadgeTone[];
+const tones = [
+  'neutral',
+  'accent',
+  'success',
+  'warning',
+  'danger',
+  'info',
+] as const satisfies BadgeTone[];
 
 /** The semantic token group each tone uses. */
 const toneTokenGroups: Record<BadgeTone, string> = {
@@ -44,9 +55,15 @@ type Story = StoryObj<typeof meta>;
 async function expectToneColours(badge: HTMLElement, tone: BadgeTone) {
   const tokenGroup = toneTokenGroups[tone];
   const badgeStyles = getComputedStyle(badge);
-  await expect(badgeStyles.color).toBe(computedTokenColor(`--${tokenGroup}-text-color`));
-  await expect(badgeStyles.backgroundColor).toBe(computedTokenColor(`--${tokenGroup}-bg-color`));
-  await expect(badgeStyles.borderTopColor).toBe(computedTokenColor(`--${tokenGroup}-border-color`));
+  await expect(badgeStyles.color).toBe(
+    computedTokenColor(`--${tokenGroup}-text-color`)
+  );
+  await expect(badgeStyles.backgroundColor).toBe(
+    computedTokenColor(`--${tokenGroup}-bg-color`)
+  );
+  await expect(badgeStyles.borderTopColor).toBe(
+    computedTokenColor(`--${tokenGroup}-border-color`)
+  );
 }
 
 /** Neutral by default. A badge is plain text to screen readers. */
@@ -55,7 +72,9 @@ export const Default: Story = {
     const badge = canvas.getByText('Draft');
     await expectToneColours(badge, 'neutral');
     // At least 16px text, like the rest of the page.
-    await expect(parseFloat(getComputedStyle(badge).fontSize)).toBeGreaterThanOrEqual(16);
+    await expect(
+      parseFloat(getComputedStyle(badge).fontSize)
+    ).toBeGreaterThanOrEqual(16);
   },
 };
 
@@ -89,7 +108,10 @@ export const Tones: Story = {
             referenceHex(group['text-color'].$value, brand.hue),
             referenceHex(group['bg-color'].$value, brand.hue)
           );
-          await expect(ratio, `${tone} badge, ${brand.name}`).toBeGreaterThanOrEqual(4.5);
+          await expect(
+            ratio,
+            `${tone} badge, ${brand.name}`
+          ).toBeGreaterThanOrEqual(4.5);
         }
       }
     }

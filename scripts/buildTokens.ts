@@ -31,14 +31,19 @@ import StyleDictionary from 'style-dictionary';
 import type { Config, LogConfig } from 'style-dictionary/types';
 import { fileHeader, formattedVariables } from 'style-dictionary/utils';
 
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rootDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..'
+);
 const tokensDir = path.join(rootDir, 'tokens');
 const buildPath = path.join(rootDir, 'src/styles/generated') + path.sep;
 
 const primitiveSource = path.join(tokensDir, 'primitive/**/*.json');
 const globalSource = path.join(tokensDir, 'global/**/*.json');
-const themeSource = (theme: string) => path.join(tokensDir, `semantic/${theme}/**/*.json`);
-const brandFile = (brand: string) => path.join(tokensDir, `brand/${brand}.json`);
+const themeSource = (theme: string) =>
+  path.join(tokensDir, `semantic/${theme}/**/*.json`);
+const brandFile = (brand: string) =>
+  path.join(tokensDir, `brand/${brand}.json`);
 
 export const defaultBrand = 'amber';
 
@@ -50,7 +55,8 @@ const fluidMaxViewportRem = 64;
 
 function remValue(value: string): number {
   const match = /^(-?[\d.]+)rem$/.exec(String(value).trim());
-  if (!match) throw new Error(`Fluid font sizes need rem values, got "${value}"`);
+  if (!match)
+    throw new Error(`Fluid font sizes need rem values, got "${value}"`);
   return Number(match[1]);
 }
 
@@ -65,17 +71,27 @@ StyleDictionary.registerTransform({
   transitive: true,
   filter: (token) => (token.$type ?? token.type) === 'fluidFontSize',
   transform: (token) => {
-    const { min, max } = (token.$value ?? token.value) as { min: string; max: string };
+    const { min, max } = (token.$value ?? token.value) as {
+      min: string;
+      max: string;
+    };
     const minRem = remValue(min);
     const maxRem = remValue(max);
-    const slope = (maxRem - minRem) / (fluidMaxViewportRem - fluidMinViewportRem);
+    const slope =
+      (maxRem - minRem) / (fluidMaxViewportRem - fluidMinViewportRem);
     const interceptRem = minRem - slope * fluidMinViewportRem;
     return `clamp(${minRem}rem, ${roundTo(interceptRem, 4)}rem + ${roundTo(slope * 100, 4)}vw, ${maxRem}rem)`;
   },
 });
 
-const cssTransforms = [...StyleDictionary.hooks.transformGroups.css, 'fontSize/fluid'];
-const jsTransforms = [...StyleDictionary.hooks.transformGroups.js, 'fontSize/fluid'];
+const cssTransforms = [
+  ...StyleDictionary.hooks.transformGroups.css,
+  'fontSize/fluid',
+];
+const jsTransforms = [
+  ...StyleDictionary.hooks.transformGroups.js,
+  'fontSize/fluid',
+];
 
 StyleDictionary.registerFormat({
   name: 'css/dark-theme',
@@ -88,7 +104,10 @@ StyleDictionary.registerFormat({
       usesDtcg: true,
     });
     const indent = (text: string) =>
-      text.split('\n').map((line) => `  ${line}`).join('\n');
+      text
+        .split('\n')
+        .map((line) => `  ${line}`)
+        .join('\n');
     return `${header}[data-theme='dark'] {
 ${variables}
 }
@@ -105,7 +124,12 @@ ${indent(variables)}
 function lightConfig(log: LogConfig): Config {
   return {
     log,
-    source: [primitiveSource, brandFile(defaultBrand), globalSource, themeSource('light')],
+    source: [
+      primitiveSource,
+      brandFile(defaultBrand),
+      globalSource,
+      themeSource('light'),
+    ],
     platforms: {
       css: {
         transforms: cssTransforms,
@@ -146,7 +170,8 @@ function darkConfig(log: LogConfig): Config {
             destination: 'tokens-dark.css',
             format: 'css/dark-theme',
             // Primitives are already on :root via tokens.css.
-            filter: (token) => path.resolve(token.filePath).startsWith(darkSemanticDir),
+            filter: (token) =>
+              path.resolve(token.filePath).startsWith(darkSemanticDir),
           },
         ],
       },
@@ -166,8 +191,13 @@ function brandConfig(brand: string, log: LogConfig): Config {
           {
             destination: 'unused.css',
             format: 'css/variables',
-            options: { selector: `[data-brand='${brand}']`, outputReferences: true, showFileHeader: false },
-            filter: (token) => path.resolve(token.filePath) === brandFile(brand),
+            options: {
+              selector: `[data-brand='${brand}']`,
+              outputReferences: true,
+              showFileHeader: false,
+            },
+            filter: (token) =>
+              path.resolve(token.filePath) === brandFile(brand),
           },
         ],
       },
@@ -177,7 +207,10 @@ function brandConfig(brand: string, log: LogConfig): Config {
 
 async function listBrands(): Promise<string[]> {
   const files = await fs.readdir(path.join(tokensDir, 'brand'));
-  return files.filter((file) => file.endsWith('.json')).map((file) => path.basename(file, '.json')).sort();
+  return files
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => path.basename(file, '.json'))
+    .sort();
 }
 
 // Every non-default brand goes into one file, so adding a brand only means
@@ -186,12 +219,20 @@ async function buildBrands(log: LogConfig) {
   const brandBlocks: string[] = [];
   for (const brand of await listBrands()) {
     if (brand === defaultBrand) continue;
-    const outputs = await new StyleDictionary(brandConfig(brand, log)).formatPlatform('css');
-    brandBlocks.push(...outputs.map((formatted) => String(formatted.output).trim()));
+    const outputs = await new StyleDictionary(
+      brandConfig(brand, log)
+    ).formatPlatform('css');
+    brandBlocks.push(
+      ...outputs.map((formatted) => String(formatted.output).trim())
+    );
   }
-  const header = '/**\n * Do not edit directly, this file was auto-generated.\n */\n\n';
+  const header =
+    '/**\n * Do not edit directly, this file was auto-generated.\n */\n\n';
   await fs.mkdir(buildPath, { recursive: true });
-  await fs.writeFile(path.join(buildPath, 'tokens-brands.css'), header + brandBlocks.join('\n\n') + '\n');
+  await fs.writeFile(
+    path.join(buildPath, 'tokens-brands.css'),
+    header + brandBlocks.join('\n\n') + '\n'
+  );
 }
 
 export async function buildTokens({ quiet = false } = {}) {

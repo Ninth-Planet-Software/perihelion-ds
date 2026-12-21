@@ -1,12 +1,12 @@
 .shadowSample {
-    width: 6rem;
-    height: 3.5rem;
-    border-radius: var(--radius-md);
-    background-color: var(--surface-bg-color);
-    box-shadow: var(--sample-shadow);
+  width: 6rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-bg-color);
+  box-shadow: var(--sample-shadow);
 }
 
 /* Extra room so the larger shadows aren't clipped by the row. */
 .sampleCell {
-    padding-block: var(--space-4);
+  padding-block: var(--space-4);
 }

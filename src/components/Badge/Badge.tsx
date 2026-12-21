@@ -3,7 +3,13 @@ import styles from './Badge.module.css';
 import { useClassNames } from '@util/useClassNames';
 import { Icon } from '@components/Icon/Icon';
 
-export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+export type BadgeTone =
+  | 'neutral'
+  | 'accent'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'info';
 
 interface BadgeProps {
   /** The badge text. It carries the meaning, so colour is never the only cue. */
@@ -24,7 +30,12 @@ const toneClassNames: Record<BadgeTone, string> = {
   info: styles.badgeInfo,
 };
 
-function Badge({ children, tone = 'neutral', icon, className = '' }: BadgeProps) {
+function Badge({
+  children,
+  tone = 'neutral',
+  icon,
+  className = '',
+}: BadgeProps) {
   const badgeClass = useClassNames(styles.badge, toneClassNames[tone], {
     [className]: className !== '',
   });

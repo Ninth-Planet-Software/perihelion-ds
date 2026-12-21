@@ -17,8 +17,14 @@ interface MotionToken<Value> {
 const durationSteps = ['fast', 'base', 'slow', 'slower'] as const;
 const easingSteps = ['standard', 'enter', 'exit', 'linear'] as const;
 
-const durations = motionTokens.duration as unknown as Record<(typeof durationSteps)[number], MotionToken<string>>;
-const easings = motionTokens.easing as unknown as Record<(typeof easingSteps)[number], MotionToken<number[]>>;
+const durations = motionTokens.duration as unknown as Record<
+  (typeof durationSteps)[number],
+  MotionToken<string>
+>;
+const easings = motionTokens.easing as unknown as Record<
+  (typeof easingSteps)[number],
+  MotionToken<number[]>
+>;
 
 interface MotionSampleProps {
   duration: string;
@@ -48,8 +54,9 @@ function Motion() {
     <div className={pageStyles.docsPage}>
       <h1>Motion</h1>
       <p>
-        Durations and easing curves for transitions. When someone sets their system to reduce motion,{' '}
-        <code>global.css</code> sets every duration to <code>0s</code>, so changes happen instantly.
+        Durations and easing curves for transitions. When someone sets their
+        system to reduce motion, <code>global.css</code> sets every duration to{' '}
+        <code>0s</code>, so changes happen instantly.
       </p>
 
       <div className={styles.motionControls}>
@@ -58,11 +65,16 @@ function Motion() {
         </Button.Primary>
       </div>
 
-      <section className={pageStyles.docsSection} aria-labelledby="duration-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="duration-heading"
+      >
         <h2 id="duration-heading">Durations</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Duration tokens, shown with the standard easing</caption>
+            <caption className="visually-hidden">
+              Duration tokens, shown with the standard easing
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Token</th>
@@ -82,7 +94,11 @@ function Motion() {
                   </td>
                   <td>{durations[step].$description}</td>
                   <td>
-                    <MotionSample duration={`--duration-${step}`} easing="--easing-standard" isPlaying={isPlaying} />
+                    <MotionSample
+                      duration={`--duration-${step}`}
+                      easing="--easing-standard"
+                      isPlaying={isPlaying}
+                    />
                   </td>
                 </tr>
               ))}
@@ -91,11 +107,16 @@ function Motion() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="easing-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="easing-heading"
+      >
         <h2 id="easing-heading">Easing</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Easing tokens, shown with the slower duration</caption>
+            <caption className="visually-hidden">
+              Easing tokens, shown with the slower duration
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Token</th>
@@ -115,7 +136,11 @@ function Motion() {
                   </td>
                   <td>{easings[step].$description}</td>
                   <td>
-                    <MotionSample duration="--duration-slower" easing={`--easing-${step}`} isPlaying={isPlaying} />
+                    <MotionSample
+                      duration="--duration-slower"
+                      easing={`--easing-${step}`}
+                      isPlaying={isPlaying}
+                    />
                   </td>
                 </tr>
               ))}
@@ -141,10 +166,16 @@ export const Overview: Story = {
     await expect(canvas.getAllByRole('table')).toHaveLength(2);
 
     // Each sample uses its token's timing.
-    const slowSample = canvas.getByTestId('motion-sample---duration-slow---easing-standard');
+    const slowSample = canvas.getByTestId(
+      'motion-sample---duration-slow---easing-standard'
+    );
     await expect(getComputedStyle(slowSample).transitionDuration).toBe('0.25s');
-    const exitSample = canvas.getByTestId('motion-sample---duration-slower---easing-exit');
-    await expect(getComputedStyle(exitSample).transitionTimingFunction).toBe('cubic-bezier(0.3, 0, 1, 1)');
+    const exitSample = canvas.getByTestId(
+      'motion-sample---duration-slower---easing-exit'
+    );
+    await expect(getComputedStyle(exitSample).transitionTimingFunction).toBe(
+      'cubic-bezier(0.3, 0, 1, 1)'
+    );
 
     // Playing moves every dot to the end of its track; the button then resets.
     const playButton = canvas.getByRole('button', { name: 'Play samples' });

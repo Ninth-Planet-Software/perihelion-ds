@@ -37,7 +37,12 @@ function designTokens(): Plugin {
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [designTokens(), react(), dts({ insertTypesEntry: true }), patchCssModules()],
+  plugins: [
+    designTokens(),
+    react(),
+    dts({ insertTypesEntry: true }),
+    patchCssModules(),
+  ],
   resolve: {
     alias: {
       '@components': src('components'),

@@ -5,12 +5,29 @@ import { Card } from '@components/Card/Card';
 import styles from './BrandThemes.module.css';
 import pageStyles from './DocsPage.module.css';
 import tableStyles from './DocsTable.module.css';
-import { brandThemes, contrastRatio, contrastResult, paletteHex } from './tokenUtils';
+import {
+  brandThemes,
+  contrastRatio,
+  contrastResult,
+  paletteHex,
+} from './tokenUtils';
 
 // Documents the brand themes: each brand's scale and the contrast of the
 // accent roles built from it. Add a brand here when adding tokens/brand/<name>.json.
 
-const scaleSteps = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+const scaleSteps = [
+  '50',
+  '100',
+  '200',
+  '300',
+  '400',
+  '500',
+  '600',
+  '700',
+  '800',
+  '900',
+  '950',
+];
 
 interface ContrastRole {
   role: string;
@@ -22,12 +39,48 @@ interface ContrastRole {
 // Mirrors tokens/semantic/{light,dark}/color.json: accent text/bg use brand
 // 700 (light) and 300 (dark); borders use 600 and 400; cards sit on gray 0 / 900.
 const contrastRoles: ContrastRole[] = [
-  { role: 'Accent text on card', theme: 'Light', minimum: 4.5, ratioFor: (hue) => contrastRatio(paletteHex(hue, '700'), paletteHex('gray', '0')) },
-  { role: 'Accent border on card', theme: 'Light', minimum: 3, ratioFor: (hue) => contrastRatio(paletteHex(hue, '600'), paletteHex('gray', '0')) },
-  { role: 'Text on accent background', theme: 'Light', minimum: 4.5, ratioFor: (hue) => contrastRatio(paletteHex('gray', '0'), paletteHex(hue, '700')) },
-  { role: 'Accent text on card', theme: 'Dark', minimum: 4.5, ratioFor: (hue) => contrastRatio(paletteHex(hue, '300'), paletteHex('gray', '900')) },
-  { role: 'Accent border on card', theme: 'Dark', minimum: 3, ratioFor: (hue) => contrastRatio(paletteHex(hue, '400'), paletteHex('gray', '900')) },
-  { role: 'Text on accent background', theme: 'Dark', minimum: 4.5, ratioFor: (hue) => contrastRatio(paletteHex('gray', '950'), paletteHex(hue, '300')) },
+  {
+    role: 'Accent text on card',
+    theme: 'Light',
+    minimum: 4.5,
+    ratioFor: (hue) =>
+      contrastRatio(paletteHex(hue, '700'), paletteHex('gray', '0')),
+  },
+  {
+    role: 'Accent border on card',
+    theme: 'Light',
+    minimum: 3,
+    ratioFor: (hue) =>
+      contrastRatio(paletteHex(hue, '600'), paletteHex('gray', '0')),
+  },
+  {
+    role: 'Text on accent background',
+    theme: 'Light',
+    minimum: 4.5,
+    ratioFor: (hue) =>
+      contrastRatio(paletteHex('gray', '0'), paletteHex(hue, '700')),
+  },
+  {
+    role: 'Accent text on card',
+    theme: 'Dark',
+    minimum: 4.5,
+    ratioFor: (hue) =>
+      contrastRatio(paletteHex(hue, '300'), paletteHex('gray', '900')),
+  },
+  {
+    role: 'Accent border on card',
+    theme: 'Dark',
+    minimum: 3,
+    ratioFor: (hue) =>
+      contrastRatio(paletteHex(hue, '400'), paletteHex('gray', '900')),
+  },
+  {
+    role: 'Text on accent background',
+    theme: 'Dark',
+    minimum: 4.5,
+    ratioFor: (hue) =>
+      contrastRatio(paletteHex('gray', '950'), paletteHex(hue, '300')),
+  },
 ];
 
 function BrandThemes() {
@@ -35,16 +88,22 @@ function BrandThemes() {
     <div className={pageStyles.docsPage}>
       <h1>Brand themes</h1>
       <p>
-        Set <code>data-brand</code> on <code>&lt;html&gt;</code> to switch brand. It works with either colour theme. Use
-        the Brand and Theme toolbar menus to preview.
+        Set <code>data-brand</code> on <code>&lt;html&gt;</code> to switch
+        brand. It works with either colour theme. Use the Brand and Theme
+        toolbar menus to preview.
       </p>
 
-      <section className={styles.liveSample} aria-labelledby="live-sample-heading">
+      <section
+        className={styles.liveSample}
+        aria-labelledby="live-sample-heading"
+      >
         <h2 id="live-sample-heading">Live sample</h2>
         <Card url="https://example.com">
           <Card.Tag>Featured</Card.Tag>
           <Card.Title>Perihelion</Card.Title>
-          <Card.Content>Follows the Brand and Theme toolbar settings.</Card.Content>
+          <Card.Content>
+            Follows the Brand and Theme toolbar settings.
+          </Card.Content>
           <Card.Status>Active</Card.Status>
         </Card>
         <div className={styles.buttonRow}>
@@ -53,7 +112,10 @@ function BrandThemes() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="brands-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="brands-heading"
+      >
         <h2 id="brands-heading">Brands</h2>
         <table className={tableStyles.docsTable}>
           <caption className="visually-hidden">Available brands</caption>
@@ -73,7 +135,8 @@ function BrandThemes() {
                   <code>{brand.attribute}</code>
                 </td>
                 <td>
-                  <code>--color-{brand.hue}-50</code> … <code>--color-{brand.hue}-950</code>
+                  <code>--color-{brand.hue}-50</code> …{' '}
+                  <code>--color-{brand.hue}-950</code>
                 </td>
                 <td>{brand.description}</td>
               </tr>
@@ -82,11 +145,16 @@ function BrandThemes() {
         </table>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="scales-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="scales-heading"
+      >
         <h2 id="scales-heading">Brand scales</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Brand scale colours by step</caption>
+            <caption className="visually-hidden">
+              Brand scale colours by step
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Step</th>
@@ -108,7 +176,11 @@ function BrandThemes() {
                       <span className={tableStyles.swatchCell}>
                         <span
                           className={tableStyles.swatchColor}
-                          style={{ '--swatch-color': `var(--color-${brand.hue}-${step})` } as React.CSSProperties}
+                          style={
+                            {
+                              '--swatch-color': `var(--color-${brand.hue}-${step})`,
+                            } as React.CSSProperties
+                          }
                           aria-hidden="true"
                         />
                         <code>{paletteHex(brand.hue, step)}</code>
@@ -122,11 +194,16 @@ function BrandThemes() {
         </div>
       </section>
 
-      <section className={pageStyles.docsSection} aria-labelledby="contrast-heading">
+      <section
+        className={pageStyles.docsSection}
+        aria-labelledby="contrast-heading"
+      >
         <h2 id="contrast-heading">Accent contrast (WCAG AA)</h2>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
-            <caption className="visually-hidden">Accent role contrast ratios for each brand</caption>
+            <caption className="visually-hidden">
+              Accent role contrast ratios for each brand
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Theme</th>
@@ -175,10 +252,14 @@ type Story = StoryObj<typeof meta>;
 export const Overview: Story = {
   play: async ({ canvas }) => {
     for (const brand of brandThemes) {
-      await expect(canvas.getByRole('rowheader', { name: brand.name })).toBeVisible();
+      await expect(
+        canvas.getByRole('rowheader', { name: brand.name })
+      ).toBeVisible();
     }
     // Every accent role passes WCAG AA for every brand.
     await expect(canvas.queryAllByText(/Fail$/)).toHaveLength(0);
-    await expect(canvas.getAllByText(/Pass$/)).toHaveLength(brandThemes.length * contrastRoles.length);
+    await expect(canvas.getAllByText(/Pass$/)).toHaveLength(
+      brandThemes.length * contrastRoles.length
+    );
   },
 };

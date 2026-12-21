@@ -1,7 +1,6 @@
-
 .cardTitle {
-    display: flex;
-    align-items: start;
-    letter-spacing: var(--letter-spacing-wide);
-    color: var(--accent-text-color);
+  display: flex;
+  align-items: start;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--accent-text-color);
 }
