@@ -38,6 +38,10 @@ This is a React 19 component library / design system in early scaffold stage usi
 
 **Prettier:** `.prettierrc.json` sets single quotes, es5 trailing commas, 2-space indents and the default 80-column width. Run `pnpm format`; don't override the config with CLI flags. Formatting-only commits go in `.git-blame-ignore-revs`.
 
+**Pre-commit hook:** Husky runs lint-staged on every commit (`.husky/pre-commit`). Staged `.ts`, `.tsx` and `.js` files get `eslint --fix` then `prettier --write`; staged CSS, JSON, Markdown, YAML and HTML get `prettier --write`. Fixes are re-staged; an ESLint error stops the commit. `pnpm install` sets the hook up (the `prepare` script).
+
+**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. One job runs `pnpm format:check`, `pnpm lint` and `pnpm build`; the other installs Chromium and runs `pnpm vitest run`. The pnpm version comes from `packageManager` in `package.json`.
+
 **ESLint:** Flat config (`eslint.config.js`) with TypeScript-ESLint, react-hooks, react-refresh, and storybook plugin. Applies only to `.ts`/`.tsx` files.
 
 **Package manager:** pnpm with workspace config (`pnpm-workspace.yaml`).
