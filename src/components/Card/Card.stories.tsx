@@ -154,6 +154,15 @@ export const WithTag: Story = {
       </>
     ),
   },
+  play: async ({ canvas }) => {
+    // Card.Tag is a muted Eyebrow, so it doesn't compete with the accent title.
+    const tag = canvas.getByText('New');
+    await expect(tag.tagName).toBe('P');
+    await expect(getComputedStyle(tag).color).toBe(
+      computedTokenColor('--muted-text-color')
+    );
+    await expect(getComputedStyle(tag).textTransform).toBe('uppercase');
+  },
 };
 
 export const WithStatus: Story = {

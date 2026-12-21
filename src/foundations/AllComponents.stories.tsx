@@ -13,8 +13,10 @@ import { Badge } from '@components/Badge/Badge';
 import { Breadcrumbs } from '@components/Breadcrumbs/Breadcrumbs';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
+import { Eyebrow } from '@components/Eyebrow/Eyebrow';
 import { Icon } from '@components/Icon/Icon';
 import Modal from '@components/Modal/Modal';
+import { PageHeader } from '@components/PageHeader/PageHeader';
 import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
 
@@ -139,6 +141,49 @@ function AllComponents() {
 
       <section
         className={styles.componentSection}
+        aria-labelledby="page-header-heading"
+      >
+        <h2 id="page-header-heading">Page header</h2>
+        <Variant caption="With breadcrumbs and actions (heading level 3 here; 1 on a real page)">
+          <PageHeader
+            headingLevel={3}
+            breadcrumbs={
+              <Breadcrumbs
+                label="Page header example"
+                items={[
+                  { label: 'Home', href: '#' },
+                  { label: 'Projects', href: '#' },
+                  { label: 'Perihelion' },
+                ]}
+              />
+            }
+            eyebrow="Projects"
+            title="Perihelion"
+            subtitle="A design system for our apps."
+            actions={
+              <Button.Primary onClick={() => {}}>New page</Button.Primary>
+            }
+          />
+        </Variant>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="eyebrow-heading"
+      >
+        <h2 id="eyebrow-heading">Eyebrow</h2>
+        <div className={styles.variantRow}>
+          <Variant caption="Accent (page headers)">
+            <Eyebrow>Projects</Eyebrow>
+          </Variant>
+          <Variant caption="Muted (Card.Tag)">
+            <Eyebrow tone="muted">Featured</Eyebrow>
+          </Variant>
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
         aria-labelledby="card-heading"
       >
         <h2 id="card-heading">Card</h2>
@@ -257,6 +302,15 @@ export const Gallery: Story = {
       canvas.getByRole('navigation', { name: 'Breadcrumb' })
     ).toBeVisible();
     await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Page header' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 3, name: 'Perihelion' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Eyebrow' })
+    ).toBeVisible();
+    await expect(
       canvas.getByRole('heading', { level: 2, name: 'Card' })
     ).toBeVisible();
     await expect(
@@ -274,7 +328,7 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(10);
+    await expect(canvas.getAllByRole('button')).toHaveLength(11);
     await expect(
       canvas.getByRole('link', { name: /linked card/i })
     ).toBeVisible();
