@@ -1,75 +1,37 @@
-# React + TypeScript + Vite
+# perihelion-ds
+
+A React design system: components, design tokens, and light, dark and brand themes.
 
 To use perihelion-ds in an app, see [docs/usage.md](docs/usage.md).
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Developing
 
-Currently, two official plugins are available:
+You need the current Node LTS and pnpm 11. With Corepack enabled (`corepack enable`), pnpm picks up the version from `packageManager` in `package.json`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+git clone git@github.com:Ninth-Planet-Software/perihelion-ds.git
+cd perihelion-ds
+pnpm install                                  # also sets up the pre-commit hook
+pnpm exec playwright install chromium         # browser for the story tests
+pnpm tokens                                   # generates the token CSS
+pnpm storybook                                # http://localhost:6006
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Command           | What it does                                                      |
+| ----------------- | ----------------------------------------------------------------- |
+| `pnpm storybook`  | Storybook, for building and viewing components                    |
+| `pnpm vitest run` | Runs every story as a test in Chromium, with accessibility checks |
+| `pnpm lint`       | ESLint                                                            |
+| `pnpm format`     | Formats every file with Prettier                                  |
+| `pnpm tokens`     | Generates the token CSS from `tokens/`                            |
+| `pnpm build`      | Tokens, type check and the library build in `dist/`               |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+The pre-commit hook runs ESLint and Prettier on staged files. Pull requests run the same checks in CI, plus the build and the story tests.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+Each component lives in `src/components/<Name>/` with its CSS module and stories. Export new components from `src/index.ts`.
+
+## Using Vite
+
+Vite runs the dev server and builds the library (`pnpm build`). React support comes from [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react), which uses [Oxc](https://oxc.rs) and gives hot module replacement while you work. [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc), which uses [SWC](https://swc.rs/), is the other official option.
+
+The React Compiler isn't enabled, because it slows the dev server and builds. To add it, see [the React Compiler installation guide](https://react.dev/learn/react-compiler/installation).
