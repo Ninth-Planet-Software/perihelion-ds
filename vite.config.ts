@@ -40,7 +40,18 @@ export default defineConfig({
   plugins: [
     designTokens(),
     react(),
-    dts({ insertTypesEntry: true }),
+    // Types for the package. The root tsconfig only references the others,
+    // so point at the app config, and leave out stories and docs pages.
+    dts({
+      tsconfigPath: './tsconfig.app.json',
+      entryRoot: 'src',
+      exclude: [
+        'src/**/*.stories.tsx',
+        'src/foundations/**',
+        'src/main.tsx',
+        'src/App.tsx',
+      ],
+    }),
     patchCssModules(),
   ],
   resolve: {
@@ -51,20 +62,19 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: path.resolve(__dirname, 'src/index.ts'),
-      name: 'PerihelionDs',
-      formats: ['es', 'umd'],
-      fileName: (format) => `perihelion-ds.${format}.js`,
+      entry: path.resolve(dirname, 'src/index.ts'),
+      // ES modules only: every current bundler and React framework reads them.
+      formats: ['es'],
+      fileName: () => 'perihelion-ds.js',
+      cssFileName: 'styles',
     },
     rollupOptions: {
-      external: ['react', 'react-dom'],
-      output: {
-        globals: {
-          react: 'React',
-          'react-dom': 'ReactDOM',
-        },
-      },
+      // The app supplies these, so there's one copy of each: React (and its
+      // JSX runtime, which must match it) and the Lucide icons apps pass in.
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^lucide-react($|\/)/],
     },
+    // public/ holds the dev app's favicon, not part of the package.
+    copyPublicDir: false,
     target: 'es2022',
   },
   test: {

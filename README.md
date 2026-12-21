@@ -1,5 +1,7 @@
 # React + TypeScript + Vite
 
+To use perihelion-ds in an app, see [docs/usage.md](docs/usage.md).
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

@@ -24,7 +24,7 @@ interface ModalProps {
 // Gives Modal.Title the id that labels the dialog.
 const ModalTitleIdContext = createContext<string | undefined>(undefined);
 
-function Title({ children }: Pick<ModalProps, 'children'>) {
+function ModalTitle({ children }: Pick<ModalProps, 'children'>) {
   const titleId = useContext(ModalTitleIdContext);
   return (
     <h2 id={titleId} className={styles.modalTitle}>
@@ -33,11 +33,11 @@ function Title({ children }: Pick<ModalProps, 'children'>) {
   );
 }
 
-function Content({ children }: Pick<ModalProps, 'children'>) {
+function ModalContent({ children }: Pick<ModalProps, 'children'>) {
   return <div className={styles.modalContent}>{children}</div>;
 }
 
-function Actions({ children }: Pick<ModalProps, 'children'>) {
+function ModalActions({ children }: Pick<ModalProps, 'children'>) {
   return <div className={styles.modalActions}>{children}</div>;
 }
 
@@ -105,12 +105,13 @@ function Modal({ isOpen, children, onRequestClose }: ModalProps) {
   );
 }
 
-Title.displayName = DisplayNames.TITLE;
-Content.displayName = DisplayNames.CONTENT;
-Actions.displayName = DisplayNames.ACTIONS;
+ModalTitle.displayName = DisplayNames.TITLE;
+ModalContent.displayName = DisplayNames.CONTENT;
+ModalActions.displayName = DisplayNames.ACTIONS;
 
-Modal.Title = Title;
-Modal.Content = Content;
-Modal.Actions = Actions;
+Modal.Title = ModalTitle;
+Modal.Content = ModalContent;
+Modal.Actions = ModalActions;
 
+export { ModalTitle, ModalContent, ModalActions };
 export default Modal;
