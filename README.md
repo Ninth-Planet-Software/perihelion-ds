@@ -20,6 +20,7 @@ pnpm storybook                                # http://localhost:6006
 | Command           | What it does                                                      |
 | ----------------- | ----------------------------------------------------------------- |
 | `pnpm storybook`  | Storybook, for building and viewing components                    |
+| `pnpm dev`        | A playground page (`src/App.tsx`) using the components together   |
 | `pnpm vitest run` | Runs every story as a test in Chromium, with accessibility checks |
 | `pnpm lint`       | ESLint                                                            |
 | `pnpm format`     | Formats every file with Prettier                                  |

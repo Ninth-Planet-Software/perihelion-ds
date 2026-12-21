@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-pnpm dev              # Vite dev server (localhost:5173)
+pnpm dev              # Playground page, src/App.tsx (localhost:5173)
 pnpm storybook        # Storybook dev server (localhost:6006)
 pnpm build            # tsc + vite build
 pnpm build-storybook  # Build Storybook static site
