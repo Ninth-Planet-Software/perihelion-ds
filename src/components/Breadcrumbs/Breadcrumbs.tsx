@@ -1,18 +1,12 @@
 import { ChevronRight } from 'lucide-react';
 import styles from './Breadcrumbs.module.css';
 import { Icon } from '@components/Icon/Icon';
+import type { LinkComponentType } from '@util/linkComponent';
 
 export interface BreadcrumbItem {
   label: string;
   /** Leave out for a page with no link. The last item is the current page. */
   href?: string;
-}
-
-/** Props Breadcrumbs passes to each link. Router links, such as Next.js Link, accept these. */
-export interface BreadcrumbLinkProps {
-  href: string;
-  'aria-current'?: 'page';
-  children: React.ReactNode;
 }
 
 interface BreadcrumbsProps {
@@ -24,7 +18,7 @@ interface BreadcrumbsProps {
    * Renders the links. Defaults to a plain <a>; pass a router's link
    * component, such as Next.js Link, for client-side navigation.
    */
-  linkComponent?: React.ElementType<BreadcrumbLinkProps>;
+  linkComponent?: LinkComponentType;
 }
 
 function Breadcrumbs({

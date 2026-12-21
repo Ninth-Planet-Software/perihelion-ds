@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Breadcrumbs, type BreadcrumbLinkProps } from './Breadcrumbs';
+import type { LinkComponentProps } from '@util/linkComponent';
+import { Breadcrumbs } from './Breadcrumbs';
 
 const meta = {
   component: Breadcrumbs,
@@ -90,7 +91,7 @@ export const CurrentPageLinked: Story = {
   },
 };
 
-function RouterLink({ href, children, ...linkProps }: BreadcrumbLinkProps) {
+function RouterLink({ href, children, ...linkProps }: LinkComponentProps) {
   return (
     <a href={href} data-router-link="" {...linkProps}>
       {children}

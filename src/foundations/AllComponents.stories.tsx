@@ -16,6 +16,7 @@ import { Card } from '@components/Card/Card';
 import { Eyebrow } from '@components/Eyebrow/Eyebrow';
 import { Icon } from '@components/Icon/Icon';
 import Modal from '@components/Modal/Modal';
+import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
 import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
@@ -137,6 +138,20 @@ function AllComponents() {
             { label: 'Perihelion' },
           ]}
         />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="nav-heading"
+      >
+        <h2 id="nav-heading">Nav</h2>
+        <Nav label="Nav example">
+          <Nav.Link href="#" current="page">
+            Home
+          </Nav.Link>
+          <Nav.Link href="#">Blog</Nav.Link>
+          <Nav.Link href="#">Projects</Nav.Link>
+        </Nav>
       </section>
 
       <section
@@ -300,6 +315,12 @@ export const Gallery: Story = {
     ).toBeVisible();
     await expect(
       canvas.getByRole('navigation', { name: 'Breadcrumb' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Nav' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('navigation', { name: 'Nav example' })
     ).toBeVisible();
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Page header' })
