@@ -10,6 +10,8 @@ pnpm storybook        # Storybook dev server (localhost:6006)
 pnpm build            # tsc + vite build
 pnpm build-storybook  # Build Storybook static site
 pnpm lint             # ESLint
+pnpm format           # Prettier: format every file
+pnpm format:check     # Prettier: check without writing
 pnpm preview          # Preview production build
 ```
 
@@ -33,6 +35,8 @@ This is a React 19 component library / design system in early scaffold stage usi
 **Component co-location:** Stories, components, and their CSS are co-located (e.g., `Button.tsx`, `Button.stories.ts`, `button.css` in the same directory). Components export named exports; stories use `satisfies Meta<typeof Component>` pattern.
 
 **TypeScript:** Composite project setup — `tsconfig.app.json` covers `src/` (target ES2023, bundler module resolution, `noEmit`), `tsconfig.node.json` covers Vite/Storybook config files. Both are referenced from the root `tsconfig.json`. Strict unused-locals/parameters checking is enabled.
+
+**Prettier:** `.prettierrc.json` sets single quotes, es5 trailing commas, 2-space indents and the default 80-column width. Run `pnpm format`; don't override the config with CLI flags. Formatting-only commits go in `.git-blame-ignore-revs`.
 
 **ESLint:** Flat config (`eslint.config.js`) with TypeScript-ESLint, react-hooks, react-refresh, and storybook plugin. Applies only to `.ts`/`.tsx` files.
 
