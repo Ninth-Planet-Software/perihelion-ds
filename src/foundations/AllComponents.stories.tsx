@@ -15,15 +15,34 @@ import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Eyebrow } from '@components/Eyebrow/Eyebrow';
 import { ExternalLink } from '@components/ExternalLink/ExternalLink';
+import { FilterChips } from '@components/FilterChips/FilterChips';
 import { Icon } from '@components/Icon/Icon';
 import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
+import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
 
 // Every component on one page, following the Theme and Brand toolbar menus.
 // Add new components here as they're built.
+
+function FilterChipsExample() {
+  const [category, setCategory] = useState('all');
+  return (
+    <FilterChips
+      label="Filter posts"
+      showLabel
+      options={[
+        { value: 'all', label: 'All', count: 24 },
+        { value: 'design', label: 'Design', count: 8 },
+        { value: 'code', label: 'Code', count: 12 },
+      ]}
+      value={category}
+      onChange={setCategory}
+    />
+  );
+}
 
 function ModalDemo() {
   const [isOpen, setIsOpen] = useState(false);
@@ -172,6 +191,22 @@ function AllComponents() {
           Icons come from{' '}
           <ExternalLink href="https://lucide.dev">Lucide</ExternalLink>.
         </p>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="theme-toggle-heading"
+      >
+        <h2 id="theme-toggle-heading">Theme toggle</h2>
+        <ThemeToggle />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="filter-chips-heading"
+      >
+        <h2 id="filter-chips-heading">Filter chips</h2>
+        <FilterChipsExample />
       </section>
 
       <section
@@ -338,6 +373,10 @@ export const Gallery: Story = {
     ).toBeVisible();
     await expect(
       canvas.getByRole('link', { name: 'Lucide (opens in a new tab)' })
+    ).toBeVisible();
+    await expect(canvas.getByRole('group', { name: 'Theme' })).toBeVisible();
+    await expect(
+      canvas.getByRole('group', { name: 'Filter posts' })
     ).toBeVisible();
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Nav' })

@@ -1,0 +1,18 @@
+/* Chips use ChoiceGroup's default chip look. The count is muted, then takes
+   the accent colour with the rest of the chip when selected. */
+.filter-chip-count {
+  color: var(--muted-text-color);
+
+  label:has(:checked) & {
+    color: inherit;
+  }
+}
+
+/* Holds its space when hidden, so a chip doesn't change width when clicked. */
+.filter-chip-tick {
+  visibility: hidden;
+
+  label:has(:checked) & {
+    visibility: visible;
+  }
+}
