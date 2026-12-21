@@ -1,5 +1,7 @@
+import type { LucideIcon } from 'lucide-react';
 import styles from './Button.module.css';
 import { useClassNames } from '@util/useClassNames';
+import { Icon } from '@components/Icon/Icon';
 
 interface ButtonProps {
   onClick: () => void;
@@ -36,6 +38,29 @@ function Button({ onClick, children, className = '', disabled = false, 'aria-lab
   );
 }
 
+interface IconButtonProps extends Omit<ButtonProps, 'children' | 'aria-label'> {
+  /** A Lucide icon component, e.g. `Trash` from lucide-react. */
+  icon: LucideIcon;
+  /** Required: the button has no visible text, so this is its only name. */
+  label: string;
+  /** Use the primary style. */
+  primary?: boolean;
+}
+
+/** A square button showing only an icon. The label names it for screen readers. */
+function IconButton({ icon, label, onClick, className = '', disabled = false, primary = false }: IconButtonProps) {
+  const iconButtonClass = useClassNames(styles.iconButton, {
+    [className]: className !== '',
+  });
+  const ButtonStyle = primary ? Primary : Button;
+  return (
+    <ButtonStyle onClick={onClick} className={iconButtonClass} disabled={disabled} aria-label={label}>
+      <Icon icon={icon} />
+    </ButtonStyle>
+  );
+}
+
 Button.Primary = Primary;
+Button.Icon = IconButton;
 
 export { Button };

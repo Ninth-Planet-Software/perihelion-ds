@@ -209,7 +209,7 @@ function Icons() {
               <tr>
                 <th scope="row">The only content of a button</th>
                 <td>
-                  <code>{'<Button aria-label="Delete" onClick={…}><Icon icon={Trash} /></Button>'}</code>
+                  <code>{'<Button.Icon icon={Trash} label="Delete" onClick={…} />'}</code>
                 </td>
                 <td>"Delete, button"</td>
               </tr>

@@ -31,6 +31,15 @@
     --button-border-color: transparent;
   }
 
+  /* Icon-only: square, the same width as the minimum height. */
+  &.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-height-md);
+    padding: 0;
+  }
+
   /* After .primary so it wins for disabled primary buttons too. */
   &:disabled {
     --button-text-color: var(--disabled-text-color);

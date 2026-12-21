@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent } from 'storybook/test';
-import { Plus, Settings, Trash, TriangleExclamationPoint } from 'lucide-react';
+import { Pencil, Plus, Settings, Trash, TriangleExclamationPoint } from 'lucide-react';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Icon } from '@components/Icon/Icon';
@@ -120,10 +120,12 @@ function AllComponents() {
               <Icon icon={Plus} size="sm" /> Add item
             </Button>
           </Variant>
-          <Variant caption="Icon-only button">
-            <Button onClick={() => {}} aria-label="Delete">
-              <Icon icon={Trash} />
-            </Button>
+          <Variant caption="Icon-only buttons">
+            <div className={styles.iconRow}>
+              <Button.Icon icon={Pencil} label="Edit" onClick={() => {}} />
+              <Button.Icon icon={Trash} label="Delete" onClick={() => {}} primary />
+              <Button.Icon icon={Plus} label="Add" onClick={() => {}} disabled />
+            </div>
           </Variant>
         </div>
       </section>
@@ -152,8 +154,9 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('heading', { level: 2, name: 'Icon' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Modal' })).toBeVisible();
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(7);
+    await expect(canvas.getAllByRole('button')).toHaveLength(9);
     await expect(canvas.getByRole('link', { name: /linked card/i })).toBeVisible();
 
     // The modal opens from its button and closes again.

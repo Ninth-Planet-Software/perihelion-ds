@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 import { Trash } from 'lucide-react';
-import { Icon } from '@components/Icon/Icon';
 import { Button } from './Button';
 
 const meta = {
@@ -93,21 +92,48 @@ export const KeyboardPress: Story = {
   },
 };
 
-/** Icon-only: aria-label names the button, and the icon stays decorative. */
+/** aria-label replaces the button's name for screen readers. */
+export const AriaLabel: Story = {
+  args: { 'aria-label': 'Delete draft', children: 'Delete' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Delete draft' })).toBeVisible();
+  },
+};
+
+async function expectIconButton(button: HTMLElement) {
+  // Square, at --control-height-md (44px).
+  const { width, height } = button.getBoundingClientRect();
+  await expect(width).toBe(44);
+  await expect(height).toBe(44);
+  // The icon is decorative: the label is the only name.
+  await expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+}
+
+/** Icon-only: a square button named by its label. */
 export const IconOnly: Story = {
-  args: { 'aria-label': 'Delete', children: <Icon icon={Trash} /> },
+  render: (args) => <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} />,
   play: async ({ canvas, args }) => {
     const button = canvas.getByRole('button', { name: 'Delete' });
-    await expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    await expectIconButton(button);
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
 };
 
 export const PrimaryIconOnly: Story = {
-  args: { 'aria-label': 'Delete', children: <Icon icon={Trash} /> },
-  render: (args) => <Button.Primary {...args} />,
+  render: (args) => <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} primary />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Delete' })).toHaveAttribute('aria-label', 'Delete');
+    const button = canvas.getByRole('button', { name: 'Delete' });
+    await expectIconButton(button);
+    await expect(getComputedStyle(button).backgroundColor).toBe(computedTokenColor('--accent-bg-color'));
+  },
+};
+
+export const DisabledIconOnly: Story = {
+  render: (args) => <Button.Icon icon={Trash} label="Delete" onClick={args.onClick} disabled />,
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole('button', { name: 'Delete' });
+    await expectIconButton(button);
+    await expectDisabledButton(button, args.onClick);
   },
 };
