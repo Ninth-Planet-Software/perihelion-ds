@@ -200,5 +200,17 @@
       "$value": "{color.gray.200}",
       "$description": "Disabled control border."
     }
+  },
+  "tooltip": {
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.gray.900}",
+      "$description": "Tooltip background. Inverted against the page so the tooltip stands out."
+    },
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.gray.0}",
+      "$description": "Tooltip text."
+    }
   }
 }

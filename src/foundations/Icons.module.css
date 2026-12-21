@@ -1,0 +1,18 @@
+/* Code samples scroll sideways on narrow screens instead of overflowing. */
+.codeSample {
+    overflow-x: auto;
+    padding: var(--space-4);
+    border: var(--border-width-thin) solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-bg-color);
+}
+
+/* Marks the samples in the size table, so the test can measure them. */
+.sizeSample {
+    display: block;
+}
+
+/* Token names stay on one line; the table scrolls instead. */
+.tokenName {
+    white-space: nowrap;
+}

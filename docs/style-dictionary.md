@@ -139,6 +139,15 @@ Hover and pressed colours for buttons, link colours and disabled styles. Hover a
 
 Header text uses `--heading-text-color`; rows use the body and muted text colours. All pass WCAG AA on every table background in both themes (lowest: muted text on the dark header, 4.97:1).
 
+### Tooltip colours
+
+| Token | Light | Dark |
+|---|---|---|
+| `--tooltip-bg-color` | `--color-gray-900` | `--color-gray-100` |
+| `--tooltip-text-color` | `--color-gray-0` | `--color-gray-950` |
+
+Tooltips are inverted against the page, dark on light and light on dark, so they stand out from the content beneath. Text contrast is 16.97:1 in light mode and 15.98:1 in dark mode.
+
 ### Shadows
 
 Shadows are themed: dark mode uses stronger colours so elevation stays visible on dark surfaces. There is no horizontal offset (light from above).

@@ -1,9 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent } from 'storybook/test';
+import { Pencil, Plus, Settings, Trash, TriangleExclamationPoint } from 'lucide-react';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
+import { Icon } from '@components/Icon/Icon';
 import Modal from '@components/Modal/Modal';
+import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
 
 // Every component on one page, following the Theme and Brand toolbar menus.
@@ -51,7 +54,7 @@ function AllComponents() {
 
       <section className={styles.componentSection} aria-labelledby="button-heading">
         <h2 id="button-heading">Button</h2>
-        <div className={styles.buttonRow}>
+        <div className={styles.variantRow}>
           <Variant caption="Default">
             <Button onClick={() => {}}>Default</Button>
           </Variant>
@@ -99,6 +102,44 @@ function AllComponents() {
         </div>
       </section>
 
+      <section className={styles.componentSection} aria-labelledby="icon-heading">
+        <h2 id="icon-heading">Icon</h2>
+        <div className={styles.variantRow}>
+          <Variant caption="Sizes sm to xl">
+            <div className={styles.iconRow}>
+              <Icon icon={Settings} size="sm" />
+              <Icon icon={Settings} size="md" />
+              <Icon icon={Settings} size="lg" />
+              <Icon icon={Settings} size="xl" />
+            </div>
+          </Variant>
+          <Variant caption="Labelled">
+            <Icon icon={TriangleExclamationPoint} label="Warning" />
+          </Variant>
+          <Variant caption="In a button">
+            <Button onClick={() => {}}>
+              <Icon icon={Plus} size="sm" /> Add item
+            </Button>
+          </Variant>
+          <Variant caption="Icon-only buttons (hover or tab to see the label)">
+            <div className={styles.iconRow}>
+              <Button.Icon icon={Pencil} label="Edit" onClick={() => {}} />
+              <Button.Icon icon={Trash} label="Delete" onClick={() => {}} primary />
+              <Button.Icon icon={Plus} label="Add" onClick={() => {}} disabled />
+            </div>
+          </Variant>
+        </div>
+      </section>
+
+      <section className={styles.componentSection} aria-labelledby="tooltip-heading">
+        <h2 id="tooltip-heading">Tooltip</h2>
+        <Variant caption="Hover or tab to the button">
+          <Tooltip content="Saves a draft. Publish it separately.">
+            <Button onClick={() => {}}>Save draft</Button>
+          </Tooltip>
+        </Variant>
+      </section>
+
       <section className={styles.componentSection} aria-labelledby="modal-heading">
         <h2 id="modal-heading">Modal</h2>
         <ModalDemo />
@@ -120,8 +161,16 @@ export const Gallery: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 2, name: 'Button' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Card' })).toBeVisible();
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Icon' })).toBeVisible();
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Tooltip' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Modal' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(5);
+    await expect(canvas.getByRole('button', { name: 'Save draft' })).toHaveAccessibleDescription(
+      'Saves a draft. Publish it separately.'
+    );
+    await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
+    await expect(canvas.getAllByRole('button')).toHaveLength(10);
     await expect(canvas.getByRole('link', { name: /linked card/i })).toBeVisible();
 
     // The modal opens from its button and closes again.

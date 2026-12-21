@@ -33,8 +33,14 @@
     color: var(--muted-text-color);
 }
 
-.buttonRow {
+.variantRow {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-6);
+}
+
+.iconRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
 }

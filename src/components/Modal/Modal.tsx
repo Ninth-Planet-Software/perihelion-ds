@@ -1,5 +1,7 @@
 import * as React from "react";
 import { createContext, useContext, useId, useRef } from "react";
+import { X } from "lucide-react";
+import { Icon } from "@components/Icon/Icon";
 import styles from "./Modal.module.css";
 import { getChildFromChildren } from "@util/getChildFromChildren";
 import { useModalDialog } from "./useModalDialog";
@@ -82,7 +84,9 @@ function Modal({isOpen, children, onRequestClose }:ModalProps) {
                 <ModalTitleIdContext value={titleId}>
                     <div className={styles.modalPanel}>
                         <div className={styles.modalCloseContainer}>
-                            <button type="button" className={styles.modalCloseButton} onClick={onRequestClose} aria-label="Close"></button>
+                            <button type="button" className={styles.modalCloseButton} onClick={onRequestClose} aria-label="Close">
+                                <Icon icon={X} />
+                            </button>
                         </div>
                         {TitleChild}
                         {ContentChild}

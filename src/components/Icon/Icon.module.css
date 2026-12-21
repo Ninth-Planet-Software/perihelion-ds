@@ -1,0 +1,25 @@
+/* Lucide sets width and height attributes of 24; these sizes override them.
+   Colour comes from currentColor, so an icon matches the text around it. */
+.icon {
+  --icon-box-size: var(--icon-size-md);
+  width: var(--icon-box-size);
+  height: var(--icon-box-size);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.icon-sm {
+  --icon-box-size: var(--icon-size-sm);
+}
+
+.icon-md {
+  --icon-box-size: var(--icon-size-md);
+}
+
+.icon-lg {
+  --icon-box-size: var(--icon-size-lg);
+}
+
+.icon-xl {
+  --icon-box-size: var(--icon-size-xl);
+}
