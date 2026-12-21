@@ -1,0 +1,14 @@
+/* Three square icon options inside one outline. Overrides ChoiceGroup's
+   chip defaults on the group; the options inherit them. */
+.theme-toggle {
+  --choice-group-gap: var(--space-1);
+  --choice-group-padding: var(--space-1);
+  --choice-group-border-color: var(--border-color);
+  --choice-group-radius: var(--radius-md);
+  /* Square, the same size as an icon button, with no outline of their own. */
+  --choice-option-width: var(--control-height-md);
+  --choice-option-min-height: var(--control-height-md);
+  --choice-option-padding-inline: 0;
+  --choice-option-border-color: transparent;
+  --choice-option-radius: var(--radius-sm);
+}

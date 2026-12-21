@@ -1,0 +1,84 @@
+/* Defaults for every --choice-group-* and --choice-option-* property: the chip
+   look. :where() gives them zero specificity, so a component using ChoiceGroup
+   overrides them with one class on the group, whatever order the stylesheets
+   load in. The options inherit them from the group. */
+:where(.choice-group) {
+  --choice-group-gap: var(--space-2);
+  --choice-group-padding: 0;
+  --choice-group-border-color: transparent;
+  --choice-group-radius: 0;
+  --choice-option-width: auto;
+  /* 32px: meets the 24px WCAG 2.5.8 minimum target size. */
+  --choice-option-min-height: var(--control-height-sm);
+  --choice-option-padding-inline: var(--space-2);
+  --choice-option-border-color: var(--border-color);
+  /* Rounded rectangles, like Nav links: pills are for badges. */
+  --choice-option-radius: var(--radius-md);
+}
+
+/* A row of options that wraps on narrow screens. */
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--choice-group-gap);
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--choice-group-padding);
+  margin: 0;
+  border: var(--border-width-thin) solid var(--choice-group-border-color);
+  border-radius: var(--choice-group-radius);
+}
+
+/* Floated, a legend joins the row as its first item instead of sitting in
+   the fieldset's border. Page font; only the colour changes. */
+.choice-group-legend {
+  float: inline-start;
+  padding: 0;
+  color: var(--muted-text-color);
+}
+
+/* The selected option gets the accent pill, like the current Nav link: text, border and fill change. */
+.choice-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: var(--choice-option-width);
+  min-height: var(--choice-option-min-height);
+  padding: 0 var(--choice-option-padding-inline);
+  border: var(--border-width-thin) solid var(--choice-option-border-color);
+  border-radius: var(--choice-option-radius);
+  color: var(--body-text-color);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--neutral-bg-hover-color);
+  }
+
+  &:has(:checked) {
+    border-color: var(--accent-subtle-border-color);
+    background-color: var(--accent-subtle-bg-color);
+    color: var(--accent-subtle-text-color);
+  }
+
+  /* The input is hidden, so its keyboard focus ring goes on the option. */
+  &:has(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+/* Hidden but still focusable and announced; the label shows the option. */
+.choice-option-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}

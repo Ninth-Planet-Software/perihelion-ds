@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import { Trash } from 'lucide-react';
 import { computedTokenColor } from '@util/computedTokenColor';
+import type { LinkComponentProps } from '@util/linkComponent';
 import { Button } from './Button';
 
 const meta = {
@@ -182,5 +183,110 @@ export const DisabledIconOnly: Story = {
     const button = canvas.getByRole('button', { name: 'Delete' });
     await expectIconButton(button);
     await expectDisabledButton(button, args.onClick);
+  },
+};
+
+/** A link styled as a button: a link to screen readers, a button to the eye. */
+export const AsLink: Story = {
+  render: (args) => (
+    // flex-start, so the row doesn't stretch them to the same height.
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 'var(--space-3)',
+      }}
+    >
+      <Button {...args}>Button</Button>
+      <Button.Link href="/docs">Read the docs</Button.Link>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Read the docs' });
+    await expect(link).toHaveAttribute('href', '/docs');
+    await expect(link).not.toHaveAttribute('target');
+
+    // Button look: body text, a border, no underline, 44px tall.
+    const linkStyles = getComputedStyle(link);
+    await expect(linkStyles.textDecorationLine).toBe('none');
+    await expect(linkStyles.color).toBe(
+      computedTokenColor('--body-text-color')
+    );
+    await expect(linkStyles.borderTopColor).toBe(
+      computedTokenColor('--body-text-color')
+    );
+    await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(
+      44
+    );
+    // The same size as a button. Links aren't border-box by default.
+    await expect(link.getBoundingClientRect().height).toBe(
+      canvas.getByRole('button').getBoundingClientRect().height
+    );
+
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(link).toHaveFocus();
+  },
+};
+
+export const PrimaryAsLink: Story = {
+  render: () => (
+    <Button.Link href="/signup" primary>
+      Get started
+    </Button.Link>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Get started' });
+    const linkStyles = getComputedStyle(link);
+    await expect(linkStyles.color).toBe(
+      computedTokenColor('--on-accent-text-color')
+    );
+    await expect(linkStyles.backgroundColor).toBe(
+      computedTokenColor('--accent-bg-color')
+    );
+    await expect(linkStyles.textDecorationLine).toBe('none');
+  },
+};
+
+/** To another site: opens a new tab, with an icon and hidden text that say so. */
+export const ExternalAsLink: Story = {
+  render: () => (
+    <Button.Link href="https://lucide.dev" external>
+      Lucide icons
+    </Button.Link>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const link = canvas.getByRole('link', {
+      name: 'Lucide icons (opens in a new tab)',
+    });
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    const icon = canvasElement.querySelector('svg')!;
+    await expect(link).toContainElement(icon as unknown as HTMLElement);
+    await expect(icon).toHaveAttribute('aria-hidden', 'true');
+  },
+};
+
+function RouterLink({ href, children, ...linkProps }: LinkComponentProps) {
+  return (
+    <a href={href} data-router-link="" {...linkProps}>
+      {children}
+    </a>
+  );
+}
+
+/** Pass a router's link component for client-side navigation. It keeps the button style. */
+export const AsRouterLink: Story = {
+  render: () => (
+    <Button.Link href="/docs" primary linkComponent={RouterLink}>
+      Read the docs
+    </Button.Link>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Read the docs' });
+    await expect(link).toHaveAttribute('data-router-link');
+    await expect(getComputedStyle(link).backgroundColor).toBe(
+      computedTokenColor('--accent-bg-color')
+    );
   },
 };

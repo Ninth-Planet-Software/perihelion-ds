@@ -1,0 +1,6 @@
+/* Colour and underline come from the global link styles. */
+.external-link-icon {
+  margin-inline-start: var(--space-1);
+  /* Sit on the text, not centred on the line box. */
+  vertical-align: -0.125em;
+}

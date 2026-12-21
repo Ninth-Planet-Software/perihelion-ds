@@ -10,15 +10,40 @@ import {
   TriangleExclamationPoint,
 } from 'lucide-react';
 import { Badge } from '@components/Badge/Badge';
+import { Breadcrumbs } from '@components/Breadcrumbs/Breadcrumbs';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
+import { Eyebrow } from '@components/Eyebrow/Eyebrow';
+import { ExternalLink } from '@components/ExternalLink/ExternalLink';
+import { FilterChips } from '@components/FilterChips/FilterChips';
 import { Icon } from '@components/Icon/Icon';
 import Modal from '@components/Modal/Modal';
+import { Nav } from '@components/Nav/Nav';
+import { PageHeader } from '@components/PageHeader/PageHeader';
+import { StatGroup } from '@components/StatGroup/StatGroup';
+import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
 
 // Every component on one page, following the Theme and Brand toolbar menus.
 // Add new components here as they're built.
+
+function FilterChipsExample() {
+  const [category, setCategory] = useState('all');
+  return (
+    <FilterChips
+      label="Filter posts"
+      showLabel
+      options={[
+        { value: 'all', label: 'All', count: 24 },
+        { value: 'design', label: 'Design', count: 8 },
+        { value: 'code', label: 'Code', count: 12 },
+      ]}
+      value={category}
+      onChange={setCategory}
+    />
+  );
+}
 
 function ModalDemo() {
   const [isOpen, setIsOpen] = useState(false);
@@ -87,6 +112,14 @@ function AllComponents() {
               Primary disabled
             </Button.Primary>
           </Variant>
+          <Variant caption="As a link">
+            <Button.Link href="#">Read the docs</Button.Link>
+          </Variant>
+          <Variant caption="Primary, to another site">
+            <Button.Link href="https://lucide.dev" primary external>
+              Browse icons
+            </Button.Link>
+          </Variant>
         </div>
       </section>
 
@@ -118,6 +151,125 @@ function AllComponents() {
             <Badge tone="success" icon={CircleCheck}>
               Published
             </Badge>
+          </Variant>
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="breadcrumbs-heading"
+      >
+        <h2 id="breadcrumbs-heading">Breadcrumbs</h2>
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '#' },
+            { label: 'Projects', href: '#' },
+            { label: 'Perihelion' },
+          ]}
+        />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="nav-heading"
+      >
+        <h2 id="nav-heading">Nav</h2>
+        <Nav label="Nav example">
+          <Nav.Link href="#" current="page">
+            Home
+          </Nav.Link>
+          <Nav.Link href="#">Blog</Nav.Link>
+          <Nav.Link href="#">Projects</Nav.Link>
+        </Nav>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="external-link-heading"
+      >
+        <h2 id="external-link-heading">External link</h2>
+        <p>
+          Icons come from{' '}
+          <ExternalLink href="https://lucide.dev">Lucide</ExternalLink>.
+        </p>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="theme-toggle-heading"
+      >
+        <h2 id="theme-toggle-heading">Theme toggle</h2>
+        <ThemeToggle />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="filter-chips-heading"
+      >
+        <h2 id="filter-chips-heading">Filter chips</h2>
+        <FilterChipsExample />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="stat-group-heading"
+      >
+        <h2 id="stat-group-heading">Stats</h2>
+        <StatGroup>
+          <StatGroup.Stat
+            label="Posts written"
+            value={128}
+            detail="this year"
+          />
+          <StatGroup.Stat
+            label="Visitors"
+            value="4,210"
+            detail="+12% this month"
+            detailTone="success"
+          />
+          <StatGroup.Stat label="Open issues" value={7} />
+        </StatGroup>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="page-header-heading"
+      >
+        <h2 id="page-header-heading">Page header</h2>
+        <Variant caption="With breadcrumbs and actions (heading level 3 here; 1 on a real page)">
+          <PageHeader
+            headingLevel={3}
+            breadcrumbs={
+              <Breadcrumbs
+                label="Page header example"
+                items={[
+                  { label: 'Home', href: '#' },
+                  { label: 'Projects', href: '#' },
+                  { label: 'Perihelion' },
+                ]}
+              />
+            }
+            eyebrow="Projects"
+            title="Perihelion"
+            subtitle="A design system for our apps."
+            actions={
+              <Button.Primary onClick={() => {}}>New page</Button.Primary>
+            }
+          />
+        </Variant>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="eyebrow-heading"
+      >
+        <h2 id="eyebrow-heading">Eyebrow</h2>
+        <div className={styles.variantRow}>
+          <Variant caption="Accent (page headers)">
+            <Eyebrow>Projects</Eyebrow>
+          </Variant>
+          <Variant caption="Muted (Card.Tag)">
+            <Eyebrow tone="muted">Featured</Eyebrow>
           </Variant>
         </div>
       </section>
@@ -236,6 +388,38 @@ export const Gallery: Story = {
       canvas.getByRole('heading', { level: 2, name: 'Badge' })
     ).toBeVisible();
     await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Breadcrumbs' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('navigation', { name: 'Breadcrumb' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('link', { name: 'Lucide (opens in a new tab)' })
+    ).toBeVisible();
+    await expect(canvas.getByRole('group', { name: 'Theme' })).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Stats' })
+    ).toBeVisible();
+    await expect(canvas.getByText('Posts written')).toBeVisible();
+    await expect(
+      canvas.getByRole('group', { name: 'Filter posts' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Nav' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('navigation', { name: 'Nav example' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Page header' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 3, name: 'Perihelion' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Eyebrow' })
+    ).toBeVisible();
+    await expect(
       canvas.getByRole('heading', { level: 2, name: 'Card' })
     ).toBeVisible();
     await expect(
@@ -253,7 +437,7 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(10);
+    await expect(canvas.getAllByRole('button')).toHaveLength(11);
     await expect(
       canvas.getByRole('link', { name: /linked card/i })
     ).toBeVisible();

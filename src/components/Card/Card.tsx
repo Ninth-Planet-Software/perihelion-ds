@@ -5,6 +5,7 @@ import { CardIcon } from './CardIcon';
 import { CardTag } from './CardTag';
 import { CardStatus } from './CardStatus';
 import { isValidUrl } from '@util/url';
+import { NewTabNotice } from '@components/ExternalLink/NewTabNotice';
 
 interface CardProps {
   children: React.ReactNode;
@@ -21,7 +22,7 @@ function Card({ url, children }: CardProps) {
         className={styles.cardBase}
       >
         {children}
-        <span className="visually-hidden"> (opens in a new tab)</span>
+        <NewTabNotice />
       </a>
     );
   }

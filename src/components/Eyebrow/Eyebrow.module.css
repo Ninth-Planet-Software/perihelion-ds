@@ -1,0 +1,13 @@
+/* Page font and size; only case, spacing and colour change. */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.eyebrow-accent {
+  color: var(--accent-text-color);
+}
+
+.eyebrow-muted {
+  color: var(--muted-text-color);
+}

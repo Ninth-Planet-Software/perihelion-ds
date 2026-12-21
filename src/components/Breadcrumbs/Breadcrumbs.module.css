@@ -1,0 +1,28 @@
+/* Links use the global link colours and underline; this only lays out the trail. */
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* Long labels wrap instead of pushing the page wider. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The page you're on isn't a link, so it reads as body text. */
+.breadcrumb-current {
+  color: var(--body-text-color);
+}
+
+.breadcrumb-separator {
+  color: var(--muted-text-color);
+}

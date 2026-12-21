@@ -4,6 +4,8 @@
   --button-hover-background-color: var(--neutral-bg-hover-color);
   --button-active-background-color: var(--neutral-bg-active-color);
   --button-border-color: var(--button-text-color);
+  /* Buttons are border-box by default; links aren't. Same size either way. */
+  box-sizing: border-box;
   background-color: var(--button-background-color);
   color: var(--button-text-color);
   border: var(--border-width-thin) solid var(--button-border-color);
@@ -37,6 +39,20 @@
     justify-content: center;
     width: var(--control-height-md);
     padding: 0;
+  }
+
+  /* A link styled as a button: no underline, and the button's colour on hover
+     instead of the global link hover colour. */
+  &.button-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: fit-content;
+    text-decoration-line: none;
+
+    &:hover {
+      color: var(--button-text-color);
+    }
   }
 
   /* After .primary so it wins for disabled primary buttons too. */

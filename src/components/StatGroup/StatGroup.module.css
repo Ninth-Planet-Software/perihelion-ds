@@ -1,0 +1,49 @@
+/* As many columns as fit at 12rem or wider; one on a phone. No breakpoints. */
+.stat-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+/* The card surface, like Card. Label above value; the DOM order matches. */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  background: var(--surface-bg-color);
+}
+
+/* dd indents by default. */
+.stat-value,
+.stat-detail {
+  margin: 0;
+}
+
+/* Heading 2's size, weight and colour. Tabular numbers keep
+   digits the same width, so values line up across stats. */
+.stat-value {
+  color: var(--heading-text-color);
+  font-size: var(--heading-2-font-size);
+  font-weight: var(--heading-2-font-weight);
+  line-height: var(--heading-2-line-height);
+  letter-spacing: var(--heading-2-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-detail-neutral {
+  color: var(--muted-text-color);
+}
+
+.stat-detail-success {
+  color: var(--success-text-color);
+}
+
+.stat-detail-warning {
+  color: var(--warning-text-color);
+}
+
+.stat-detail-danger {
+  color: var(--danger-text-color);
+}
