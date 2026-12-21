@@ -14,6 +14,7 @@ import { Breadcrumbs } from '@components/Breadcrumbs/Breadcrumbs';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Eyebrow } from '@components/Eyebrow/Eyebrow';
+import { ExternalLink } from '@components/ExternalLink/ExternalLink';
 import { Icon } from '@components/Icon/Icon';
 import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
@@ -91,6 +92,14 @@ function AllComponents() {
               Primary disabled
             </Button.Primary>
           </Variant>
+          <Variant caption="As a link">
+            <Button.Link href="#">Read the docs</Button.Link>
+          </Variant>
+          <Variant caption="Primary, to another site">
+            <Button.Link href="https://lucide.dev" primary external>
+              Browse icons
+            </Button.Link>
+          </Variant>
         </div>
       </section>
 
@@ -152,6 +161,17 @@ function AllComponents() {
           <Nav.Link href="#">Blog</Nav.Link>
           <Nav.Link href="#">Projects</Nav.Link>
         </Nav>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="external-link-heading"
+      >
+        <h2 id="external-link-heading">External link</h2>
+        <p>
+          Icons come from{' '}
+          <ExternalLink href="https://lucide.dev">Lucide</ExternalLink>.
+        </p>
       </section>
 
       <section
@@ -315,6 +335,9 @@ export const Gallery: Story = {
     ).toBeVisible();
     await expect(
       canvas.getByRole('navigation', { name: 'Breadcrumb' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('link', { name: 'Lucide (opens in a new tab)' })
     ).toBeVisible();
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Nav' })

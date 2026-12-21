@@ -1,8 +1,13 @@
-import type { LucideIcon } from 'lucide-react';
+import {
+  ExternalLink as ExternalLinkIcon,
+  type LucideIcon,
+} from 'lucide-react';
 import styles from './Button.module.css';
 import { useClassNames } from '@util/useClassNames';
 import { Icon } from '@components/Icon/Icon';
 import { Tooltip } from '@components/Tooltip/Tooltip';
+import { NewTabNotice } from '@components/ExternalLink/NewTabNotice';
+import type { LinkComponentType } from '@util/linkComponent';
 
 interface ButtonProps {
   onClick: () => void;
@@ -111,7 +116,64 @@ function IconButton({
   );
 }
 
+interface ButtonLinkProps {
+  href: string;
+  children: React.ReactNode;
+  /** Use the primary style. */
+  primary?: boolean;
+  /**
+   * Another site: opens in a new tab, with an icon and hidden text that say
+   * so. Always a plain <a>, whatever linkComponent is.
+   */
+  external?: boolean;
+  /**
+   * Renders the link. Defaults to a plain <a>; pass a router's link
+   * component, such as Next.js Link, for client-side navigation.
+   */
+  linkComponent?: LinkComponentType;
+  className?: string;
+}
+
+/**
+ * A link styled as a button, for navigation such as "Read the docs". Use a
+ * Button for actions. Links can't be disabled, so there's no disabled style.
+ */
+function ButtonLink({
+  href,
+  children,
+  primary = false,
+  external = false,
+  linkComponent: LinkComponent = 'a',
+  className = '',
+}: ButtonLinkProps) {
+  const linkClass = useClassNames(styles.buttonBase, styles.buttonLink, {
+    [styles.primary]: primary,
+    [className]: className !== '',
+  });
+
+  if (external) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClass}
+      >
+        {children}
+        <Icon icon={ExternalLinkIcon} size="sm" />
+        <NewTabNotice />
+      </a>
+    );
+  }
+  return (
+    <LinkComponent href={href} className={linkClass}>
+      {children}
+    </LinkComponent>
+  );
+}
+
 Button.Primary = Primary;
 Button.Icon = IconButton;
+Button.Link = ButtonLink;
 
 export { Button };
