@@ -34,6 +34,8 @@ This is a React 19 component library / design system in early scaffold stage usi
 
 **Component co-location:** Stories, components, and their CSS are co-located (e.g., `Button.tsx`, `Button.stories.ts`, `button.css` in the same directory). Components export named exports; stories use `satisfies Meta<typeof Component>` pattern.
 
+**Public API:** `src/index.ts` is the package's entry point. Export each new component, and any types and helpers apps need, from it; internal pieces (ChoiceGroup, NewTabNotice, NavContext, the tooltip and modal hooks) stay unexported. It imports `global.css`, so tokens and base styles go into the build's `dist/styles.css`, which apps import as `perihelion-ds/styles.css`. `pnpm build` outputs ES modules only (`dist/perihelion-ds.js`) with per-file types; React, React DOM and `lucide-react` stay external, and React is a peer dependency.
+
 **TypeScript:** Composite project setup — `tsconfig.app.json` covers `src/` (target ES2023, bundler module resolution, `noEmit`), `tsconfig.node.json` covers Vite/Storybook config files. Both are referenced from the root `tsconfig.json`. Strict unused-locals/parameters checking is enabled.
 
 **Prettier:** `.prettierrc.json` sets single quotes, es5 trailing commas, 2-space indents and the default 80-column width. Run `pnpm format`; don't override the config with CLI flags. Formatting-only commits go in `.git-blame-ignore-revs`.

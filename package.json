@@ -4,6 +4,22 @@
   "version": "0.1.0",
   "packageManager": "pnpm@11.2.2",
   "type": "module",
+  "main": "./dist/perihelion-ds.js",
+  "module": "./dist/perihelion-ds.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/perihelion-ds.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "tokens": "node scripts/buildTokens.ts",
     "dev": "vite",
@@ -17,9 +33,11 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "lucide-react": "^1.94.0",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "lucide-react": "^1.94.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.2.1",
@@ -45,6 +63,8 @@
     "lint-staged": "^17.7.0",
     "playwright": "^1.66.1",
     "prettier": "^3.8.3",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
     "storybook": "^10.4.1",
     "style-dictionary": "^5.8.0",
     "typescript": "~6.0.2",
