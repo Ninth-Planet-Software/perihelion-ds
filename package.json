@@ -2,6 +2,7 @@
   "name": "perihelion-ds",
   "private": true,
   "version": "0.1.0",
+  "packageManager": "pnpm@11.2.2",
   "type": "module",
   "scripts": {
     "tokens": "node scripts/buildTokens.ts",
@@ -12,7 +13,8 @@
     "format:check": "prettier --check .",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "prepare": "husky"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
@@ -39,7 +41,9 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "eslint-plugin-storybook": "^10.4.1",
     "globals": "^17.6.0",
-    "playwright": "^1.60.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "playwright": "^1.66.1",
     "prettier": "^3.8.3",
     "storybook": "^10.4.1",
     "style-dictionary": "^5.8.0",
@@ -49,5 +53,12 @@
     "vite-css-modules": "^1.16.0",
     "vite-plugin-dts": "^5.0.1",
     "vitest": "^4.1.7"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,json,md,yaml,yml,html}": "prettier --write"
   }
 }
