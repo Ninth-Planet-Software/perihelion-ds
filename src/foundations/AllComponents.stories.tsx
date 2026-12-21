@@ -20,6 +20,7 @@ import { Icon } from '@components/Icon/Icon';
 import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
+import { StatGroup } from '@components/StatGroup/StatGroup';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
@@ -211,6 +212,27 @@ function AllComponents() {
 
       <section
         className={styles.componentSection}
+        aria-labelledby="stat-group-heading"
+      >
+        <h2 id="stat-group-heading">Stats</h2>
+        <StatGroup>
+          <StatGroup.Stat
+            label="Posts written"
+            value={128}
+            detail="this year"
+          />
+          <StatGroup.Stat
+            label="Visitors"
+            value="4,210"
+            detail="+12% this month"
+            detailTone="success"
+          />
+          <StatGroup.Stat label="Open issues" value={7} />
+        </StatGroup>
+      </section>
+
+      <section
+        className={styles.componentSection}
         aria-labelledby="page-header-heading"
       >
         <h2 id="page-header-heading">Page header</h2>
@@ -375,6 +397,10 @@ export const Gallery: Story = {
       canvas.getByRole('link', { name: 'Lucide (opens in a new tab)' })
     ).toBeVisible();
     await expect(canvas.getByRole('group', { name: 'Theme' })).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Stats' })
+    ).toBeVisible();
+    await expect(canvas.getByText('Posts written')).toBeVisible();
     await expect(
       canvas.getByRole('group', { name: 'Filter posts' })
     ).toBeVisible();

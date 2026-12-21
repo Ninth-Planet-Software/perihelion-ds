@@ -8,8 +8,8 @@ interface EyebrowProps {
   children: React.ReactNode;
   /** accent (default) for page headers; muted where the title is already accent, such as cards. */
   tone?: EyebrowTone;
-  /** A paragraph by default; a span inside other text. */
-  as?: 'p' | 'span';
+  /** A paragraph by default; a span inside other text; a dt as a term's label. */
+  as?: 'p' | 'span' | 'dt';
   className?: string;
 }
 
