@@ -10,6 +10,7 @@ import {
   TriangleExclamationPoint,
 } from 'lucide-react';
 import { Badge } from '@components/Badge/Badge';
+import { Breadcrumbs } from '@components/Breadcrumbs/Breadcrumbs';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Icon } from '@components/Icon/Icon';
@@ -124,6 +125,20 @@ function AllComponents() {
 
       <section
         className={styles.componentSection}
+        aria-labelledby="breadcrumbs-heading"
+      >
+        <h2 id="breadcrumbs-heading">Breadcrumbs</h2>
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '#' },
+            { label: 'Projects', href: '#' },
+            { label: 'Perihelion' },
+          ]}
+        />
+      </section>
+
+      <section
+        className={styles.componentSection}
         aria-labelledby="card-heading"
       >
         <h2 id="card-heading">Card</h2>
@@ -234,6 +249,12 @@ export const Gallery: Story = {
     ).toBeVisible();
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Badge' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: 'Breadcrumbs' })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('navigation', { name: 'Breadcrumb' })
     ).toBeVisible();
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Card' })
