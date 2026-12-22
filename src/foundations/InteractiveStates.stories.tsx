@@ -46,9 +46,12 @@ const stateTokens: [string, string][] = [
   ['disabled', 'text-color'],
   ['disabled', 'bg-color'],
   ['disabled', 'border-color'],
+  ['control', 'border-color'],
 ];
 
 const minimumTextContrast = 4.5;
+// WCAG 1.4.11: outlines that show a control's edge or state.
+const minimumControlContrast = 3;
 
 interface ContrastCheck {
   label: string;
@@ -96,6 +99,20 @@ const neutralChecks: ContrastCheck[] = [
     label: 'Text on press',
     foreground: ['body', 'text-color'],
     background: ['neutral', 'bg-active-color'],
+  },
+];
+
+// Control outlines on the backgrounds they sit on: checked once per theme.
+const controlChecks: ContrastCheck[] = [
+  {
+    label: 'Control border on page',
+    foreground: ['control', 'border-color'],
+    background: ['page', 'bg-color'],
+  },
+  {
+    label: 'Control border on surface',
+    foreground: ['control', 'border-color'],
+    background: ['surface', 'bg-color'],
   },
 ];
 
@@ -193,8 +210,9 @@ function InteractiveStates() {
       >
         <h2 id="states-contrast-heading">Contrast (WCAG AA)</h2>
         <p>
-          Text needs at least {minimumTextContrast}:1. Disabled controls are
-          exempt from contrast minimums, so they aren't checked here.
+          Text needs at least {minimumTextContrast}:1, and control outlines at
+          least {minimumControlContrast}:1. Disabled controls are exempt from
+          contrast minimums, so they aren't checked here.
         </p>
         <div className={tableStyles.tableScroller}>
           <table className={tableStyles.docsTable}>
@@ -262,6 +280,36 @@ function InteractiveStates() {
             ))}
           </tbody>
         </table>
+        <table className={tableStyles.docsTable}>
+          <caption className="visually-hidden">
+            Control outline contrast for each theme
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Theme</th>
+              {controlChecks.map((check) => (
+                <th key={check.label} scope="col">
+                  {check.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {themes.map((theme) => (
+              <tr key={theme.name}>
+                <th scope="row">{theme.name}</th>
+                {controlChecks.map((check) => (
+                  <td key={check.label}>
+                    {contrastResult(
+                      checkRatio(check, theme.tokens, brandThemes[0].hue),
+                      minimumControlContrast
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
     </div>
   );
@@ -287,7 +335,8 @@ export const Overview: Story = {
     // Every state passes AA for every brand and theme.
     const expectedPasses =
       brandThemes.length * themes.length * brandChecks.length +
-      themes.length * neutralChecks.length;
+      themes.length * neutralChecks.length +
+      themes.length * controlChecks.length;
     await expect(canvas.queryAllByText(/Fail$/)).toHaveLength(0);
     await expect(canvas.getAllByText(/Pass$/)).toHaveLength(expectedPasses);
   },
