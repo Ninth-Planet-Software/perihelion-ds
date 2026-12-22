@@ -1,4 +1,13 @@
 - [ ] Give theme toggle a show/hide menu option or option to exclude system `medium` `feature` _2026-12-21_
+- [ ] Checkbox: a styled standalone checkbox, reusing ChoiceGroup's pieces `medium` `feature` _2026-12-21_
+- [ ] Wizard: steps with progress (Trajektory audit) `medium` `feature` _2026-12-21_
+- [ ] DataTable (Trajektory audit) `medium` `feature` _2026-12-21_
+- [ ] Menu/dropdown component, needed by ProfileSwitcher and a ThemeToggle menu `medium` `feature` _2026-12-21_
+- [ ] ProfileSwitcher (Trajektory audit), after the menu `low` `feature` _2026-12-21_
+- [ ] Nav: collapsed, icon-only sidebar `medium` `feature` _2026-12-21_
+- [ ] Modal: Tooltip on the close button `low` `feature` _2026-12-21_
+- [ ] Badge: category colours `low` `feature` _2026-12-21_
+- [ ] Install from GitHub: build on install, or publish to GitHub Packages or npm `medium` `chore` _2026-12-21_
 - [x] Modal updates - needs all pieces and use tokens instead of hard-coded colors (box background `#fefefe` breaks dark mode: heading contrast 1.16:1 in TitleOnly story) `high` `feature` _2026-12-16_ → _2026-12-17_
 - [x] Button padding and radius to rem `high` `refactor` _2026-12-16_ → _2026-12-16_
 - [x] Brand palette for accent placeholders `high` `feature` _2026-12-16_ → _2026-12-17_
