@@ -8,6 +8,7 @@
 - [ ] Modal: Tooltip on the close button `low` `feature` _2026-12-21_
 - [ ] Badge: category colours `low` `feature` _2026-12-21_
 - [ ] Install from GitHub: build on install, or publish to GitHub Packages or npm `medium` `chore` _2026-12-21_
+- [ ] Deploy Storybook as the public site, and decide whether to deploy the playground too (needs its own Vite build); see docs/deployment.md `medium` `chore` _2026-12-22_
 - [x] Modal updates - needs all pieces and use tokens instead of hard-coded colors (box background `#fefefe` breaks dark mode: heading contrast 1.16:1 in TitleOnly story) `high` `feature` _2026-12-16_ → _2026-12-17_
 - [x] Button padding and radius to rem `high` `refactor` _2026-12-16_ → _2026-12-16_
 - [x] Brand palette for accent placeholders `high` `feature` _2026-12-16_ → _2026-12-17_
