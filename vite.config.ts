@@ -73,7 +73,7 @@ export default defineConfig({
       // JSX runtime, which must match it) and the Lucide icons apps pass in.
       external: [/^react($|\/)/, /^react-dom($|\/)/, /^lucide-react($|\/)/],
     },
-    // public/ holds the dev app's favicon, not part of the package.
+    // The package is only the library: never copy a public/ folder into it.
     copyPublicDir: false,
     target: 'es2022',
   },

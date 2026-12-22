@@ -1,0 +1,68 @@
+/* Layout only: type, colours and the page background come from global.css. */
+.playground-page {
+  --playground-page-padding: var(--space-4);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  max-width: var(--container-width-lg);
+  min-height: 100vh;
+  padding: var(--playground-page-padding);
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  @media (min-width: 769px) {
+    --playground-page-padding: var(--space-8);
+  }
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.playground-main {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--space-10);
+}
+
+.playground-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  & h2 {
+    margin: 0;
+  }
+}
+
+.release-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  /* A grid item stretches its card to the row's height. */
+  & > li {
+    display: grid;
+  }
+}
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: var(--border-width-thin) solid var(--border-color);
+
+  & p {
+    margin: 0;
+  }
+}
