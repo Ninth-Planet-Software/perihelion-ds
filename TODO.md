@@ -7,7 +7,7 @@
 - [ ] ProfileSwitcher (Trajektory audit), after the menu `low` `feature` _2026-12-21_
 - [ ] Nav: collapsed, icon-only sidebar; on phones it could open in a Sheet once Sheet has start and end sides `medium` `feature` _2026-12-21_
 - [ ] Modal: Tooltip on the close button; focus the title on open, as Sheet does, or the first Escape only hides the tooltip `low` `feature` _2026-12-21_
-- [ ] Badge: category colours `low` `feature` _2026-12-21_
+- [x] Badge: category colours `low` `feature` _2026-12-21_ → _2026-12-23_
 - [ ] Install from GitHub: build on install, or publish to GitHub Packages or npm `medium` `chore` _2026-12-21_
 - [ ] Deploy Storybook as the public site, and decide whether to deploy the playground too (needs its own Vite build); see docs/deployment.md `medium` `chore` _2026-12-22_
 - [ ] Avatar: initials or an image in a circle, for ProfileSwitcher `medium` `feature` _2026-12-23_
