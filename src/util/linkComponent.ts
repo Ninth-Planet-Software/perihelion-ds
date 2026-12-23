@@ -6,6 +6,9 @@ export interface LinkComponentProps {
   href: string;
   className?: string;
   'aria-current'?: 'page' | 'true';
+  /** Set by Menu.Link: role="menuitem", and -1 so arrow keys move focus. */
+  role?: string;
+  tabIndex?: number;
   children: React.ReactNode;
 }
 

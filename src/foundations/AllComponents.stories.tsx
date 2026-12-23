@@ -18,6 +18,7 @@ import { Eyebrow } from '@components/Eyebrow/Eyebrow';
 import { ExternalLink } from '@components/ExternalLink/ExternalLink';
 import { FilterChips } from '@components/FilterChips/FilterChips';
 import { Icon } from '@components/Icon/Icon';
+import { Menu } from '@components/Menu/Menu';
 import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
@@ -69,6 +70,29 @@ function CheckboxExample() {
         disabled
       />
     </div>
+  );
+}
+
+function MenuExample() {
+  const [sortOrder, setSortOrder] = useState('newest');
+  return (
+    <Menu trigger="Options">
+      <Menu.Item icon={Pencil} onSelect={() => {}}>
+        Rename
+      </Menu.Item>
+      <Menu.Link href="#" icon={Settings}>
+        Settings
+      </Menu.Link>
+      <Menu.Separator />
+      <Menu.RadioGroup
+        label="Sort by"
+        value={sortOrder}
+        onChange={setSortOrder}
+      >
+        <Menu.Radio value="newest">Newest</Menu.Radio>
+        <Menu.Radio value="oldest">Oldest</Menu.Radio>
+      </Menu.RadioGroup>
+    </Menu>
   );
 }
 
@@ -243,6 +267,14 @@ function AllComponents() {
       >
         <h2 id="checkbox-heading">Checkbox</h2>
         <CheckboxExample />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="menu-heading"
+      >
+        <h2 id="menu-heading">Menu</h2>
+        <MenuExample />
       </section>
 
       <section
@@ -443,6 +475,9 @@ export const Gallery: Story = {
       canvas.getByRole('checkbox', { name: 'Weekly summary' })
     ).toBeChecked();
     await expect(
+      canvas.getByRole('button', { name: 'Options' })
+    ).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(
       canvas.getByRole('heading', { level: 2, name: 'Nav' })
     ).toBeVisible();
     await expect(
@@ -475,7 +510,7 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(11);
+    await expect(canvas.getAllByRole('button')).toHaveLength(12);
     await expect(
       canvas.getByRole('link', { name: /linked card/i })
     ).toBeVisible();

@@ -22,6 +22,7 @@ export {
   type FilterChipOption,
 } from '@components/FilterChips/FilterChips';
 export { Icon, type IconSize } from '@components/Icon/Icon';
+export { Menu } from '@components/Menu/Menu';
 export { default as Modal } from '@components/Modal/Modal';
 export { Nav, type NavOrientation } from '@components/Nav/Nav';
 export {

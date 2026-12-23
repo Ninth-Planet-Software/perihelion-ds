@@ -1,0 +1,111 @@
+/* The menu opens below its button, lined up with its start edge. */
+.menu {
+  position: relative;
+  display: inline-block;
+}
+
+/* The default button look, from Button.module.css, with room for the chevron. */
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Points up while the menu is open. */
+.menu-chevron {
+  transition: rotate var(--duration-base) var(--easing-standard);
+
+  [aria-expanded='true'] > & {
+    rotate: 180deg;
+  }
+}
+
+.menu-panel {
+  position: absolute;
+  z-index: var(--z-index-dropdown);
+  top: calc(100% + var(--space-1));
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  width: max-content;
+  /* At least as wide as the button, and never wider than the screen. */
+  min-width: max(100%, 12rem);
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: var(--space-1);
+  border: var(--border-width-thin) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-bg-color);
+  box-shadow: var(--shadow-md);
+
+  /* display: flex would otherwise override the hidden attribute. */
+  &[hidden] {
+    display: none;
+  }
+
+  /* Set by useMenu when there's no room below or at the end. */
+  &[data-side='top'] {
+    top: auto;
+    bottom: calc(100% + var(--space-1));
+  }
+
+  &[data-align='end'] {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+}
+
+/* Actions, links and choices look the same. Page font. */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 100%;
+  /* 44px: meets the 44px WCAG 2.5.5 enhanced target size. */
+  min-height: var(--control-height-md);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--body-text-color);
+  text-align: start;
+  text-decoration-line: none;
+  cursor: pointer;
+
+  /* The pointer and the arrow keys highlight the same way. A link keeps the
+     body colour instead of the global link hover colour. */
+  &:hover,
+  &:focus {
+    background-color: var(--neutral-bg-hover-color);
+    color: var(--body-text-color);
+  }
+
+  /* The keyboard ring sits inside the item, clear of its neighbours. */
+  &:focus-visible {
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+}
+
+.menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.menu-group-label {
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.menu-separator {
+  height: var(--border-width-thin);
+  background-color: var(--border-color);
+}
+
+/* Hidden, but keeping its space, unless this choice is the chosen one. */
+.menu-radio-tick {
+  [aria-checked='false'] > & {
+    visibility: hidden;
+  }
+}
