@@ -1,6 +1,4 @@
-/* The menu opens below its button, lined up with its start edge. */
 .menu {
-  position: relative;
   display: inline-block;
 }
 
@@ -20,39 +18,34 @@
   }
 }
 
+/* A popover in the top layer, fixed to the viewport. useMenu sets
+   --menu-top and --menu-left beside the button, and --menu-button-width. */
 .menu-panel {
-  position: absolute;
-  z-index: var(--z-index-dropdown);
-  top: calc(100% + var(--space-1));
-  inset-inline-start: 0;
+  position: fixed;
+  inset: auto;
+  top: var(--menu-top, 0);
+  left: var(--menu-left, 0);
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   box-sizing: border-box;
   width: max-content;
   /* At least as wide as the button, and never wider than the screen. */
-  min-width: max(100%, 12rem);
+  min-width: max(var(--menu-button-width, 0rem), 12rem);
   max-width: calc(100vw - 2 * var(--space-4));
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: 0;
   padding: var(--space-1);
+  overflow-y: auto;
   border: var(--border-width-thin) solid var(--border-color);
   border-radius: var(--radius-md);
   background-color: var(--surface-bg-color);
   box-shadow: var(--shadow-md);
+  color: var(--body-text-color);
 
-  /* display: flex would otherwise override the hidden attribute. */
-  &[hidden] {
+  /* display: flex would otherwise override the popover's hidden state. */
+  &:not(:popover-open) {
     display: none;
-  }
-
-  /* Set by useMenu when there's no room below or at the end. */
-  &[data-side='top'] {
-    top: auto;
-    bottom: calc(100% + var(--space-1));
-  }
-
-  &[data-align='end'] {
-    inset-inline-start: auto;
-    inset-inline-end: 0;
   }
 }
 
