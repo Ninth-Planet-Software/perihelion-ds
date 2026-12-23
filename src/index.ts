@@ -8,7 +8,11 @@
 import './global.css';
 
 // Components
-export { Badge, type BadgeTone } from '@components/Badge/Badge';
+export {
+  Badge,
+  type BadgeCategory,
+  type BadgeTone,
+} from '@components/Badge/Badge';
 export {
   Breadcrumbs,
   type BreadcrumbItem,

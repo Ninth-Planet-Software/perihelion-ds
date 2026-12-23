@@ -218,6 +218,13 @@ function AllComponents() {
               Published
             </Badge>
           </Variant>
+          <Variant caption="Categories">
+            <span className={styles.variantRow}>
+              <Badge category="blue">Design</Badge>
+              <Badge category="coral">Travel</Badge>
+              <Badge category="indigo">Music</Badge>
+            </span>
+          </Variant>
         </div>
       </section>
 
