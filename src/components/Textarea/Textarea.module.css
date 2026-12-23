@@ -1,0 +1,5 @@
+/* The shared field look comes from .field-control. Resizes taller only, so
+   it never overflows its column. */
+.textarea {
+  resize: vertical;
+}

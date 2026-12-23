@@ -60,6 +60,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | PageHeader   | The page's heading, with eyebrow, subtitle, breadcrumbs and actions                |
 | Sheet        | A panel that slides up from the bottom or down from the top                        |
 | StatGroup    | A row of figures with labels and optional details                                  |
+| Textarea     | A multi-line text input with a label, and optional hint and error                  |
 | TextInput    | A one-line text input with a label, and optional hint and error                    |
 | ThemeToggle  | Light, Dark and System theme choice                                                |
 | Tooltip      | A short description shown on hover and keyboard focus                              |
