@@ -127,6 +127,78 @@ export const Top: Story = {
   },
 };
 
+/** Slides in from the start edge (the left here), full height, e.g. for a navigation drawer. */
+export const Start: Story = {
+  render: () => <SheetExample side="start" />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await settled(sheet);
+    const sheetRect = sheet.getBoundingClientRect();
+    await expect(Math.round(sheetRect.left)).toBe(0);
+    await expect(Math.round(sheetRect.top)).toBe(0);
+    await expect(Math.round(sheetRect.height)).toBe(window.innerHeight);
+    // 22rem wide, leaving the rest of the page showing.
+    await expect(Math.round(sheetRect.width)).toBe(352);
+
+    // Below the short content is still the sheet, not the backdrop.
+    const hit = document.elementFromPoint(
+      sheetRect.left + sheetRect.width / 2,
+      sheetRect.bottom - 20
+    );
+    await expect(hit).not.toBe(sheet);
+    await expect(sheet.contains(hit)).toBe(true);
+  },
+};
+
+/** Slides in from the end edge (the right here). */
+export const End: Story = {
+  render: () => <SheetExample side="end" />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await settled(sheet);
+    const sheetRect = sheet.getBoundingClientRect();
+    await expect(Math.round(sheetRect.right)).toBe(window.innerWidth);
+    await expect(Math.round(sheetRect.height)).toBe(window.innerHeight);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
+    await settled(sheet);
+    await expect(sheet).not.toBeVisible();
+  },
+};
+
+/** In a right-to-left page, start is the right edge. */
+export const StartRightToLeft: Story = {
+  render: () => (
+    <div dir="rtl">
+      <SheetExample side="start" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await settled(sheet);
+    await expect(Math.round(sheet.getBoundingClientRect().right)).toBe(
+      window.innerWidth
+    );
+  },
+};
+
+/** On a phone, a side sheet leaves a strip of the page showing. */
+export const StartOnAPhone: Story = {
+  globals: { viewport: { value: 'mobile2', isRotated: false } },
+  render: () => <SheetExample side="start" />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await settled(sheet);
+    await expect(sheet.getBoundingClientRect().width).toBeLessThanOrEqual(
+      window.innerWidth * 0.85 + 1
+    );
+  },
+};
+
 /** Long content scrolls inside the sheet, which leaves a strip of the page showing. */
 export const LongContent: Story = {
   render: () => <SheetExample paragraphs={20} />,

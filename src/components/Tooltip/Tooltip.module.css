@@ -49,6 +49,23 @@
       bottom: 100%;
     }
   }
+
+  /* Beside the trigger, centred on it, past its end edge. */
+  &[data-side='end'] {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    inset-inline-start: calc(100% + var(--tooltip-gap));
+    translate: 0 -50%;
+
+    &::before {
+      top: 0;
+      bottom: 0;
+      inset-inline: auto 100%;
+      width: var(--tooltip-gap);
+      height: auto;
+    }
+  }
 }
 
 .tooltip-open {
