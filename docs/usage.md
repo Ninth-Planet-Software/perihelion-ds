@@ -58,6 +58,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | Modal        | A dialog over the page                                                             |
 | Nav          | A navigation landmark with a list of links                                         |
 | PageHeader   | The page's heading, with eyebrow, subtitle, breadcrumbs and actions                |
+| Select       | A styled native select with a label, and optional hint and error                   |
 | Sheet        | A panel that slides up from the bottom or down from the top                        |
 | StatGroup    | A row of figures with labels and optional details                                  |
 | TextInput    | A one-line text input with a label, and optional hint and error                    |

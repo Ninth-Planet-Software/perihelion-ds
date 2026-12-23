@@ -22,6 +22,7 @@ import { Menu } from '@components/Menu/Menu';
 import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
+import { Select } from '@components/Select/Select';
 import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
 import { TextInput } from '@components/TextInput/TextInput';
@@ -276,6 +277,24 @@ function AllComponents() {
             required
           />
           <TextInput label="Username" defaultValue="ada" disabled />
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="select-heading"
+      >
+        <h2 id="select-heading">Select</h2>
+        <div className={styles.formColumn}>
+          <Select
+            label="Country"
+            placeholder="Choose a country"
+            options={[
+              { value: 'ca', label: 'Canada' },
+              { value: 'mx', label: 'Mexico' },
+              { value: 'us', label: 'United States' },
+            ]}
+          />
         </div>
       </section>
 

@@ -35,6 +35,7 @@ export {
   PageHeader,
   type HeadingLevel,
 } from '@components/PageHeader/PageHeader';
+export { Select, type SelectOption } from '@components/Select/Select';
 export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
 export { StatGroup } from '@components/StatGroup/StatGroup';
 export { type StatDetailTone } from '@components/StatGroup/Stat';
