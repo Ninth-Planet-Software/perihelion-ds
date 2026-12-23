@@ -1,10 +1,12 @@
-import { useId, useMemo } from 'react';
+import { useId, useMemo, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import clsx from 'clsx';
 import styles from './Menu.module.css';
 import buttonStyles from '@components/Button/Button.module.css';
 import { Icon } from '@components/Icon/Icon';
+import { Sheet } from '@components/Sheet/Sheet';
 import type { LinkComponentType } from '@util/linkComponent';
+import { useMediaQuery } from '@util/useMediaQuery';
 import { MenuContext } from './MenuContext';
 import { useMenu } from './useMenu';
 import {
@@ -31,22 +33,59 @@ interface MenuProps {
    * component, such as Next.js Link, for client-side navigation.
    */
   linkComponent?: LinkComponentType;
+  /**
+   * On phones (under 481px wide): sheet (default) opens the items in a bottom
+   * Sheet, easier to reach and tap; dropdown keeps the dropdown, e.g. for a
+   * short menu.
+   */
+  mobile?: 'sheet' | 'dropdown';
 }
 
-/** A button that opens a menu of actions, links and choices. */
-function Menu({ trigger, label, children, linkComponent = 'a' }: MenuProps) {
+/**
+ * A button that opens a menu of actions, links and choices: a dropdown, or on
+ * phones a bottom Sheet.
+ */
+function Menu({
+  trigger,
+  label,
+  children,
+  linkComponent = 'a',
+  mobile = 'sheet',
+}: MenuProps) {
   const buttonId = useId();
   const menuId = useId();
+  const sheetRef = useRef<HTMLDialogElement>(null);
+  // Server rendering assumes a wide screen; phones switch once hydrated.
+  const isWideScreen = useMediaQuery('(min-width: 481px)', true);
+  const inSheet = mobile === 'sheet' && !isWideScreen;
   const {
     isOpen,
+    closeMenu,
     buttonRef,
     menuRef,
     handleButtonClick,
     handleButtonKeyDown,
     handleMenuKeyDown,
     handleMenuClick,
-  } = useMenu();
+  } = useMenu(sheetRef);
   const contextValue = useMemo(() => ({ linkComponent }), [linkComponent]);
+
+  // The key and click handlers catch events from the items inside. In a
+  // Sheet, the sheet does the hiding and placing.
+  const menuList = (
+    <div
+      ref={menuRef}
+      id={menuId}
+      role="menu"
+      aria-labelledby={buttonId}
+      hidden={!isOpen}
+      className={inSheet ? styles.menuSheetList : styles.menuPanel}
+      onKeyDown={handleMenuKeyDown}
+      onClick={handleMenuClick}
+    >
+      <MenuContext value={contextValue}>{children}</MenuContext>
+    </div>
+  );
 
   return (
     <div className={styles.menu}>
@@ -65,19 +104,18 @@ function Menu({ trigger, label, children, linkComponent = 'a' }: MenuProps) {
         {trigger}
         <Icon icon={ChevronDown} size="sm" className={styles.menuChevron} />
       </button>
-      {/* The key and click handlers catch events from the items inside. */}
-      <div
-        ref={menuRef}
-        id={menuId}
-        role="menu"
-        aria-labelledby={buttonId}
-        hidden={!isOpen}
-        className={styles.menuPanel}
-        onKeyDown={handleMenuKeyDown}
-        onClick={handleMenuClick}
-      >
-        <MenuContext value={contextValue}>{children}</MenuContext>
-      </div>
+      {inSheet ? (
+        <Sheet
+          ref={sheetRef}
+          isOpen={isOpen}
+          onRequestClose={() => closeMenu(true)}
+          title={label ?? trigger}
+        >
+          {menuList}
+        </Sheet>
+      ) : (
+        menuList
+      )}
     </div>
   );
 }

@@ -1,0 +1,157 @@
+import { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, userEvent, within } from 'storybook/test';
+import { Button } from '@components/Button/Button';
+import { Sheet, type SheetSide } from './Sheet';
+
+/** A button that opens a sheet, holding its own state like an app would. */
+function SheetExample({
+  side = 'bottom',
+  paragraphs = 1,
+}: {
+  side?: SheetSide;
+  paragraphs?: number;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Open sheet</Button>
+      <Sheet
+        isOpen={isOpen}
+        onRequestClose={() => setIsOpen(false)}
+        title="Share project"
+        side={side}
+      >
+        {[...Array(paragraphs).keys()].map((paragraphIndex) => (
+          <p key={paragraphIndex}>
+            Anyone with the link can view the project. Only people you invite
+            can edit it.
+          </p>
+        ))}
+        <Button.Primary onClick={() => setIsOpen(false)}>
+          Copy link
+        </Button.Primary>
+      </Sheet>
+    </>
+  );
+}
+
+const meta = {
+  component: Sheet,
+  parameters: { layout: 'padded' },
+  args: {
+    isOpen: false,
+    onRequestClose: fn(),
+    title: 'Share project',
+    children: null,
+  },
+} satisfies Meta<typeof Sheet>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** Waits for the slide in or out to finish. */
+const settled = (element: Element) =>
+  Promise.all(element.getAnimations().map((animation) => animation.finished));
+
+/** Slides up from the bottom. Focus moves in; the close button, Escape or the backdrop closes it, and focus goes back. */
+export const Default: Story = {
+  render: () => <SheetExample />,
+  play: async ({ canvas }) => {
+    const opener = canvas.getByRole('button', { name: 'Open sheet' });
+    await userEvent.click(opener);
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await expect(sheet).toHaveAttribute('open');
+    // Focus starts on the title.
+    await expect(within(sheet).getByRole('heading')).toHaveFocus();
+    await settled(sheet);
+
+    // The title is an h2 sized like a Heading 4.
+    const title = within(sheet).getByRole('heading', { level: 2 });
+    const heading4 = document.createElement('h4');
+    document.body.append(heading4);
+    await expect(getComputedStyle(title).fontSize).toBe(
+      getComputedStyle(heading4).fontSize
+    );
+    heading4.remove();
+
+    // Pinned to the bottom edge, full width.
+    const sheetRect = sheet.getBoundingClientRect();
+    await expect(Math.round(sheetRect.bottom)).toBe(window.innerHeight);
+    await expect(Math.round(sheetRect.width)).toBe(window.innerWidth);
+
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
+    await expect(sheet).not.toHaveAttribute('open');
+    await expect(opener).toHaveFocus();
+
+    await userEvent.click(opener);
+    await userEvent.keyboard('{Escape}');
+    await expect(sheet).not.toHaveAttribute('open');
+    await expect(opener).toHaveFocus();
+
+    // Opened from the keyboard, focus starts on the title too. (Simulated
+    // key presses can't always trigger the browser's own Escape-to-close
+    // twice in a row, so this one closes with the button.)
+    await userEvent.keyboard('{Enter}');
+    await expect(sheet).toHaveAttribute('open');
+    await expect(within(sheet).getByRole('heading')).toHaveFocus();
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
+    await expect(sheet).not.toHaveAttribute('open');
+
+    // A tap on the backdrop: the <dialog> itself, outside the panel.
+    await userEvent.click(opener);
+    await userEvent.click(sheet);
+    await expect(sheet).not.toHaveAttribute('open');
+  },
+};
+
+/** Taps inside the sheet don't close it. */
+export const TapInside: Story = {
+  args: { isOpen: true, children: <p>Tapping this text does nothing.</p> },
+  play: async ({ args, canvas }) => {
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await userEvent.click(canvas.getByText('Tapping this text does nothing.'));
+    await userEvent.click(within(sheet).getByRole('heading'));
+    await expect(args.onRequestClose).not.toHaveBeenCalled();
+  },
+};
+
+/** Slides down from the top edge. */
+export const Top: Story = {
+  render: () => <SheetExample side="top" />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await settled(sheet);
+    await expect(Math.round(sheet.getBoundingClientRect().top)).toBe(0);
+  },
+};
+
+/** Long content scrolls inside the sheet, which leaves a strip of the page showing. */
+export const LongContent: Story = {
+  render: () => <SheetExample paragraphs={20} />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await settled(sheet);
+    await expect(sheet.getBoundingClientRect().height).toBeLessThanOrEqual(
+      window.innerHeight * 0.85 + 1
+    );
+    const panel = sheet.firstElementChild as HTMLElement;
+    await expect(panel.scrollHeight).toBeGreaterThan(panel.clientHeight);
+  },
+};
+
+/** On a phone-sized screen. */
+export const OnAPhone: Story = {
+  globals: { viewport: { value: 'mobile2', isRotated: false } },
+  render: () => <SheetExample />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+    const sheet = canvas.getByRole('dialog', { name: 'Share project' });
+    await settled(sheet);
+    await expect(Math.round(sheet.getBoundingClientRect().width)).toBe(
+      window.innerWidth
+    );
+  },
+};

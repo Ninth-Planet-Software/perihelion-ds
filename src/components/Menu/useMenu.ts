@@ -17,8 +17,11 @@ const menuItemSelector = '[role="menuitem"], [role="menuitemradio"]';
  * Open state, focus and keyboard handling for a menu button, following the
  * WAI-ARIA menu button pattern: arrow keys, Home, End and typing a letter move
  * between items; Escape and Tab close the menu and return focus to the button.
+ *
+ * sheetRef is the Sheet the items are in on phones, if any: taps inside it,
+ * such as on its title, don't count as outside the menu.
  */
-export function useMenu() {
+export function useMenu(sheetRef?: React.RefObject<HTMLDialogElement | null>) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -83,9 +86,13 @@ export function useMenu() {
     }
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
+      const sheet = sheetRef?.current;
+      // A target of the sheet's <dialog> itself is its backdrop: outside.
+      const isInSheet = sheet && target !== sheet && sheet.contains(target);
       if (
         menuRef.current?.contains(target) ||
-        buttonRef.current?.contains(target)
+        buttonRef.current?.contains(target) ||
+        isInSheet
       ) {
         return;
       }
@@ -93,7 +100,7 @@ export function useMenu() {
     };
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);
-  }, [isOpen]);
+  }, [isOpen, sheetRef]);
 
   const handleButtonClick = () => {
     if (isOpen) {
@@ -171,6 +178,7 @@ export function useMenu() {
 
   return {
     isOpen,
+    closeMenu,
     buttonRef,
     menuRef,
     handleButtonClick,

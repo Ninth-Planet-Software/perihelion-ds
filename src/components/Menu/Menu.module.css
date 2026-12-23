@@ -56,6 +56,17 @@
   }
 }
 
+/* In a Sheet on phones: a full-width column of items. */
+.menu-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 /* Actions, links and choices look the same. Page font. */
 .menu-item {
   display: flex;

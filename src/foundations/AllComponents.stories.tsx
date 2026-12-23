@@ -22,6 +22,7 @@ import { Menu } from '@components/Menu/Menu';
 import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
+import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
@@ -93,6 +94,20 @@ function MenuExample() {
         <Menu.Radio value="oldest">Oldest</Menu.Radio>
       </Menu.RadioGroup>
     </Menu>
+  );
+}
+
+function SheetDemo() {
+  const [isOpen, setIsOpen] = useState(false);
+  const closeSheet = () => setIsOpen(false);
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Open sheet</Button>
+      <Sheet isOpen={isOpen} onRequestClose={closeSheet} title="Share project">
+        <p>Anyone with the link can view the project.</p>
+        <Button.Primary onClick={closeSheet}>Copy link</Button.Primary>
+      </Sheet>
+    </>
   );
 }
 
@@ -275,6 +290,14 @@ function AllComponents() {
       >
         <h2 id="menu-heading">Menu</h2>
         <MenuExample />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="sheet-heading"
+      >
+        <h2 id="sheet-heading">Sheet</h2>
+        <SheetDemo />
       </section>
 
       <section
@@ -510,7 +533,7 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(12);
+    await expect(canvas.getAllByRole('button')).toHaveLength(13);
     await expect(
       canvas.getByRole('link', { name: /linked card/i })
     ).toBeVisible();
