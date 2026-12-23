@@ -37,6 +37,7 @@ export { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 export { useThemeChoice } from '@components/ThemeToggle/useThemeChoice';
 export { Tooltip, type TooltipKind } from '@components/Tooltip/Tooltip';
 export { type TooltipSide } from '@components/Tooltip/useTooltip';
+export { Wizard, type WizardStep } from '@components/Wizard/Wizard';
 
 // Helpers
 export type {
