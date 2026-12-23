@@ -36,6 +36,11 @@
     }
   }
 
+  /* Follows the pointer while dragged (useSheetSwipe sets translate). */
+  &[data-dragging] {
+    transition: none;
+  }
+
   &::backdrop {
     background-color: transparent;
     transition:
@@ -68,6 +73,51 @@
   inset-block: 0 auto;
   border-end-start-radius: var(--radius-lg);
   border-end-end-radius: var(--radius-lg);
+  padding-block-start: env(safe-area-inset-top);
+}
+
+/* Start and end: full height, as wide as a drawer, leaving a strip of the
+   page showing on phones. translate isn't logical, so right-to-left pages
+   swap the direction. */
+.sheet-start,
+.sheet-end {
+  inset-block: 0;
+  width: min(22rem, 85vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+
+  /* The panel fills the height too, so a tap below short content is inside
+     the sheet, not on the backdrop. */
+  & .sheet-panel {
+    height: 100%;
+  }
+}
+
+.sheet-start {
+  --sheet-closed-translate: -100% 0;
+
+  inset-inline: 0 auto;
+  border-start-end-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
+  padding-inline-start: env(safe-area-inset-left);
+
+  &:dir(rtl) {
+    --sheet-closed-translate: 100% 0;
+  }
+}
+
+.sheet-end {
+  --sheet-closed-translate: 100% 0;
+
+  inset-inline: auto 0;
+  border-start-start-radius: var(--radius-lg);
+  border-end-start-radius: var(--radius-lg);
+  padding-inline-end: env(safe-area-inset-right);
+
+  &:dir(rtl) {
+    --sheet-closed-translate: -100% 0;
+  }
 }
 
 /* Fills the dialog, so a click whose target is the <dialog> itself can only
@@ -82,12 +132,33 @@
   overflow-y: auto;
 }
 
-/* The title and close button in a row. */
+/* The title and close button in a row. It's the drag area for swiping the
+   sheet closed, so the browser doesn't scroll or zoom on it. */
 .sheet-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  touch-action: none;
+  cursor: grab;
+
+  [data-dragging] & {
+    cursor: grabbing;
+  }
+}
+
+/* A grab bar centred above the title of a bottom sheet, a hint that it can
+   be dragged down. Decorative. */
+.sheet-handle {
+  position: absolute;
+  top: calc(var(--space-2) * -1);
+  left: 50%;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--control-border-color);
+  translate: -50% 0;
 }
 
 /* An h2, sized like a Heading 4: a sheet is a small panel, and a menu's
