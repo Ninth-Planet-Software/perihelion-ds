@@ -1,0 +1,33 @@
+/* Stacks the chevron over the select's right edge. */
+.select {
+  display: grid;
+  align-items: center;
+
+  & > * {
+    grid-area: 1 / 1;
+  }
+}
+
+/* The shared field look comes from .field-control. The browser's arrow is
+   replaced by the chevron, with room left for it. */
+.select-control {
+  appearance: none;
+  padding-inline-end: calc(var(--space-3) * 2 + 1rem);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Clicks pass through to the select. */
+.select-chevron {
+  justify-self: end;
+  margin-inline-end: var(--space-3);
+  color: var(--body-text-color);
+  pointer-events: none;
+
+  .select-control:disabled + & {
+    color: var(--disabled-text-color);
+  }
+}
