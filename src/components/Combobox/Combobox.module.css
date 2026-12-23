@@ -1,0 +1,62 @@
+/* The list opens below the input, as wide as it. */
+.combobox {
+  position: relative;
+}
+
+.combobox-list {
+  position: absolute;
+  z-index: var(--z-index-dropdown);
+  top: calc(100% + var(--space-1));
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  max-height: 20rem;
+  margin: 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+  border: var(--border-width-thin) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-bg-color);
+  box-shadow: var(--shadow-md);
+  list-style: none;
+
+  /* display: flex would otherwise override the hidden attribute. */
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* Like a menu item. Page font. */
+.combobox-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  /* 44px: meets the 44px WCAG 2.5.5 enhanced target size. */
+  min-height: var(--control-height-md);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  /* Focus stays in the input, so the highlighted option gets the focus ring
+     colour as well as the hover background. */
+  &[aria-selected='true'] {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: calc(var(--focus-ring-width) * -1);
+    background-color: var(--neutral-bg-hover-color);
+  }
+}
+
+.combobox-description {
+  color: var(--muted-text-color);
+}
+
+/* "Add …": an icon and text in a row. */
+.combobox-create {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}

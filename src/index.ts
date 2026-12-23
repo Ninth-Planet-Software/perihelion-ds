@@ -17,6 +17,7 @@ export { Button } from '@components/Button/Button';
 export { Card } from '@components/Card/Card';
 export { Checkbox } from '@components/Checkbox/Checkbox';
 export { Eyebrow, type EyebrowTone } from '@components/Eyebrow/Eyebrow';
+export { Combobox, type ComboboxOption } from '@components/Combobox/Combobox';
 export { ExternalLink } from '@components/ExternalLink/ExternalLink';
 export {
   Field,
