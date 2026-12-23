@@ -40,7 +40,7 @@ Everything comes from the package root:
 import { Button, Card, Nav, PageHeader } from 'perihelion-ds';
 ```
 
-Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.Link`, `Nav.Link`, `StatGroup.Stat`, `Modal.Title`, `Modal.Content`, `Modal.Actions`, `Card.Tag`.
+Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.Link`, `Menu.Item`, `Menu.Link`, `Menu.RadioGroup`, `Menu.Radio`, `Menu.Group`, `Menu.Separator`, `Nav.Link`, `StatGroup.Stat`, `Modal.Title`, `Modal.Content`, `Modal.Actions`, `Card.Tag`.
 
 | Component    | What it's for                                                       |
 | ------------ | ------------------------------------------------------------------- |
@@ -53,6 +53,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | ExternalLink | A link that opens in a new tab, with an icon and screen reader note |
 | FilterChips  | Filters as chips: one at a time, or several with `multiple`         |
 | Icon         | A Lucide icon at a token size                                       |
+| Menu         | A button that opens a menu of actions, links and choices            |
 | Modal        | A dialog over the page                                              |
 | Nav          | A navigation landmark with a list of links                          |
 | PageHeader   | The page's heading, with eyebrow, subtitle, breadcrumbs and actions |
@@ -106,7 +107,7 @@ The accent colours come from the brand. Amber is the default; `data-brand="coral
 
 ## Router links
 
-Breadcrumbs, Nav and `Button.Link` render a plain `<a>` by default. For client-side navigation, pass the router's link component as `linkComponent`:
+Breadcrumbs, Nav, Menu and `Button.Link` render a plain `<a>` by default. For client-side navigation, pass the router's link component as `linkComponent`:
 
 ```tsx
 import Link from 'next/link';
@@ -129,7 +130,7 @@ function MainNav() {
 }
 ```
 
-The link component receives `href`, `className`, `aria-current` and `children` (`LinkComponentProps`). A router whose link takes `to` instead of `href`, such as React Router, needs a small wrapper:
+The link component receives `href`, `className`, `aria-current`, `role`, `tabIndex` and `children` (`LinkComponentProps`). A router whose link takes `to` instead of `href`, such as React Router, needs a small wrapper:
 
 ```tsx
 import { Link } from 'react-router';

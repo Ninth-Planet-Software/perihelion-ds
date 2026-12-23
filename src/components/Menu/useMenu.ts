@@ -1,0 +1,197 @@
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+
+type FocusTarget = 'first' | 'last';
+
+/** Keep the menu at least this far from the edge of the viewport, in px. */
+const viewportMargin = 8;
+
+const menuItemSelector = '[role="menuitem"], [role="menuitemradio"]';
+
+/**
+ * Open state, focus and keyboard handling for a menu button, following the
+ * WAI-ARIA menu button pattern: arrow keys, Home, End and typing a letter move
+ * between items; Escape and Tab close the menu and return focus to the button.
+ */
+export function useMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  // Which item gets focus when the menu opens.
+  const focusTargetRef = useRef<FocusTarget>('first');
+
+  const menuItems = useCallback(
+    () =>
+      Array.from(
+        menuRef.current?.querySelectorAll<HTMLElement>(menuItemSelector) ?? []
+      ),
+    []
+  );
+
+  const openMenu = (focusTarget: FocusTarget) => {
+    focusTargetRef.current = focusTarget;
+    setIsOpen(true);
+  };
+
+  const closeMenu = useCallback((returnFocus: boolean) => {
+    setIsOpen(false);
+    if (returnFocus) {
+      buttonRef.current?.focus();
+    }
+  }, []);
+
+  // On opening: flip above the button or line up with its end edge if the
+  // menu would leave the viewport, then focus the first or last item.
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    const button = buttonRef.current;
+    if (!isOpen || !menu || !button) {
+      return;
+    }
+    delete menu.dataset.side;
+    delete menu.dataset.align;
+
+    const menuRect = menu.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - buttonRect.bottom;
+    if (
+      menuRect.bottom > window.innerHeight - viewportMargin &&
+      buttonRect.top > spaceBelow
+    ) {
+      menu.dataset.side = 'top';
+    }
+    if (menuRect.right > window.innerWidth - viewportMargin) {
+      menu.dataset.align = 'end';
+    }
+
+    const items = menuItems();
+    const target =
+      focusTargetRef.current === 'last' ? items[items.length - 1] : items[0];
+    target?.focus();
+  }, [isOpen, menuItems]);
+
+  // A press anywhere outside the button and menu closes it. Focus stays
+  // wherever the press put it.
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (
+        menuRef.current?.contains(target) ||
+        buttonRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setIsOpen(false);
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [isOpen]);
+
+  const handleButtonClick = () => {
+    if (isOpen) {
+      closeMenu(false);
+    } else {
+      openMenu('first');
+    }
+  };
+
+  // Enter and Space open the menu through the button's click.
+  const handleButtonKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      openMenu('first');
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      openMenu('last');
+    }
+  };
+
+  const handleMenuKeyDown = (event: React.KeyboardEvent) => {
+    const items = menuItems();
+    if (items.length === 0) {
+      return;
+    }
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+    const focusItem = (index: number) =>
+      items[(index + items.length) % items.length].focus();
+
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        focusItem(currentIndex + 1);
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        focusItem(currentIndex < 0 ? -1 : currentIndex - 1);
+        break;
+      case 'Home':
+        event.preventDefault();
+        focusItem(0);
+        break;
+      case 'End':
+        event.preventDefault();
+        focusItem(items.length - 1);
+        break;
+      case 'Escape':
+        // Only the menu closes: a dialog it's in stays open.
+        event.preventDefault();
+        event.stopPropagation();
+        closeMenu(true);
+        break;
+      case 'Tab':
+        // Focus goes back to the button, and Tab carries on from there.
+        closeMenu(true);
+        break;
+      default:
+        if (
+          event.key.length === 1 &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey
+        ) {
+          focusItemStartingWith(items, currentIndex, event.key);
+        }
+    }
+  };
+
+  // Choosing any item closes the menu. The item's own click runs first.
+  const handleMenuClick = (event: React.MouseEvent) => {
+    if ((event.target as Element).closest(menuItemSelector)) {
+      closeMenu(true);
+    }
+  };
+
+  return {
+    isOpen,
+    buttonRef,
+    menuRef,
+    handleButtonClick,
+    handleButtonKeyDown,
+    handleMenuKeyDown,
+    handleMenuClick,
+  };
+}
+
+/** Typeahead: the next item, after the focused one, whose text starts with the letter typed. */
+function focusItemStartingWith(
+  items: HTMLElement[],
+  currentIndex: number,
+  character: string
+) {
+  const lowerCharacter = character.toLowerCase();
+  for (let offset = 1; offset <= items.length; offset++) {
+    const item = items[(currentIndex + offset) % items.length];
+    if (item.textContent?.trim().toLowerCase().startsWith(lowerCharacter)) {
+      item.focus();
+      return;
+    }
+  }
+}
