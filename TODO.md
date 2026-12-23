@@ -14,7 +14,7 @@
 - [x] TextInput, with a shared label, hint and error `medium` `feature` _2026-12-23_ → _2026-12-23_
 - [ ] Textarea `medium` `feature` _2026-12-23_
 - [ ] Select: a styled native select `medium` `feature` _2026-12-23_
-- [ ] RadioGroup: standalone radio buttons `medium` `feature` _2026-12-23_
+- [x] RadioGroup: standalone radio buttons `medium` `feature` _2026-12-23_ → _2026-12-23_
 - [ ] Sheet: start and end (left and right) sides `low` `feature` _2026-12-23_
 - [ ] Sheet: swipe to close `low` `feature` _2026-12-23_
 - [ ] Menu: open in the top layer (Popover API), so overflow: hidden can't clip it `low` `feature` _2026-12-23_
