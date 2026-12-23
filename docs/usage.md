@@ -42,25 +42,28 @@ import { Button, Card, Nav, PageHeader } from 'perihelion-ds';
 
 Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.Link`, `Menu.Item`, `Menu.Link`, `Menu.RadioGroup`, `Menu.Radio`, `Menu.Group`, `Menu.Separator`, `Nav.Link`, `StatGroup.Stat`, `Modal.Title`, `Modal.Content`, `Modal.Actions`, `Card.Tag`.
 
-| Component    | What it's for                                                                      |
-| ------------ | ---------------------------------------------------------------------------------- |
-| Badge        | A short status or category label                                                   |
-| Breadcrumbs  | The trail of pages leading to this one                                             |
-| Button       | Actions; `Button.Link` styles a link as a button                                   |
-| Card         | A boxed piece of content, optionally a link                                        |
-| Checkbox     | A single checkbox with its label                                                   |
-| Eyebrow      | A small uppercase label above a heading or value                                   |
-| ExternalLink | A link that opens in a new tab, with an icon and screen reader note                |
-| FilterChips  | Filters as chips: one at a time, or several with `multiple`                        |
-| Icon         | A Lucide icon at a token size                                                      |
-| Menu         | A button that opens a menu of actions, links and choices; a bottom Sheet on phones |
-| Modal        | A dialog over the page                                                             |
-| Nav          | A navigation landmark with a list of links                                         |
-| PageHeader   | The page's heading, with eyebrow, subtitle, breadcrumbs and actions                |
-| Sheet        | A panel that slides up from the bottom or down from the top                        |
-| StatGroup    | A row of figures with labels and optional details                                  |
-| ThemeToggle  | Light, Dark and System theme choice                                                |
-| Tooltip      | A short description shown on hover and keyboard focus                              |
+| Component    | What it's for                                                                       |
+| ------------ | ----------------------------------------------------------------------------------- |
+| Badge        | A short status or category label                                                    |
+| Breadcrumbs  | The trail of pages leading to this one                                              |
+| Button       | Actions; `Button.Link` styles a link as a button                                    |
+| Card         | A boxed piece of content, optionally a link                                         |
+| Checkbox     | A single checkbox with its label                                                    |
+| Eyebrow      | A small uppercase label above a heading or value                                    |
+| Combobox     | A text input that suggests options as you type, optionally offering to add new ones |
+| ExternalLink | A link that opens in a new tab, with an icon and screen reader note                 |
+| Field        | A label, hint and error for any control; TextInput and the other inputs use it      |
+| FilterChips  | Filters as chips: one at a time, or several with `multiple`                         |
+| Icon         | A Lucide icon at a token size                                                       |
+| Menu         | A button that opens a menu of actions, links and choices; a bottom Sheet on phones  |
+| Modal        | A dialog over the page                                                              |
+| Nav          | A navigation landmark with a list of links                                          |
+| PageHeader   | The page's heading, with eyebrow, subtitle, breadcrumbs and actions                 |
+| Sheet        | A panel that slides up from the bottom or down from the top                         |
+| StatGroup    | A row of figures with labels and optional details                                   |
+| TextInput    | A one-line text input with a label, and optional hint and error                     |
+| ThemeToggle  | Light, Dark and System theme choice                                                 |
+| Tooltip      | A short description shown on hover and keyboard focus                               |
 
 Each component's props, variants and examples are in Storybook (`pnpm storybook` in this repo).
 

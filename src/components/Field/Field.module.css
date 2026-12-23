@@ -1,0 +1,52 @@
+/* Label, hint, control and error in a column. Page font throughout. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field-required,
+.field-hint {
+  color: var(--muted-text-color);
+}
+
+/* The icon and words carry the error, not the colour alone. */
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--danger-text-color);
+}
+
+/* Shared look for text controls: inputs, textareas and selects. Applied by
+   each control alongside its own class. */
+.field-control {
+  --field-control-bg-color: var(--surface-bg-color);
+  --field-control-border-color: var(--control-border-color);
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control-height-md);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--field-control-border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--field-control-bg-color);
+  color: var(--body-text-color);
+
+  &::placeholder {
+    color: var(--muted-text-color);
+  }
+
+  &[aria-invalid='true'] {
+    --field-control-border-color: var(--danger-border-color);
+  }
+
+  &:disabled {
+    --field-control-bg-color: var(--disabled-bg-color);
+    --field-control-border-color: var(--disabled-border-color);
+
+    color: var(--disabled-text-color);
+    cursor: not-allowed;
+  }
+}

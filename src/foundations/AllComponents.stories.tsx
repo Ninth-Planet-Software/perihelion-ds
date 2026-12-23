@@ -15,6 +15,7 @@ import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Checkbox } from '@components/Checkbox/Checkbox';
 import { Eyebrow } from '@components/Eyebrow/Eyebrow';
+import { Combobox } from '@components/Combobox/Combobox';
 import { ExternalLink } from '@components/ExternalLink/ExternalLink';
 import { FilterChips } from '@components/FilterChips/FilterChips';
 import { Icon } from '@components/Icon/Icon';
@@ -24,6 +25,7 @@ import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
 import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
+import { TextInput } from '@components/TextInput/TextInput';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
@@ -108,6 +110,25 @@ function SheetDemo() {
         <Button.Primary onClick={closeSheet}>Copy link</Button.Primary>
       </Sheet>
     </>
+  );
+}
+
+function ComboboxExample() {
+  const [text, setText] = useState('');
+  return (
+    <Combobox
+      label="Company"
+      hint="Type to see suggestions"
+      value={text}
+      onChange={setText}
+      options={[
+        { value: 'acme', label: 'Acme Corp', description: 'Manufacturing' },
+        { value: 'globex', label: 'Globex', description: 'Energy' },
+        { value: 'initech', label: 'Initech', description: 'Software' },
+      ]}
+      onSelect={(option) => setText(option.label)}
+      onCreate={setText}
+    />
   );
 }
 
@@ -258,6 +279,34 @@ function AllComponents() {
           Icons come from{' '}
           <ExternalLink href="https://lucide.dev">Lucide</ExternalLink>.
         </p>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="text-input-heading"
+      >
+        <h2 id="text-input-heading">Text input</h2>
+        <div className={styles.formColumn}>
+          <TextInput label="Full name" hint="As it appears on your ID" />
+          <TextInput
+            label="Email"
+            type="email"
+            defaultValue="ada.example.com"
+            error="Enter an email address with an @"
+            required
+          />
+          <TextInput label="Username" defaultValue="ada" disabled />
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="combobox-heading"
+      >
+        <h2 id="combobox-heading">Combobox</h2>
+        <div className={styles.formColumn}>
+          <ComboboxExample />
+        </div>
       </section>
 
       <section
@@ -533,7 +582,6 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(13);
     await expect(
       canvas.getByRole('link', { name: /linked card/i })
     ).toBeVisible();

@@ -17,7 +17,13 @@ export { Button } from '@components/Button/Button';
 export { Card } from '@components/Card/Card';
 export { Checkbox } from '@components/Checkbox/Checkbox';
 export { Eyebrow, type EyebrowTone } from '@components/Eyebrow/Eyebrow';
+export { Combobox, type ComboboxOption } from '@components/Combobox/Combobox';
 export { ExternalLink } from '@components/ExternalLink/ExternalLink';
+export {
+  Field,
+  type FieldControlProps,
+  type FieldProps,
+} from '@components/Field/Field';
 export {
   FilterChips,
   type FilterChipOption,
@@ -33,6 +39,7 @@ export {
 export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
 export { StatGroup } from '@components/StatGroup/StatGroup';
 export { type StatDetailTone } from '@components/StatGroup/Stat';
+export { TextInput } from '@components/TextInput/TextInput';
 export { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 export { useThemeChoice } from '@components/ThemeToggle/useThemeChoice';
 export { Tooltip, type TooltipKind } from '@components/Tooltip/Tooltip';
