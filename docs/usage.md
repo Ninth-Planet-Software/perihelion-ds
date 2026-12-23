@@ -51,14 +51,17 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | Checkbox     | A single checkbox with its label                                                   |
 | Eyebrow      | A small uppercase label above a heading or value                                   |
 | ExternalLink | A link that opens in a new tab, with an icon and screen reader note                |
+| Field        | A label, hint and error for any control; TextInput and the other inputs use it     |
 | FilterChips  | Filters as chips: one at a time, or several with `multiple`                        |
 | Icon         | A Lucide icon at a token size                                                      |
 | Menu         | A button that opens a menu of actions, links and choices; a bottom Sheet on phones |
 | Modal        | A dialog over the page                                                             |
 | Nav          | A navigation landmark with a list of links                                         |
 | PageHeader   | The page's heading, with eyebrow, subtitle, breadcrumbs and actions                |
+| RadioGroup   | Radio buttons in a fieldset, with a legend, and optional hint and error            |
 | Sheet        | A panel that slides up from the bottom or down from the top                        |
 | StatGroup    | A row of figures with labels and optional details                                  |
+| TextInput    | A one-line text input with a label, and optional hint and error                    |
 | ThemeToggle  | Light, Dark and System theme choice                                                |
 | Tooltip      | A short description shown on hover and keyboard focus                              |
 

@@ -19,6 +19,11 @@ export { Checkbox } from '@components/Checkbox/Checkbox';
 export { Eyebrow, type EyebrowTone } from '@components/Eyebrow/Eyebrow';
 export { ExternalLink } from '@components/ExternalLink/ExternalLink';
 export {
+  Field,
+  type FieldControlProps,
+  type FieldProps,
+} from '@components/Field/Field';
+export {
   FilterChips,
   type FilterChipOption,
 } from '@components/FilterChips/FilterChips';
@@ -30,9 +35,14 @@ export {
   PageHeader,
   type HeadingLevel,
 } from '@components/PageHeader/PageHeader';
+export {
+  RadioGroup,
+  type RadioOption,
+} from '@components/RadioGroup/RadioGroup';
 export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
 export { StatGroup } from '@components/StatGroup/StatGroup';
 export { type StatDetailTone } from '@components/StatGroup/Stat';
+export { TextInput } from '@components/TextInput/TextInput';
 export { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 export { useThemeChoice } from '@components/ThemeToggle/useThemeChoice';
 export { Tooltip, type TooltipKind } from '@components/Tooltip/Tooltip';

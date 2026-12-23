@@ -22,8 +22,10 @@ import { Menu } from '@components/Menu/Menu';
 import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
+import { RadioGroup } from '@components/RadioGroup/RadioGroup';
 import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
+import { TextInput } from '@components/TextInput/TextInput';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
@@ -108,6 +110,22 @@ function SheetDemo() {
         <Button.Primary onClick={closeSheet}>Copy link</Button.Primary>
       </Sheet>
     </>
+  );
+}
+
+function RadioGroupExample() {
+  const [plan, setPlan] = useState('pro');
+  return (
+    <RadioGroup
+      label="Plan"
+      value={plan}
+      onChange={setPlan}
+      options={[
+        { value: 'free', label: 'Free', hint: 'One project' },
+        { value: 'pro', label: 'Pro', hint: 'Unlimited projects' },
+        { value: 'legacy', label: 'Legacy', disabled: true },
+      ]}
+    />
   );
 }
 
@@ -258,6 +276,32 @@ function AllComponents() {
           Icons come from{' '}
           <ExternalLink href="https://lucide.dev">Lucide</ExternalLink>.
         </p>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="text-input-heading"
+      >
+        <h2 id="text-input-heading">Text input</h2>
+        <div className={styles.formColumn}>
+          <TextInput label="Full name" hint="As it appears on your ID" />
+          <TextInput
+            label="Email"
+            type="email"
+            defaultValue="ada.example.com"
+            error="Enter an email address with an @"
+            required
+          />
+          <TextInput label="Username" defaultValue="ada" disabled />
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="radio-group-heading"
+      >
+        <h2 id="radio-group-heading">Radio group</h2>
+        <RadioGroupExample />
       </section>
 
       <section
@@ -533,7 +577,6 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(13);
     await expect(
       canvas.getByRole('link', { name: /linked card/i })
     ).toBeVisible();

@@ -1,0 +1,108 @@
+/* Legend, hint, options and error in a column. The fieldset's default
+   border, padding and margin are removed. Page font throughout. */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radio-group-legend {
+  padding: 0;
+}
+
+.radio-group-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio-group-horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+}
+
+/* One option: the radio row, and its hint underneath. */
+.radio-option {
+  --radio-size: 1.25rem;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Lined up with the label text, past the circle. */
+.radio-hint {
+  padding-inline-start: calc(var(--radio-size) + var(--space-2));
+}
+
+/* The circle and label in a row; the whole row is the click target. */
+.radio {
+  --radio-bg-color: var(--surface-bg-color);
+  --radio-hover-bg-color: var(--neutral-bg-hover-color);
+  --radio-border-color: var(--control-border-color);
+  --radio-dot-color: var(--accent-bg-color);
+
+  display: flex;
+  /* Top-aligned, so a wrapped label keeps the circle beside its first line. */
+  align-items: flex-start;
+  gap: var(--space-2);
+  /* 32px: meets the 24px WCAG 2.5.8 minimum target size. */
+  min-height: var(--control-height-sm);
+  box-sizing: border-box;
+  padding-block: calc((var(--control-height-sm) - 1lh) / 2);
+  cursor: pointer;
+
+  &:has(:checked) {
+    --radio-border-color: var(--accent-bg-color);
+  }
+}
+
+.radio-disabled {
+  --radio-bg-color: var(--disabled-bg-color);
+  --radio-hover-bg-color: var(--disabled-bg-color);
+  --radio-border-color: var(--disabled-border-color);
+  --radio-dot-color: var(--disabled-text-color);
+
+  color: var(--disabled-text-color);
+  cursor: not-allowed;
+
+  &:has(:checked) {
+    --radio-border-color: var(--disabled-border-color);
+  }
+}
+
+/* One line tall, so the circle centres on the label's first line. */
+.radio-circle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  height: 1lh;
+}
+
+/* The real input, restyled as the circle. It keeps the global focus ring.
+   Checked: an accent dot inside a surface-coloured ring. */
+.radio-input {
+  appearance: none;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  box-sizing: border-box;
+  margin: 0;
+  border: var(--border-width-thin) solid var(--radio-border-color);
+  border-radius: var(--radius-full);
+  background-color: var(--radio-bg-color);
+  cursor: inherit;
+  transition: background-color var(--duration-base) var(--easing-standard);
+
+  .radio:hover & {
+    background-color: var(--radio-hover-bg-color);
+  }
+
+  &:checked,
+  .radio:hover &:checked {
+    background-color: var(--radio-dot-color);
+    box-shadow: inset 0 0 0 0.1875rem var(--radio-bg-color);
+  }
+}
