@@ -35,6 +35,10 @@ export {
   PageHeader,
   type HeadingLevel,
 } from '@components/PageHeader/PageHeader';
+export {
+  RadioGroup,
+  type RadioOption,
+} from '@components/RadioGroup/RadioGroup';
 export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
 export { StatGroup } from '@components/StatGroup/StatGroup';
 export { type StatDetailTone } from '@components/StatGroup/Stat';
