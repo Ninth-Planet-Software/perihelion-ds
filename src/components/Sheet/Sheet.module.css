@@ -1,0 +1,112 @@
+/* A native <dialog> opened with showModal() sits in the top layer, above every
+   z-index. Reset its centred default box and pin it to one edge, full width. */
+.sheet-dialog {
+  /* Where the sheet sits while closed: just past its edge. Set per side. */
+  --sheet-closed-translate: 0 100%;
+
+  position: fixed;
+  inset-inline: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  /* Leaves a strip of the page showing, so it's clear the sheet is on top. */
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: var(--surface-bg-color);
+  color: var(--body-text-color);
+  box-shadow: var(--shadow-dialog);
+  translate: var(--sheet-closed-translate);
+  /* Slides in and out. display and overlay switch at the end of the slide
+     out, so it can finish before the dialog leaves the top layer. Browsers
+     without these features show and hide it without the slide. The duration
+     token drops to 0s for people who ask for reduced motion. */
+  transition:
+    translate var(--duration-slower) var(--easing-exit),
+    display var(--duration-slower) allow-discrete,
+    overlay var(--duration-slower) allow-discrete;
+
+  &[open] {
+    translate: 0 0;
+    transition-timing-function: var(--easing-enter);
+
+    @starting-style {
+      translate: var(--sheet-closed-translate);
+    }
+  }
+
+  &::backdrop {
+    background-color: transparent;
+    transition:
+      background-color var(--duration-slower) var(--easing-standard),
+      display var(--duration-slower) allow-discrete,
+      overlay var(--duration-slower) allow-discrete;
+  }
+
+  &[open]::backdrop {
+    background-color: var(--overlay-bg-color);
+
+    @starting-style {
+      background-color: transparent;
+    }
+  }
+}
+
+/* Rounded on the edge that faces the page. The bottom sheet clears the home
+   indicator on phones that have one. */
+.sheet-bottom {
+  inset-block: auto 0;
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  padding-block-end: env(safe-area-inset-bottom);
+}
+
+.sheet-top {
+  --sheet-closed-translate: 0 -100%;
+
+  inset-block: 0 auto;
+  border-end-start-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
+}
+
+/* Fills the dialog, so a click whose target is the <dialog> itself can only
+   be on the backdrop. Long content scrolls inside it. */
+.sheet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  max-height: inherit;
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+/* The title and close button in a row. */
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* An h2, sized like a Heading 4: a sheet is a small panel, and a menu's
+   label can be long. Focused when the sheet opens, but it's not a control,
+   so no focus ring. */
+.sheet-title {
+  margin: 0;
+  font-size: var(--heading-4-font-size);
+  font-weight: var(--heading-4-font-weight);
+  line-height: var(--heading-4-line-height);
+  letter-spacing: var(--heading-4-letter-spacing);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.sheet-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

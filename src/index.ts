@@ -1,6 +1,7 @@
 // The package's public API. Everything an app imports comes from here.
-// Internal building blocks (ChoiceGroup, NewTabNotice, NavContext and the
-// tooltip and modal hooks) aren't exported, so they can change freely.
+// Internal building blocks (ChoiceGroup, NewTabNotice, NavContext,
+// MenuContext, the tooltip, modal and menu hooks, and useMediaQuery) aren't
+// exported, so they can change freely.
 
 // Tokens and base styles: page colours, type, focus ring and the
 // light/dark/brand themes. Built into the package's styles.css.
@@ -29,6 +30,7 @@ export {
   PageHeader,
   type HeadingLevel,
 } from '@components/PageHeader/PageHeader';
+export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
 export { StatGroup } from '@components/StatGroup/StatGroup';
 export { type StatDetailTone } from '@components/StatGroup/Stat';
 export { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';

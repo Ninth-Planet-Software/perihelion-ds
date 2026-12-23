@@ -321,3 +321,70 @@ export const NearTheEdge: Story = {
     await expect(menuRect.right).toBeLessThanOrEqual(window.innerWidth);
   },
 };
+
+const onAPhone = { viewport: { value: 'mobile2', isRotated: false } };
+
+/** On a phone, the items open in a bottom Sheet, with the same keys and choosing. */
+export const OnAPhone: Story = {
+  globals: onAPhone,
+  render: () => <OptionsMenu />,
+  play: async ({ canvas }) => {
+    const button = menuButton(canvas);
+    await userEvent.click(button);
+    const sheet = canvas.getByRole('dialog', { name: 'Options' });
+    const menu = within(sheet).getByRole('menu', { name: 'Options' });
+    const [rename, duplicate] = within(menu).getAllByRole('menuitem');
+    await expect(rename).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(duplicate).toHaveFocus();
+
+    // Items fill the sheet's width.
+    await expect(rename.getBoundingClientRect().width).toBeGreaterThan(
+      window.innerWidth * 0.8
+    );
+
+    // A tap on the sheet's title doesn't close it.
+    await userEvent.click(
+      within(sheet).getByRole('heading', { name: 'Options' })
+    );
+    await expect(sheet).toHaveAttribute('open');
+
+    // Choosing closes the sheet and returns focus to the button.
+    onDuplicate.mockClear();
+    await userEvent.click(duplicate);
+    await expect(onDuplicate).toHaveBeenCalledOnce();
+    await expect(sheet).not.toHaveAttribute('open');
+    await expect(button).toHaveFocus();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+
+    // Escape, the close button and the backdrop close it too.
+    await userEvent.click(button);
+    await userEvent.keyboard('{Escape}');
+    await expect(sheet).not.toHaveAttribute('open');
+    await expect(button).toHaveFocus();
+
+    await userEvent.click(button);
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
+    await expect(sheet).not.toHaveAttribute('open');
+
+    await userEvent.click(button);
+    await userEvent.click(sheet);
+    await expect(sheet).not.toHaveAttribute('open');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+  },
+};
+
+/** mobile="dropdown" keeps the dropdown on phones. */
+export const DropdownOnAPhone: Story = {
+  globals: onAPhone,
+  render: () => (
+    <Menu trigger="Options" mobile="dropdown">
+      <Menu.Item onSelect={() => {}}>Rename</Menu.Item>
+    </Menu>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(menuButton(canvas));
+    await expect(canvas.queryByRole('dialog')).toBeNull();
+    await expect(canvas.getByRole('menu')).toBeVisible();
+  },
+};
