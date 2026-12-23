@@ -1,0 +1,103 @@
+/* The table, then the page controls. Its width is the container that
+   hideBelow measures. */
+.data-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  container-type: inline-size;
+}
+
+.data-table-scroller {
+  overflow-x: auto;
+}
+
+/* Page font. Header and rows use the table tokens, as the docs tables do. */
+.data-table-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  & th,
+  & td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-width-thin) solid var(--border-color);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  & thead th {
+    background-color: var(--table-header-bg-color);
+    color: var(--heading-text-color);
+  }
+
+  & tbody tr {
+    background-color: var(--table-row-bg-color);
+
+    &:nth-child(even) {
+      background-color: var(--table-row-alt-bg-color);
+    }
+  }
+}
+
+.data-table-caption {
+  padding-block-end: var(--space-2);
+  text-align: start;
+}
+
+/* Numbers line up on the end edge. */
+.data-table-table .data-table-align-end {
+  text-align: end;
+}
+
+/* The whole header is the button. */
+.data-table-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-height-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  .data-table-align-end & {
+    flex-direction: row-reverse;
+  }
+}
+
+.data-table-empty {
+  color: var(--muted-text-color);
+}
+
+/* Previous, the range shown, then Next. */
+.data-table-pages {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* Hidden on narrow containers; shown from each size up. */
+.data-table-hide-below-sm,
+.data-table-hide-below-md,
+.data-table-hide-below-lg {
+  display: none;
+}
+
+@container (min-width: 30rem) {
+  .data-table-hide-below-sm {
+    display: table-cell;
+  }
+}
+
+@container (min-width: 40rem) {
+  .data-table-hide-below-md {
+    display: table-cell;
+  }
+}
+
+@container (min-width: 55rem) {
+  .data-table-hide-below-lg {
+    display: table-cell;
+  }
+}
