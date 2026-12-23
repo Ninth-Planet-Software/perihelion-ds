@@ -70,7 +70,7 @@ Each component's props, variants and examples are in Storybook (`pnpm storybook`
 
 With no setting, the page follows the visitor's OS. `data-theme="light"` or `data-theme="dark"` on `<html>` forces one.
 
-`ThemeToggle` handles this: it sets `data-theme`, saves the choice in `localStorage`, and keeps other open tabs in step. Choosing System removes both.
+`ThemeToggle` handles this. `includeSystem={false}` offers only Light and Dark, and `display="menu"` shows one button that opens a menu instead of a row of buttons. Either way, it sets `data-theme`, saves the choice in `localStorage`, and keeps other open tabs in step. Choosing System removes both.
 
 ```tsx
 import { ThemeToggle } from 'perihelion-ds';
