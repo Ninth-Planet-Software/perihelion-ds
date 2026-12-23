@@ -61,6 +61,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | StatGroup    | A row of figures with labels and optional details                                  |
 | ThemeToggle  | Light, Dark and System theme choice                                                |
 | Tooltip      | A short description shown on hover and keyboard focus                              |
+| Wizard       | Steps one at a time, with numbered progress and per-step validation                |
 
 Each component's props, variants and examples are in Storybook (`pnpm storybook` in this repo).
 
