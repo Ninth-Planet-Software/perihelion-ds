@@ -38,6 +38,7 @@ export {
 export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
 export { StatGroup } from '@components/StatGroup/StatGroup';
 export { type StatDetailTone } from '@components/StatGroup/Stat';
+export { Textarea } from '@components/Textarea/Textarea';
 export { TextInput } from '@components/TextInput/TextInput';
 export { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 export { useThemeChoice } from '@components/ThemeToggle/useThemeChoice';

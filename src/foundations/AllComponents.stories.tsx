@@ -24,6 +24,7 @@ import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
 import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
+import { Textarea } from '@components/Textarea/Textarea';
 import { TextInput } from '@components/TextInput/TextInput';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
@@ -276,6 +277,16 @@ function AllComponents() {
             required
           />
           <TextInput label="Username" defaultValue="ada" disabled />
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="textarea-heading"
+      >
+        <h2 id="textarea-heading">Textarea</h2>
+        <div className={styles.formColumn}>
+          <Textarea label="Notes" hint="Only you can see these." />
         </div>
       </section>
 
