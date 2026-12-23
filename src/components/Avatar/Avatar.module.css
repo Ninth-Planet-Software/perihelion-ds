@@ -1,0 +1,69 @@
+/* A circle with the photo or initials centred. Page font: the initials keep
+   the body size, which fits every size. */
+.avatar {
+  --avatar-size: var(--control-height-md);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border: var(--border-width-thin) solid var(--avatar-border-color);
+  border-radius: var(--radius-full);
+  background-color: var(--avatar-bg-color);
+  color: var(--avatar-text-color);
+  /* A photo fills the circle without stretching. */
+  object-fit: cover;
+  user-select: none;
+}
+
+.avatar-sm {
+  --avatar-size: var(--control-height-sm);
+}
+
+.avatar-md {
+  --avatar-size: var(--control-height-md);
+}
+
+.avatar-lg {
+  --avatar-size: var(--control-height-lg);
+}
+
+/* The category colours, so the initials pass contrast in both themes. */
+.avatar-blue {
+  --avatar-text-color: var(--category-blue-text-color);
+  --avatar-bg-color: var(--category-blue-bg-color);
+  --avatar-border-color: var(--category-blue-border-color);
+}
+
+.avatar-green {
+  --avatar-text-color: var(--category-green-text-color);
+  --avatar-bg-color: var(--category-green-bg-color);
+  --avatar-border-color: var(--category-green-border-color);
+}
+
+.avatar-yellow {
+  --avatar-text-color: var(--category-yellow-text-color);
+  --avatar-bg-color: var(--category-yellow-bg-color);
+  --avatar-border-color: var(--category-yellow-border-color);
+}
+
+.avatar-amber {
+  --avatar-text-color: var(--category-amber-text-color);
+  --avatar-bg-color: var(--category-amber-bg-color);
+  --avatar-border-color: var(--category-amber-border-color);
+}
+
+.avatar-coral {
+  --avatar-text-color: var(--category-coral-text-color);
+  --avatar-bg-color: var(--category-coral-bg-color);
+  --avatar-border-color: var(--category-coral-border-color);
+}
+
+.avatar-indigo {
+  --avatar-text-color: var(--category-indigo-text-color);
+  --avatar-bg-color: var(--category-indigo-bg-color);
+  --avatar-border-color: var(--category-indigo-border-color);
+}

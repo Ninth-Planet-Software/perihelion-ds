@@ -44,6 +44,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 
 | Component    | What it's for                                                                      |
 | ------------ | ---------------------------------------------------------------------------------- |
+| Avatar       | A person's photo or initials in a circle                                           |
 | Badge        | A short status label (`tone`), or a category label (`category`)                    |
 | Breadcrumbs  | The trail of pages leading to this one                                             |
 | Button       | Actions; `Button.Link` styles a link as a button                                   |
