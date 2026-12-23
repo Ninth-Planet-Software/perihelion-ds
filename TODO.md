@@ -1,7 +1,7 @@
 - [ ] Give theme toggle a show/hide menu option or option to exclude system `medium` `feature` _2026-12-21_
 - [x] Checkbox: a styled standalone checkbox, reusing ChoiceGroup's pieces `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [ ] Wizard: steps with progress (Trajektory audit) `medium` `feature` _2026-12-21_
-- [ ] DataTable (Trajektory audit) `medium` `feature` _2026-12-21_
+- [x] DataTable (Trajektory audit) `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [x] Menu/dropdown component, needed by ProfileSwitcher and a ThemeToggle menu `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [x] Sheet: a panel that slides in from the top or bottom; Menu opens in a bottom Sheet on phones `medium` `feature` _2026-12-23_ → _2026-12-23_
 - [ ] ProfileSwitcher (Trajektory audit), after the menu `low` `feature` _2026-12-21_
@@ -10,6 +10,15 @@
 - [ ] Badge: category colours `low` `feature` _2026-12-21_
 - [ ] Install from GitHub: build on install, or publish to GitHub Packages or npm `medium` `chore` _2026-12-21_
 - [ ] Deploy Storybook as the public site, and decide whether to deploy the playground too (needs its own Vite build); see docs/deployment.md `medium` `chore` _2026-12-22_
+- [ ] Avatar: initials or an image in a circle, for ProfileSwitcher `medium` `feature` _2026-12-23_
+- [ ] TextInput, with a shared label, hint and error `medium` `feature` _2026-12-23_
+- [ ] Textarea `medium` `feature` _2026-12-23_
+- [ ] Select: a styled native select `medium` `feature` _2026-12-23_
+- [ ] RadioGroup: standalone radio buttons `medium` `feature` _2026-12-23_
+- [ ] Sheet: start and end (left and right) sides `low` `feature` _2026-12-23_
+- [ ] Sheet: swipe to close `low` `feature` _2026-12-23_
+- [ ] Menu: open in the top layer (Popover API), so overflow: hidden can't clip it `low` `feature` _2026-12-23_
+- [ ] Combobox: a text input with suggestions (like Trajektory's CompanyCombobox) `low` `feature` _2026-12-23_
 - [x] Modal updates - needs all pieces and use tokens instead of hard-coded colors (box background `#fefefe` breaks dark mode: heading contrast 1.16:1 in TitleOnly story) `high` `feature` _2026-12-16_ → _2026-12-17_
 - [x] Button padding and radius to rem `high` `refactor` _2026-12-16_ → _2026-12-16_
 - [x] Brand palette for accent placeholders `high` `feature` _2026-12-16_ → _2026-12-17_

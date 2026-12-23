@@ -50,6 +50,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | Card         | A boxed piece of content, optionally a link                                        |
 | Checkbox     | A single checkbox with its label                                                   |
 | Eyebrow      | A small uppercase label above a heading or value                                   |
+| DataTable    | Rows with sortable columns, paging, and columns that hide on narrow screens        |
 | ExternalLink | A link that opens in a new tab, with an icon and screen reader note                |
 | FilterChips  | Filters as chips: one at a time, or several with `multiple`                        |
 | Icon         | A Lucide icon at a token size                                                      |
