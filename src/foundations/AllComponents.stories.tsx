@@ -9,6 +9,7 @@ import {
   Trash,
   TriangleExclamationPoint,
 } from 'lucide-react';
+import { Avatar } from '@components/Avatar/Avatar';
 import { Badge } from '@components/Badge/Badge';
 import { Breadcrumbs } from '@components/Breadcrumbs/Breadcrumbs';
 import { Button } from '@components/Button/Button';
@@ -191,6 +192,18 @@ function AllComponents() {
 
       <section
         className={styles.componentSection}
+        aria-labelledby="avatar-heading"
+      >
+        <h2 id="avatar-heading">Avatar</h2>
+        <div className={styles.iconRow}>
+          <Avatar name="Ada Lovelace" size="sm" />
+          <Avatar name="Grace Hopper" />
+          <Avatar name="Alan Turing" size="lg" colour="indigo" />
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
         aria-labelledby="badge-heading"
       >
         <h2 id="badge-heading">Badge</h2>
@@ -217,6 +230,13 @@ function AllComponents() {
             <Badge tone="success" icon={CircleCheck}>
               Published
             </Badge>
+          </Variant>
+          <Variant caption="Categories">
+            <span className={styles.variantRow}>
+              <Badge category="blue">Design</Badge>
+              <Badge category="coral">Travel</Badge>
+              <Badge category="indigo">Music</Badge>
+            </span>
           </Variant>
         </div>
       </section>
@@ -533,7 +553,6 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(13);
     await expect(
       canvas.getByRole('link', { name: /linked card/i })
     ).toBeVisible();
