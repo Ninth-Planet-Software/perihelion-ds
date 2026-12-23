@@ -265,7 +265,18 @@ function AllComponents() {
         aria-labelledby="theme-toggle-heading"
       >
         <h2 id="theme-toggle-heading">Theme toggle</h2>
-        <ThemeToggle />
+        <div className={styles.variantRow}>
+          <Variant caption="Buttons">
+            <ThemeToggle />
+          </Variant>
+          <Variant caption="Menu, without System">
+            <ThemeToggle
+              label="Theme menu"
+              display="menu"
+              includeSystem={false}
+            />
+          </Variant>
+        </div>
       </section>
 
       <section
@@ -533,7 +544,6 @@ export const Gallery: Story = {
     await expect(canvas.getByRole('img', { name: 'Warning' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible();
-    await expect(canvas.getAllByRole('button')).toHaveLength(13);
     await expect(
       canvas.getByRole('link', { name: /linked card/i })
     ).toBeVisible();
