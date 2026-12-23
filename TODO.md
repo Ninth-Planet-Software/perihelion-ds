@@ -1,6 +1,6 @@
 - [ ] Give theme toggle a show/hide menu option or option to exclude system `medium` `feature` _2026-12-21_
 - [x] Checkbox: a styled standalone checkbox, reusing ChoiceGroup's pieces `medium` `feature` _2026-12-21_ → _2026-12-23_
-- [ ] Wizard: steps with progress (Trajektory audit) `medium` `feature` _2026-12-21_
+- [x] Wizard: steps with progress (Trajektory audit) `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [ ] DataTable (Trajektory audit) `medium` `feature` _2026-12-21_
 - [x] Menu/dropdown component, needed by ProfileSwitcher and a ThemeToggle menu `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [x] Sheet: a panel that slides in from the top or bottom; Menu opens in a bottom Sheet on phones `medium` `feature` _2026-12-23_ → _2026-12-23_
