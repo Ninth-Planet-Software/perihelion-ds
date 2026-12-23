@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { BookOpen, FolderKanban, House, Settings, User } from 'lucide-react';
@@ -150,6 +151,148 @@ export const Vertical: Story = {
     for (const icon of icons) {
       await expect(icon).toHaveAttribute('aria-hidden', 'true');
     }
+  },
+};
+
+/** Waits for a fade or slide to finish, even one replaced mid-way. */
+async function settled(element: Element) {
+  for (let round = 0; round < 10; round++) {
+    const animations = element.getAnimations();
+    if (animations.length === 0) {
+      return;
+    }
+    await Promise.allSettled(animations.map((animation) => animation.finished));
+  }
+}
+
+/**
+ * collapsed: icon-only links. Each keeps its text for screen readers, and
+ * shows it in a tooltip beside the icon on hover or keyboard focus.
+ */
+export const Collapsed: Story = {
+  args: {
+    label: 'Sidebar',
+    orientation: 'vertical',
+    collapsed: true,
+    children: <NavLinks pathname="/projects" icons />,
+  },
+  play: async ({ canvas }) => {
+    const home = canvas.getByRole('link', { name: 'Home' });
+    const homeRect = home.getBoundingClientRect();
+    await expect(homeRect.width).toBe(44);
+    await expect(homeRect.height).toBe(44);
+    await expect(
+      canvas.getByRole('link', { name: 'Projects' })
+    ).toHaveAttribute('aria-current', 'page');
+
+    // Tab to the first link: its tooltip shows beside it.
+    await userEvent.tab();
+    await expect(home).toHaveFocus();
+    const tooltip = home.nextElementSibling as HTMLElement;
+    await settled(tooltip);
+    await expect(tooltip).toBeVisible();
+    await expect(tooltip).toHaveTextContent('Home');
+    await expect(tooltip).toHaveAttribute('aria-hidden', 'true');
+    const tooltipRect = tooltip.getBoundingClientRect();
+    await expect(tooltipRect.left).toBeGreaterThan(homeRect.right);
+    await expect(
+      Math.abs(
+        tooltipRect.top +
+          tooltipRect.height / 2 -
+          (homeRect.top + homeRect.height / 2)
+      )
+    ).toBeLessThan(2);
+  },
+};
+
+/** Holds the collapsed state, like an app would. */
+function CollapsibleSidebar() {
+  const [collapsed, setCollapsed] = useState(false);
+  return (
+    <Nav
+      label="Sidebar"
+      orientation="vertical"
+      collapsed={collapsed}
+      onCollapsedChange={setCollapsed}
+    >
+      <NavLinks pathname="/" icons />
+    </Nav>
+  );
+}
+
+/** onCollapsedChange adds a button to collapse and expand the sidebar. */
+export const CollapseToggle: Story = {
+  render: () => <CollapsibleSidebar />,
+  play: async ({ canvas }) => {
+    const home = canvas.getByRole('link', { name: 'Home' });
+    await expect(home).toHaveTextContent('Home');
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Collapse sidebar' })
+    );
+    // The link is a new element inside its tooltip now: find it again.
+    const collapsedHome = canvas.getByRole('link', { name: 'Home' });
+    await expect(collapsedHome.getBoundingClientRect().width).toBe(44);
+    await expect(collapsedHome).toBeVisible();
+
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Expand sidebar' })
+    );
+    await expect(
+      canvas.getByRole('link', { name: 'Home' }).getBoundingClientRect().width
+    ).toBeGreaterThan(44);
+  },
+};
+
+/**
+ * mobile="sheet": on a phone, a Menu button opens the full links in a Sheet
+ * from the start edge. Following a link closes it.
+ */
+export const SheetOnAPhone: Story = {
+  globals: { viewport: { value: 'mobile2', isRotated: false } },
+  args: {
+    label: 'Sidebar',
+    orientation: 'vertical',
+    mobile: 'sheet',
+    collapsed: true,
+    children: <NavLinks pathname="/blog" icons />,
+  },
+  play: async ({ canvas }) => {
+    const navigation = canvas.getByRole('navigation', { name: 'Sidebar' });
+    await expect(within(navigation).queryByRole('link')).toBeNull();
+
+    await userEvent.click(
+      within(navigation).getByRole('button', { name: 'Menu' })
+    );
+    const sheet = canvas.getByRole('dialog', { name: 'Sidebar' });
+    await settled(sheet);
+    await expect(Math.round(sheet.getBoundingClientRect().left)).toBe(0);
+    // Full links in the sheet, even though the sidebar is collapsed.
+    const blog = within(sheet).getByRole('link', { name: 'Blog' });
+    await expect(blog).toHaveTextContent('Blog');
+    await expect(blog).toHaveAttribute('aria-current', 'page');
+
+    // The links go nowhere in the story: stop the page from navigating.
+    const about = within(sheet).getByRole('link', { name: 'About' });
+    about.addEventListener('click', (event) => event.preventDefault(), {
+      once: true,
+    });
+    await userEvent.click(about);
+    await settled(sheet);
+    await expect(sheet).not.toBeVisible();
+  },
+};
+
+/** mobile="sheet" only changes phones: on a wide screen it's the usual column. */
+export const SheetOptionOnDesktop: Story = {
+  args: {
+    label: 'Sidebar',
+    orientation: 'vertical',
+    mobile: 'sheet',
+    children: <NavLinks pathname="/blog" icons />,
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button', { name: 'Menu' })).toBeNull();
+    await expect(canvas.getAllByRole('link')).toHaveLength(4);
   },
 };
 
