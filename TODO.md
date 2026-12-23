@@ -17,7 +17,7 @@
 - [ ] RadioGroup: standalone radio buttons `medium` `feature` _2026-12-23_
 - [ ] Sheet: start and end (left and right) sides `low` `feature` _2026-12-23_
 - [ ] Sheet: swipe to close `low` `feature` _2026-12-23_
-- [ ] Menu: open in the top layer (Popover API), so overflow: hidden can't clip it `low` `feature` _2026-12-23_
+- [x] Menu: open in the top layer (Popover API), so overflow: hidden can't clip it `low` `feature` _2026-12-23_ → _2026-12-23_
 - [ ] Combobox: a text input with suggestions (like Trajektory's CompanyCombobox) `low` `feature` _2026-12-23_
 - [x] Modal updates - needs all pieces and use tokens instead of hard-coded colors (box background `#fefefe` breaks dark mode: heading contrast 1.16:1 in TitleOnly story) `high` `feature` _2026-12-16_ → _2026-12-17_
 - [x] Button padding and radius to rem `high` `refactor` _2026-12-16_ → _2026-12-16_
