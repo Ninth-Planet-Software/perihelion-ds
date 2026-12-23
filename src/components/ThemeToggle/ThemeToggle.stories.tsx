@@ -161,3 +161,69 @@ export const HeadScript: Story = {
     await expect(pageTheme()).toBeUndefined();
   },
 };
+
+/**
+ * includeSystem={false}: only Light and Dark. Until someone picks, the
+ * theme the OS gives is shown as selected.
+ */
+export const WithoutSystem: Story = {
+  globals: { theme: 'system' },
+  args: { includeSystem: false },
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('radio')).toHaveLength(2);
+    await expect(canvas.queryByRole('radio', { name: 'System' })).toBeNull();
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    await expect(
+      canvas.getByRole('radio', { name: prefersDark ? 'Dark' : 'Light' })
+    ).toBeChecked();
+
+    const dark = canvas.getByRole('radio', { name: 'Dark' });
+    await userEvent.click(dark.closest('label')!);
+    await expect(dark).toBeChecked();
+    await expect(pageTheme()).toBe('dark');
+    await expect(localStorage.getItem(storageKey)).toBe('dark');
+  },
+};
+
+/**
+ * display="menu": one button showing the current theme. It opens a Menu,
+ * a bottom Sheet on phones.
+ */
+export const AsMenu: Story = {
+  globals: { theme: 'system' },
+  args: { display: 'menu' },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Theme: System' });
+    await userEvent.click(button);
+    const group = canvas.getByRole('group', { name: 'Theme' });
+    await expect(within(group).getAllByRole('menuitemradio')).toHaveLength(3);
+    await expect(
+      canvas.getByRole('menuitemradio', { name: 'System' })
+    ).toHaveAttribute('aria-checked', 'true');
+
+    await userEvent.click(canvas.getByRole('menuitemradio', { name: 'Dark' }));
+    await expect(pageTheme()).toBe('dark');
+    await expect(localStorage.getItem(storageKey)).toBe('dark');
+    await expect(
+      canvas.getByRole('button', { name: 'Theme: Dark' })
+    ).toHaveFocus();
+  },
+};
+
+/** As a menu, without System. */
+export const AsMenuWithoutSystem: Story = {
+  globals: { theme: 'system' },
+  args: { display: 'menu', includeSystem: false },
+  play: async ({ canvas }) => {
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: `Theme: ${prefersDark ? 'Dark' : 'Light'}`,
+      })
+    );
+    await expect(canvas.getAllByRole('menuitemradio')).toHaveLength(2);
+    await expect(
+      canvas.queryByRole('menuitemradio', { name: 'System' })
+    ).toBeNull();
+  },
+};
