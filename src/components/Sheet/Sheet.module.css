@@ -36,6 +36,11 @@
     }
   }
 
+  /* Follows the pointer while dragged (useSheetSwipe sets translate). */
+  &[data-dragging] {
+    transition: none;
+  }
+
   &::backdrop {
     background-color: transparent;
     transition:
@@ -127,12 +132,33 @@
   overflow-y: auto;
 }
 
-/* The title and close button in a row. */
+/* The title and close button in a row. It's the drag area for swiping the
+   sheet closed, so the browser doesn't scroll or zoom on it. */
 .sheet-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  touch-action: none;
+  cursor: grab;
+
+  [data-dragging] & {
+    cursor: grabbing;
+  }
+}
+
+/* A grab bar centred above the title of a bottom sheet, a hint that it can
+   be dragged down. Decorative. */
+.sheet-handle {
+  position: absolute;
+  top: calc(var(--space-2) * -1);
+  left: 50%;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--control-border-color);
+  translate: -50% 0;
 }
 
 /* An h2, sized like a Heading 4: a sheet is a small panel, and a menu's
