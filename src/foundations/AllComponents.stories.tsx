@@ -26,6 +26,7 @@ import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
 import { ProfileSwitcher } from '@components/ProfileSwitcher/ProfileSwitcher';
 import { Select } from '@components/Select/Select';
+import { RadioGroup } from '@components/RadioGroup/RadioGroup';
 import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
 import { Textarea } from '@components/Textarea/Textarea';
@@ -161,6 +162,22 @@ function ComboboxExample() {
       ]}
       onSelect={(option) => setText(option.label)}
       onCreate={setText}
+    />
+  );
+}
+
+function RadioGroupExample() {
+  const [plan, setPlan] = useState('pro');
+  return (
+    <RadioGroup
+      label="Plan"
+      value={plan}
+      onChange={setPlan}
+      options={[
+        { value: 'free', label: 'Free', hint: 'One project' },
+        { value: 'pro', label: 'Pro', hint: 'Unlimited projects' },
+        { value: 'legacy', label: 'Legacy', disabled: true },
+      ]}
     />
   );
 }
@@ -387,6 +404,14 @@ function AllComponents() {
         <div className={styles.formColumn}>
           <ComboboxExample />
         </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="radio-group-heading"
+      >
+        <h2 id="radio-group-heading">Radio group</h2>
+        <RadioGroupExample />
       </section>
 
       <section

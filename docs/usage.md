@@ -61,6 +61,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | Nav             | A navigation landmark with a list of links                                          |
 | PageHeader      | The page's heading, with eyebrow, subtitle, breadcrumbs and actions                 |
 | ProfileSwitcher | A menu button for switching between profiles, built on Menu and Avatar              |
+| RadioGroup      | Radio buttons in a fieldset, with a legend, and optional hint and error             |
 | Select          | A styled native select with a label, and optional hint and error                    |
 | Sheet           | A panel that slides in from any edge: bottom, top, start or end                     |
 | StatGroup       | A row of figures with labels and optional details                                   |
