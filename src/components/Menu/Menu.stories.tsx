@@ -12,7 +12,25 @@ import {
   UserRound,
 } from 'lucide-react';
 import type { LinkComponentProps } from '@util/linkComponent';
+import { Button } from '@components/Button/Button';
+import Modal from '@components/Modal/Modal';
 import { Menu } from './Menu';
+
+/** A Modal with a menu in it, to check the two top-layer elements together. */
+function MenuInModal() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Open dialog</Button>
+      <Modal isOpen={isOpen} onRequestClose={() => setIsOpen(false)}>
+        <Modal.Title>Edit post</Modal.Title>
+        <Modal.Content>
+          <OptionsMenu />
+        </Modal.Content>
+      </Modal>
+    </>
+  );
+}
 
 const meta = {
   component: Menu,
@@ -319,6 +337,74 @@ export const NearTheEdge: Story = {
       button.getBoundingClientRect().top
     );
     await expect(menuRect.right).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
+
+/** Inside a box with overflow: hidden, the menu still shows in full: it opens in the top layer. */
+export const InsideOverflowHidden: Story = {
+  render: () => (
+    <div
+      data-testid="clipping-box"
+      style={{
+        overflow: 'hidden',
+        height: '4rem',
+        padding: 'var(--space-2)',
+        border: '1px solid var(--border-color)',
+      }}
+    >
+      <OptionsMenu />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const button = menuButton(canvas);
+    await userEvent.click(button);
+    const menu = canvas.getByRole('menu');
+    await expect(menu.matches(':popover-open')).toBe(true);
+    const boxRect = canvas.getByTestId('clipping-box').getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    // It reaches past the box's bottom edge, and nothing covers its last item.
+    await expect(menuRect.bottom).toBeGreaterThan(boxRect.bottom);
+    const items = canvas.getAllByRole('menuitem');
+    const lastRect = items[items.length - 1].getBoundingClientRect();
+    const hit = document.elementFromPoint(
+      lastRect.left + lastRect.width / 2,
+      lastRect.top + lastRect.height / 2
+    );
+    await expect(items[items.length - 1].contains(hit)).toBe(true);
+    // Just below the button, lined up with its start.
+    const buttonRect = button.getBoundingClientRect();
+    await expect(menuRect.top).toBeGreaterThanOrEqual(buttonRect.bottom);
+    await expect(menuRect.top - buttonRect.bottom).toBeLessThanOrEqual(8);
+    await expect(Math.round(menuRect.left)).toBe(Math.round(buttonRect.left));
+
+    await userEvent.keyboard('{Escape}');
+    await expect(menu.matches(':popover-open')).toBe(false);
+    await expect(button).toHaveFocus();
+  },
+};
+
+/** In a Modal, the menu opens above the dialog, and Escape closes only the menu. */
+export const InsideModal: Story = {
+  render: () => <MenuInModal />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
+    const dialog = canvas.getByRole('dialog', { name: 'Edit post' });
+    const button = within(dialog).getByRole('button', { name: 'Options' });
+    await userEvent.click(button);
+    const menu = within(dialog).getByRole('menu');
+    const items = within(menu).getAllByRole('menuitem');
+    const itemRect = items[0].getBoundingClientRect();
+    const hit = document.elementFromPoint(
+      itemRect.left + itemRect.width / 2,
+      itemRect.top + itemRect.height / 2
+    );
+    await expect(items[0].contains(hit)).toBe(true);
+    await expect(items[0]).toHaveFocus();
+
+    await userEvent.keyboard('{Escape}');
+    await expect(menu.matches(':popover-open')).toBe(false);
+    await expect(dialog).toBeVisible();
+    await expect(button).toHaveFocus();
   },
 };
 

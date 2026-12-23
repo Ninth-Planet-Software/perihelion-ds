@@ -20,8 +20,14 @@ const menuItemSelector = '[role="menuitem"], [role="menuitemradio"]';
  *
  * sheetRef is the Sheet the items are in on phones, if any: taps inside it,
  * such as on its title, don't count as outside the menu.
+ *
+ * inPopover: the menu is a manual popover, shown in the top layer so a
+ * parent's overflow can't clip it, and placed beside the button here.
  */
-export function useMenu(sheetRef?: React.RefObject<HTMLDialogElement | null>) {
+export function useMenu(
+  sheetRef?: React.RefObject<HTMLDialogElement | null>,
+  inPopover = false
+) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -48,35 +54,94 @@ export function useMenu(sheetRef?: React.RefObject<HTMLDialogElement | null>) {
     }
   }, []);
 
-  // On opening: flip above the button or line up with its end edge if the
-  // menu would leave the viewport, then focus the first or last item.
-  useLayoutEffect(() => {
+  // Places the popover below the button, lined up with its start edge. If
+  // it would leave the viewport, it flips above or lines up with the end.
+  // data-side and data-align record the choice.
+  const placeMenu = useCallback(() => {
     const menu = menuRef.current;
     const button = buttonRef.current;
-    if (!isOpen || !menu || !button) {
+    if (!inPopover || !menu || !button) {
       return;
     }
     delete menu.dataset.side;
     delete menu.dataset.align;
-
-    const menuRect = menu.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
+    menu.style.setProperty('--menu-button-width', `${buttonRect.width}px`);
+    const menuRect = menu.getBoundingClientRect();
+    const gap =
+      parseFloat(getComputedStyle(document.documentElement).fontSize) / 4;
+    const isRightToLeft = getComputedStyle(button).direction === 'rtl';
+
     const spaceBelow = window.innerHeight - buttonRect.bottom;
-    if (
-      menuRect.bottom > window.innerHeight - viewportMargin &&
-      buttonRect.top > spaceBelow
-    ) {
+    const fitsBelow =
+      buttonRect.bottom + gap + menuRect.height <=
+      window.innerHeight - viewportMargin;
+    const onTop = !fitsBelow && buttonRect.top > spaceBelow;
+
+    const startLeft = isRightToLeft
+      ? buttonRect.right - menuRect.width
+      : buttonRect.left;
+    const endLeft = isRightToLeft
+      ? buttonRect.left
+      : buttonRect.right - menuRect.width;
+    const fitsAtStart = isRightToLeft
+      ? startLeft >= viewportMargin
+      : startLeft + menuRect.width <= window.innerWidth - viewportMargin;
+
+    if (onTop) {
       menu.dataset.side = 'top';
     }
-    if (menuRect.right > window.innerWidth - viewportMargin) {
+    if (!fitsAtStart) {
       menu.dataset.align = 'end';
     }
+    const top = onTop
+      ? buttonRect.top - gap - menuRect.height
+      : buttonRect.bottom + gap;
+    menu.style.setProperty('--menu-top', `${top}px`);
+    menu.style.setProperty(
+      '--menu-left',
+      `${fitsAtStart ? startLeft : endLeft}px`
+    );
+  }, [inPopover]);
+
+  // On opening: show the popover, place it, then focus the first or last
+  // item. On closing: hide it.
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) {
+      return;
+    }
+    const isShowing = inPopover && menu.matches(':popover-open');
+    if (!isOpen) {
+      if (isShowing) {
+        menu.hidePopover();
+      }
+      return;
+    }
+    if (inPopover && !isShowing) {
+      menu.showPopover();
+    }
+    placeMenu();
 
     const items = menuItems();
     const target =
       focusTargetRef.current === 'last' ? items[items.length - 1] : items[0];
     target?.focus();
-  }, [isOpen, menuItems]);
+  }, [isOpen, inPopover, menuItems, placeMenu]);
+
+  // The popover is fixed to the viewport, so it follows the button when the
+  // page scrolls or resizes.
+  useEffect(() => {
+    if (!isOpen || !inPopover) {
+      return;
+    }
+    window.addEventListener('scroll', placeMenu, true);
+    window.addEventListener('resize', placeMenu);
+    return () => {
+      window.removeEventListener('scroll', placeMenu, true);
+      window.removeEventListener('resize', placeMenu);
+    };
+  }, [isOpen, inPopover, placeMenu]);
 
   // A press anywhere outside the button and menu closes it. Focus stays
   // wherever the press put it.

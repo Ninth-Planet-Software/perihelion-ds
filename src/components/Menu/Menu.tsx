@@ -67,18 +67,20 @@ function Menu({
     handleButtonKeyDown,
     handleMenuKeyDown,
     handleMenuClick,
-  } = useMenu(sheetRef);
+  } = useMenu(sheetRef, !inSheet);
   const contextValue = useMemo(() => ({ linkComponent }), [linkComponent]);
 
   // The key and click handlers catch events from the items inside. In a
-  // Sheet, the sheet does the hiding and placing.
+  // Sheet, the sheet does the hiding and placing; otherwise the menu is a
+  // popover in the top layer, so overflow: hidden on a parent can't clip it.
   const menuList = (
     <div
       ref={menuRef}
       id={menuId}
       role="menu"
       aria-labelledby={buttonId}
-      hidden={!isOpen}
+      hidden={inSheet ? !isOpen : undefined}
+      popover={inSheet ? undefined : 'manual'}
       className={inSheet ? styles.menuSheetList : styles.menuPanel}
       onKeyDown={handleMenuKeyDown}
       onClick={handleMenuClick}
