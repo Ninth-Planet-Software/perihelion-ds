@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { useState } from 'react';
 import Modal from './Modal';
 import { Button } from '@components/Button/Button';
@@ -76,6 +76,31 @@ export const CloseButton: Story = {
   },
 };
 
+/** The close button has no visible text, so a tooltip shows its name on hover and keyboard focus. */
+export const CloseTooltip: Story = {
+  args: {
+    isOpen: true,
+    children: <Modal.Title>Close button tooltip</Modal.Title>,
+  },
+  play: async ({ canvas }) => {
+    const dialog = canvas.getByRole('dialog', { name: 'Close button tooltip' });
+    const tooltip = within(dialog).getByText('Close');
+    await expect(tooltip).not.toBeVisible();
+    // The tooltip repeats the button's name, so screen readers skip it.
+    await expect(tooltip).toHaveAttribute('aria-hidden', 'true');
+    // Focus starts on the title; the close button is just before it.
+    await userEvent.tab({ shift: true });
+    await expect(
+      within(dialog).getByRole('button', { name: 'Close' })
+    ).toHaveFocus();
+    // It fades in.
+    await Promise.all(
+      tooltip.getAnimations().map((animation) => animation.finished)
+    );
+    await expect(tooltip).toBeVisible();
+  },
+};
+
 /** Escape fires the dialog's "cancel" event; Modal hands it to onRequestClose. */
 export const EscapeKey: Story = {
   args: {
@@ -139,7 +164,12 @@ export const Interactive: Story = {
       name: 'Interactive Modal',
     });
     await expect(dialog.matches(':modal')).toBe(true);
-    await expect(dialog.contains(document.activeElement)).toBe(true);
+    // Focus starts on the title, not the close button, so its tooltip
+    // doesn't open and take the first Escape press.
+    await expect(
+      canvas.getByRole('heading', { name: 'Interactive Modal' })
+    ).toHaveFocus();
+    await expect(within(dialog).getByText('Close')).not.toBeVisible();
 
     // The page behind is inert: its button can't take focus while the dialog is open.
     openButton.focus();
