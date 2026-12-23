@@ -9,6 +9,7 @@ import {
   Trash,
   TriangleExclamationPoint,
 } from 'lucide-react';
+import { Avatar } from '@components/Avatar/Avatar';
 import { Badge } from '@components/Badge/Badge';
 import { Breadcrumbs } from '@components/Breadcrumbs/Breadcrumbs';
 import { Button } from '@components/Button/Button';
@@ -186,6 +187,18 @@ function AllComponents() {
               Browse icons
             </Button.Link>
           </Variant>
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="avatar-heading"
+      >
+        <h2 id="avatar-heading">Avatar</h2>
+        <div className={styles.iconRow}>
+          <Avatar name="Ada Lovelace" size="sm" />
+          <Avatar name="Grace Hopper" />
+          <Avatar name="Alan Turing" size="lg" colour="indigo" />
         </div>
       </section>
 

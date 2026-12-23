@@ -9,6 +9,11 @@ import './global.css';
 
 // Components
 export {
+  Avatar,
+  type AvatarColour,
+  type AvatarSize,
+} from '@components/Avatar/Avatar';
+export {
   Badge,
   type BadgeCategory,
   type BadgeTone,
