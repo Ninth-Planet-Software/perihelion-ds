@@ -36,6 +36,13 @@
       "$description": "Decorative dividers. Not for control outlines that need 3:1."
     }
   },
+  "control": {
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.gray.500}",
+      "$description": "Outlines of form controls, such as an unchecked checkbox. At least 3:1 on page and surface."
+    }
+  },
   "accent": {
     "text-color": {
       "$type": "color",

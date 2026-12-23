@@ -1,0 +1,86 @@
+/* The box and label in a row. The whole row is the click target. Page font;
+   only the colour changes when disabled. */
+.checkbox {
+  --checkbox-size: 1.25rem;
+  --checkbox-bg-color: var(--surface-bg-color);
+  --checkbox-hover-bg-color: var(--neutral-bg-hover-color);
+  --checkbox-border-color: var(--control-border-color);
+  --checkbox-tick-color: var(--on-accent-text-color);
+
+  display: inline-flex;
+  /* Top-aligned, so a wrapped label keeps the box beside its first line. */
+  align-items: flex-start;
+  gap: var(--space-2);
+  /* 32px: meets the 24px WCAG 2.5.8 minimum target size. The padding centres
+     a one-line label in that height. */
+  min-height: var(--control-height-sm);
+  box-sizing: border-box;
+  padding-block: calc((var(--control-height-sm) - 1lh) / 2);
+  cursor: pointer;
+
+  &:has(:checked) {
+    --checkbox-bg-color: var(--accent-bg-color);
+    --checkbox-hover-bg-color: var(--accent-bg-hover-color);
+    --checkbox-border-color: var(--accent-bg-color);
+  }
+}
+
+/* Disabled, checked or not. The nested :has(:checked) repeats the overrides,
+   because .checkbox:has(:checked) above is more specific than this class. */
+.checkbox-disabled {
+  --checkbox-bg-color: var(--disabled-bg-color);
+  --checkbox-hover-bg-color: var(--disabled-bg-color);
+  --checkbox-border-color: var(--disabled-border-color);
+  --checkbox-tick-color: var(--disabled-text-color);
+
+  color: var(--disabled-text-color);
+  cursor: not-allowed;
+
+  &:has(:checked) {
+    --checkbox-bg-color: var(--disabled-bg-color);
+    --checkbox-hover-bg-color: var(--disabled-bg-color);
+    --checkbox-border-color: var(--disabled-border-color);
+  }
+}
+
+/* One line tall, so the box centres on the label's first line. Stacks the
+   tick on top of the input. */
+.checkbox-box {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  height: 1lh;
+
+  & > * {
+    grid-area: 1 / 1;
+  }
+}
+
+/* The real input, restyled as the box. It keeps the global focus ring. */
+.checkbox-input {
+  appearance: none;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  box-sizing: border-box;
+  margin: 0;
+  border: var(--border-width-thin) solid var(--checkbox-border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--checkbox-bg-color);
+  cursor: inherit;
+  transition: background-color var(--duration-base) var(--easing-standard);
+
+  .checkbox:hover & {
+    background-color: var(--checkbox-hover-bg-color);
+  }
+}
+
+/* Shown only when checked. Clicks pass through to the input. */
+.checkbox-tick {
+  color: var(--checkbox-tick-color);
+  pointer-events: none;
+  visibility: hidden;
+
+  .checkbox-input:checked + & {
+    visibility: visible;
+  }
+}

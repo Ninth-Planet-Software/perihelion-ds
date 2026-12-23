@@ -13,6 +13,7 @@ import { Badge } from '@components/Badge/Badge';
 import { Breadcrumbs } from '@components/Breadcrumbs/Breadcrumbs';
 import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
+import { Checkbox } from '@components/Checkbox/Checkbox';
 import { Eyebrow } from '@components/Eyebrow/Eyebrow';
 import { ExternalLink } from '@components/ExternalLink/ExternalLink';
 import { FilterChips } from '@components/FilterChips/FilterChips';
@@ -42,6 +43,32 @@ function FilterChipsExample() {
       value={category}
       onChange={setCategory}
     />
+  );
+}
+
+function CheckboxExample() {
+  const [weeklySummary, setWeeklySummary] = useState(true);
+  const [analytics, setAnalytics] = useState(false);
+  return (
+    <div className={styles.variantRow}>
+      <Checkbox
+        label="Weekly summary"
+        checked={weeklySummary}
+        onChange={setWeeklySummary}
+      />
+      <Checkbox
+        label="Anonymous analytics"
+        checked={analytics}
+        onChange={setAnalytics}
+      />
+      <Checkbox label="Disabled" checked={false} onChange={() => {}} disabled />
+      <Checkbox
+        label="Disabled, checked"
+        checked
+        onChange={() => {}}
+        disabled
+      />
+    </div>
   );
 }
 
@@ -208,6 +235,14 @@ function AllComponents() {
       >
         <h2 id="filter-chips-heading">Filter chips</h2>
         <FilterChipsExample />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="checkbox-heading"
+      >
+        <h2 id="checkbox-heading">Checkbox</h2>
+        <CheckboxExample />
       </section>
 
       <section
@@ -404,6 +439,9 @@ export const Gallery: Story = {
     await expect(
       canvas.getByRole('group', { name: 'Filter posts' })
     ).toBeVisible();
+    await expect(
+      canvas.getByRole('checkbox', { name: 'Weekly summary' })
+    ).toBeChecked();
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Nav' })
     ).toBeVisible();

@@ -48,6 +48,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | Breadcrumbs  | The trail of pages leading to this one                              |
 | Button       | Actions; `Button.Link` styles a link as a button                    |
 | Card         | A boxed piece of content, optionally a link                         |
+| Checkbox     | A single checkbox with its label                                    |
 | Eyebrow      | A small uppercase label above a heading or value                    |
 | ExternalLink | A link that opens in a new tab, with an icon and screen reader note |
 | FilterChips  | Filters as chips: one at a time, or several with `multiple`         |
