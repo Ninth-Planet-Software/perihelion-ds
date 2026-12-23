@@ -11,7 +11,7 @@
 - [ ] Install from GitHub: build on install, or publish to GitHub Packages or npm `medium` `chore` _2026-12-21_
 - [ ] Deploy Storybook as the public site, and decide whether to deploy the playground too (needs its own Vite build); see docs/deployment.md `medium` `chore` _2026-12-22_
 - [ ] Avatar: initials or an image in a circle, for ProfileSwitcher `medium` `feature` _2026-12-23_
-- [ ] TextInput, with a shared label, hint and error `medium` `feature` _2026-12-23_
+- [x] TextInput, with a shared label, hint and error `medium` `feature` _2026-12-23_ → _2026-12-23_
 - [ ] Textarea `medium` `feature` _2026-12-23_
 - [ ] Select: a styled native select `medium` `feature` _2026-12-23_
 - [ ] RadioGroup: standalone radio buttons `medium` `feature` _2026-12-23_
