@@ -8,7 +8,16 @@
 import './global.css';
 
 // Components
-export { Badge, type BadgeTone } from '@components/Badge/Badge';
+export {
+  Avatar,
+  type AvatarColour,
+  type AvatarSize,
+} from '@components/Avatar/Avatar';
+export {
+  Badge,
+  type BadgeCategory,
+  type BadgeTone,
+} from '@components/Badge/Badge';
 export {
   Breadcrumbs,
   type BreadcrumbItem,
@@ -31,6 +40,10 @@ export {
   type HeadingLevel,
 } from '@components/PageHeader/PageHeader';
 export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
+export {
+  ProfileSwitcher,
+  type Profile,
+} from '@components/ProfileSwitcher/ProfileSwitcher';
 export { StatGroup } from '@components/StatGroup/StatGroup';
 export { type StatDetailTone } from '@components/StatGroup/Stat';
 export { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';

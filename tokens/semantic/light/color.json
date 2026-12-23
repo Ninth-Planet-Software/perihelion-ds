@@ -225,6 +225,96 @@
       "$description": "Hovered links."
     }
   },
+  "category-blue": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.blue.800}",
+      "$description": "Text for the blue category, e.g. a topic badge. No meaning attached."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.blue.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.blue.700}"
+    }
+  },
+  "category-green": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.green.800}",
+      "$description": "Text for the green category, e.g. a topic badge. No meaning attached."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.green.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.green.700}"
+    }
+  },
+  "category-yellow": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.yellow.800}",
+      "$description": "Text for the yellow category, e.g. a topic badge. No meaning attached."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.yellow.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.yellow.700}"
+    }
+  },
+  "category-amber": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.amber.800}",
+      "$description": "Text for the amber category, e.g. a topic badge. No meaning attached."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.amber.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.amber.700}"
+    }
+  },
+  "category-coral": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.coral.800}",
+      "$description": "Text for the coral category, e.g. a topic badge. No meaning attached."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.coral.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.coral.700}"
+    }
+  },
+  "category-indigo": {
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.indigo.800}",
+      "$description": "Text for the indigo category, e.g. a topic badge. No meaning attached."
+    },
+    "bg-color": {
+      "$type": "color",
+      "$value": "{color.indigo.50}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.indigo.700}"
+    }
+  },
   "disabled": {
     "text-color": {
       "$type": "color",
