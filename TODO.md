@@ -1,4 +1,4 @@
-- [ ] Give theme toggle a show/hide menu option or option to exclude system `medium` `feature` _2026-12-21_
+- [x] Give theme toggle a show/hide menu option or option to exclude system `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [x] Checkbox: a styled standalone checkbox, reusing ChoiceGroup's pieces `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [ ] Wizard: steps with progress (Trajektory audit) `medium` `feature` _2026-12-21_
 - [ ] DataTable (Trajektory audit) `medium` `feature` _2026-12-21_
