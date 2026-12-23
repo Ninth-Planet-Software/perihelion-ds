@@ -16,6 +16,7 @@ import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Checkbox } from '@components/Checkbox/Checkbox';
 import { Eyebrow } from '@components/Eyebrow/Eyebrow';
+import { Combobox } from '@components/Combobox/Combobox';
 import { ExternalLink } from '@components/ExternalLink/ExternalLink';
 import { FilterChips } from '@components/FilterChips/FilterChips';
 import { Icon } from '@components/Icon/Icon';
@@ -141,6 +142,25 @@ function ProfileSwitcherExample() {
       currentId={currentId}
       onSwitch={setCurrentId}
       onAdd={() => {}}
+    />
+  );
+}
+
+function ComboboxExample() {
+  const [text, setText] = useState('');
+  return (
+    <Combobox
+      label="Company"
+      hint="Type to see suggestions"
+      value={text}
+      onChange={setText}
+      options={[
+        { value: 'acme', label: 'Acme Corp', description: 'Manufacturing' },
+        { value: 'globex', label: 'Globex', description: 'Energy' },
+        { value: 'initech', label: 'Initech', description: 'Software' },
+      ]}
+      onSelect={(option) => setText(option.label)}
+      onCreate={setText}
     />
   );
 }
@@ -356,6 +376,16 @@ function AllComponents() {
               { value: 'us', label: 'United States' },
             ]}
           />
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="combobox-heading"
+      >
+        <h2 id="combobox-heading">Combobox</h2>
+        <div className={styles.formColumn}>
+          <ComboboxExample />
         </div>
       </section>
 
