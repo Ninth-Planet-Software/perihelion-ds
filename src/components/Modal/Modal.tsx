@@ -1,7 +1,14 @@
 import * as React from 'react';
-import { createContext, useContext, useId, useRef } from 'react';
+import {
+  createContext,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useRef,
+} from 'react';
 import { X } from 'lucide-react';
 import { Icon } from '@components/Icon/Icon';
+import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './Modal.module.css';
 import { getChildFromChildren } from '@util/getChildFromChildren';
 import { useModalDialog } from './useModalDialog';
@@ -27,7 +34,8 @@ const ModalTitleIdContext = createContext<string | undefined>(undefined);
 function ModalTitle({ children }: Pick<ModalProps, 'children'>) {
   const titleId = useContext(ModalTitleIdContext);
   return (
-    <h2 id={titleId} className={styles.modalTitle}>
+    // tabIndex -1: Modal focuses the title when it opens.
+    <h2 id={titleId} tabIndex={-1} className={styles.modalTitle}>
       {children}
     </h2>
   );
@@ -43,8 +51,18 @@ function ModalActions({ children }: Pick<ModalProps, 'children'>) {
 
 function Modal({ isOpen, children, onRequestClose }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   useModalDialog(dialogRef, isOpen);
+
+  // Start on the title (or the panel, if there's no title), so screen
+  // readers hear what opened. Otherwise the browser would focus the close
+  // button and show its tooltip, and the first Escape would only hide it.
+  useLayoutEffect(() => {
+    if (isOpen) {
+      (document.getElementById(titleId) ?? panelRef.current)?.focus();
+    }
+  }, [isOpen, titleId]);
 
   const TitleChild = getChildFromChildren(children, DisplayNames.TITLE);
   const ContentChild = getChildFromChildren(children, DisplayNames.CONTENT);
@@ -84,16 +102,19 @@ function Modal({ isOpen, children, onRequestClose }: ModalProps) {
     >
       {isOpen && (
         <ModalTitleIdContext value={titleId}>
-          <div className={styles.modalPanel}>
+          <div ref={panelRef} tabIndex={-1} className={styles.modalPanel}>
             <div className={styles.modalCloseContainer}>
-              <button
-                type="button"
-                className={styles.modalCloseButton}
-                onClick={onRequestClose}
-                aria-label="Close"
-              >
-                <Icon icon={X} />
-              </button>
+              {/* The tooltip repeats the button's name for sighted users. */}
+              <Tooltip content="Close" kind="label">
+                <button
+                  type="button"
+                  className={styles.modalCloseButton}
+                  onClick={onRequestClose}
+                  aria-label="Close"
+                >
+                  <Icon icon={X} />
+                </button>
+              </Tooltip>
             </div>
             {TitleChild}
             {ContentChild}
