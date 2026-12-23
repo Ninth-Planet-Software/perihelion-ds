@@ -15,6 +15,7 @@ import { Button } from '@components/Button/Button';
 import { Card } from '@components/Card/Card';
 import { Checkbox } from '@components/Checkbox/Checkbox';
 import { Eyebrow } from '@components/Eyebrow/Eyebrow';
+import { DataTable } from '@components/DataTable/DataTable';
 import { ExternalLink } from '@components/ExternalLink/ExternalLink';
 import { FilterChips } from '@components/FilterChips/FilterChips';
 import { Icon } from '@components/Icon/Icon';
@@ -455,6 +456,38 @@ function AllComponents() {
       >
         <h2 id="modal-heading">Modal</h2>
         <ModalDemo />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="data-table-heading"
+      >
+        <h2 id="data-table-heading">Data table</h2>
+        <DataTable
+          caption="Applications"
+          captionHidden
+          rows={[
+            { id: 1, company: 'Globex', salary: 98000 },
+            { id: 2, company: 'Acme Corp', salary: 120000 },
+          ]}
+          getRowKey={(row) => row.id}
+          columns={[
+            {
+              key: 'company',
+              header: 'Company',
+              render: (row) => row.company,
+              sortValue: (row) => row.company,
+              isRowHeader: true,
+            },
+            {
+              key: 'salary',
+              header: 'Salary',
+              render: (row) => '$' + row.salary.toLocaleString('en-US'),
+              sortValue: (row) => row.salary,
+              align: 'end',
+            },
+          ]}
+        />
       </section>
     </div>
   );
