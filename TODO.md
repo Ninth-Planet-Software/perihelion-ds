@@ -4,7 +4,7 @@
 - [ ] DataTable (Trajektory audit) `medium` `feature` _2026-12-21_
 - [x] Menu/dropdown component, needed by ProfileSwitcher and a ThemeToggle menu `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [x] Sheet: a panel that slides in from the top or bottom; Menu opens in a bottom Sheet on phones `medium` `feature` _2026-12-23_ → _2026-12-23_
-- [ ] ProfileSwitcher (Trajektory audit), after the menu `low` `feature` _2026-12-21_
+- [x] ProfileSwitcher (Trajektory audit), after the menu `low` `feature` _2026-12-21_ → _2026-12-23_
 - [ ] Nav: collapsed, icon-only sidebar; on phones it could open in a Sheet once Sheet has start and end sides `medium` `feature` _2026-12-21_
 - [ ] Modal: Tooltip on the close button; focus the title on open, as Sheet does, or the first Escape only hides the tooltip `low` `feature` _2026-12-21_
 - [x] Badge: category colours `low` `feature` _2026-12-21_ → _2026-12-23_
