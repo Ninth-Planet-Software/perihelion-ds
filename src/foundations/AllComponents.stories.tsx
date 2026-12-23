@@ -23,6 +23,7 @@ import { Menu } from '@components/Menu/Menu';
 import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
+import { ProfileSwitcher } from '@components/ProfileSwitcher/ProfileSwitcher';
 import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
@@ -109,6 +110,21 @@ function SheetDemo() {
         <Button.Primary onClick={closeSheet}>Copy link</Button.Primary>
       </Sheet>
     </>
+  );
+}
+
+function ProfileSwitcherExample() {
+  const [currentId, setCurrentId] = useState('sam');
+  return (
+    <ProfileSwitcher
+      profiles={[
+        { id: 'sam', name: 'Sam Rivers' },
+        { id: 'alex', name: 'Alex Chen' },
+      ]}
+      currentId={currentId}
+      onSwitch={setCurrentId}
+      onAdd={() => {}}
+    />
   );
 }
 
@@ -310,6 +326,14 @@ function AllComponents() {
       >
         <h2 id="menu-heading">Menu</h2>
         <MenuExample />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="profile-switcher-heading"
+      >
+        <h2 id="profile-switcher-heading">Profile switcher</h2>
+        <ProfileSwitcherExample />
       </section>
 
       <section
