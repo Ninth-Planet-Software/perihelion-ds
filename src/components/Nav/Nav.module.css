@@ -8,13 +8,42 @@
   list-style: none;
 }
 
+/* A sidebar: the links, then the collapse button. */
+.nav-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
 /* A column of full-width links, for a sidebar. */
 .nav-list-vertical {
   flex-direction: column;
+  align-self: stretch;
 
   & .nav-link {
     width: 100%;
   }
+}
+
+/* Icon-only: square links, as narrow as the icons. */
+.nav-list-collapsed {
+  align-self: flex-start;
+
+  & .nav-link {
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--control-height-md);
+    height: var(--control-height-md);
+    padding: 0;
+  }
+}
+
+/* The phone Menu button's icon and text. */
+.nav-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .nav-item {
