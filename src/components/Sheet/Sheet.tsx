@@ -5,7 +5,7 @@ import styles from './Sheet.module.css';
 import { Button } from '@components/Button/Button';
 import { useModalDialog } from '@components/Modal/useModalDialog';
 
-export type SheetSide = 'bottom' | 'top';
+export type SheetSide = 'bottom' | 'top' | 'start' | 'end';
 
 interface SheetProps {
   isOpen: boolean;
@@ -13,7 +13,11 @@ interface SheetProps {
   onRequestClose: VoidFunction;
   /** The heading at the top of the sheet. It names the sheet for screen readers. */
   title: React.ReactNode;
-  /** bottom (default) slides up from the bottom edge; top slides down from the top. */
+  /**
+   * The edge it slides in from: bottom (default) or top, full width; start
+   * or end (left or right in left-to-right pages), full height, e.g. for a
+   * navigation drawer.
+   */
   side?: SheetSide;
   children: React.ReactNode;
   /** The <dialog> element, e.g. to tell taps inside the sheet from taps outside. */
@@ -23,10 +27,12 @@ interface SheetProps {
 const sideClassNames: Record<SheetSide, string> = {
   bottom: styles.sheetBottom,
   top: styles.sheetTop,
+  start: styles.sheetStart,
+  end: styles.sheetEnd,
 };
 
 /**
- * A panel that slides in from the top or bottom edge, over the page. It's a
+ * A panel that slides in from an edge of the screen, over the page. It's a
  * native modal <dialog>: focus moves into it and stays there, the page behind
  * is inert, and closing returns focus to where it was.
  */
