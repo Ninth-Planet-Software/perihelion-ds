@@ -84,14 +84,17 @@ export const Default: Story = {
     await expect(sheet).not.toHaveAttribute('open');
     await expect(opener).toHaveFocus();
 
+    // Escape: the browser fires "cancel" on the dialog, and the sheet asks
+    // to close. Dispatched directly, because a simulated Escape key only
+    // sometimes triggers the browser's own cancel, which made this flaky.
     await userEvent.click(opener);
-    await userEvent.keyboard('{Escape}');
+    const cancel = new Event('cancel', { cancelable: true });
+    sheet.dispatchEvent(cancel);
+    await expect(cancel.defaultPrevented).toBe(true);
     await expect(sheet).not.toHaveAttribute('open');
     await expect(opener).toHaveFocus();
 
-    // Opened from the keyboard, focus starts on the title too. (Simulated
-    // key presses can't always trigger the browser's own Escape-to-close
-    // twice in a row, so this one closes with the button.)
+    // Opened from the keyboard, focus starts on the title too.
     await userEvent.keyboard('{Enter}');
     await expect(sheet).toHaveAttribute('open');
     await expect(within(sheet).getByRole('heading')).toHaveFocus();
