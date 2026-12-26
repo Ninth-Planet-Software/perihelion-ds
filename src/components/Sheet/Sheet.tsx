@@ -69,8 +69,10 @@ function Sheet({
   };
 
   // The browser can still close the dialog itself. Keep isOpen in step.
-  const handleClose = () => {
-    if (isOpen) {
+  // The close event arrives a moment after the dialog closes. If it was
+  // reopened meanwhile, the event is stale: ignore it.
+  const handleClose = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+    if (isOpen && !event.currentTarget.open) {
       onRequestClose();
     }
   };

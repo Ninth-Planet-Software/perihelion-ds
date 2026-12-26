@@ -58,8 +58,10 @@ function Modal({ isOpen, children, onRequestClose }: ModalProps) {
 
   // The browser can still close the dialog itself (for example a second
   // Escape press). Tell the parent so isOpen stays in step.
-  const handleClose = () => {
-    if (isOpen) {
+  // The close event arrives a moment after the dialog closes. If it was
+  // reopened meanwhile, the event is stale: ignore it.
+  const handleClose = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+    if (isOpen && !event.currentTarget.open) {
       onRequestClose();
     }
   };
