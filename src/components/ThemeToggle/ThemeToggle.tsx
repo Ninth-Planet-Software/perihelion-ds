@@ -5,7 +5,13 @@ import {
   type ChoiceOption,
 } from '@components/ChoiceGroup/ChoiceGroup';
 import { Icon } from '@components/Icon/Icon';
-import { isThemeChoice, THEME_STORAGE_KEY } from '@util/theme';
+import { Menu } from '@components/Menu/Menu';
+import {
+  isThemeChoice,
+  THEME_STORAGE_KEY,
+  type ThemeChoice,
+} from '@util/theme';
+import { useMediaQuery } from '@util/useMediaQuery';
 import { useThemeChoice } from './useThemeChoice';
 
 interface ThemeToggleProps {
@@ -13,33 +19,87 @@ interface ThemeToggleProps {
   label?: string;
   /** Where the choice is saved in localStorage. Pass the same key to themeScript(). */
   storageKey?: string;
+  /**
+   * Offer System, which follows the OS setting. Default true. Without it,
+   * a visitor who hasn't chosen sees their OS's theme selected.
+   */
+  includeSystem?: boolean;
+  /**
+   * buttons (default): a row of icon buttons, all visible. menu: one button
+   * showing the current theme, which opens a Menu (a bottom Sheet on phones).
+   */
+  display?: 'buttons' | 'menu';
 }
 
-const themeOptions: ChoiceOption[] = [
-  { value: 'light', label: 'Light', visual: <Icon icon={Sun} /> },
-  { value: 'dark', label: 'Dark', visual: <Icon icon={Moon} /> },
-  { value: 'system', label: 'System', visual: <Icon icon={Monitor} /> },
-];
+const themeIcons = { light: Sun, dark: Moon, system: Monitor };
+const themeLabels: Record<ThemeChoice, string> = {
+  light: 'Light',
+  dark: 'Dark',
+  system: 'System',
+};
 
 /**
- * Light, dark, or follow the OS. A radio group, so arrow keys move between
- * the options and screen readers announce which one is selected.
+ * Light, dark, or follow the OS. As buttons, a radio group, so arrow keys
+ * move between the options and screen readers announce which one is
+ * selected; as a menu, a menu button with a radio group inside.
  */
 function ThemeToggle({
   label = 'Theme',
   storageKey = THEME_STORAGE_KEY,
+  includeSystem = true,
+  display = 'buttons',
 }: ThemeToggleProps) {
   const [themeChoice, chooseTheme] = useThemeChoice(storageKey);
+  const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
+  const choices: ThemeChoice[] = includeSystem
+    ? ['light', 'dark', 'system']
+    : ['light', 'dark'];
+  // Without System, show the theme the OS gives when nothing is saved.
+  const shownChoice: ThemeChoice =
+    themeChoice === 'system' && !includeSystem
+      ? prefersDark
+        ? 'dark'
+        : 'light'
+      : themeChoice;
+
+  const handleChoice = (value: string) => {
+    if (isThemeChoice(value)) chooseTheme(value);
+  };
+
+  if (display === 'menu') {
+    return (
+      <Menu
+        trigger={<Icon icon={themeIcons[shownChoice]} />}
+        label={`${label}: ${themeLabels[shownChoice]}`}
+      >
+        <Menu.RadioGroup
+          label={label}
+          value={shownChoice}
+          onChange={handleChoice}
+        >
+          {choices.map((choice) => (
+            <Menu.Radio key={choice} value={choice} icon={themeIcons[choice]}>
+              {themeLabels[choice]}
+            </Menu.Radio>
+          ))}
+        </Menu.RadioGroup>
+      </Menu>
+    );
+  }
+
+  const options: ChoiceOption[] = choices.map((choice) => ({
+    value: choice,
+    label: themeLabels[choice],
+    visual: <Icon icon={themeIcons[choice]} />,
+  }));
 
   return (
     <ChoiceGroup
       label={label}
       type="radio"
-      options={themeOptions}
-      selected={[themeChoice]}
-      onToggle={(value) => {
-        if (isThemeChoice(value)) chooseTheme(value);
-      }}
+      options={options}
+      selected={[shownChoice]}
+      onToggle={handleChoice}
       labelHidden
       className={styles.themeToggle}
     />
