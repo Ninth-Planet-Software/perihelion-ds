@@ -34,6 +34,12 @@
   padding: var(--space-6);
 }
 
+/* Focused when the modal opens, but neither is a control, so no focus ring. */
+.modal-panel:focus,
+.modal-title:focus {
+  outline: none;
+}
+
 .modal-title {
   text-align: center;
   width: 100%;
