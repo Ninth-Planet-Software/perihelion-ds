@@ -9,7 +9,7 @@ Browse the components in [Storybook](https://ninth-planet-software.github.io/per
 perihelion-ds needs React 19. Each release is a file attached to a [GitHub Release](https://github.com/Ninth-Planet-Software/perihelion-ds/releases); install it by its URL:
 
 ```bash
-npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.0/perihelion-ds-0.1.0.tgz
+npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.1/perihelion-ds-0.1.1.tgz
 ```
 
 To upgrade, install the newer release's URL. pnpm and Yarn take the same URL.

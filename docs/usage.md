@@ -14,7 +14,7 @@ How to install the design system in a React app, load its styles, and use its co
 Each release is a packed file attached to a [GitHub Release](https://github.com/Ninth-Planet-Software/perihelion-ds/releases). Install it by its URL, with the version in both places:
 
 ```bash
-npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.0/perihelion-ds-0.1.0.tgz
+npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.1/perihelion-ds-0.1.1.tgz
 ```
 
 That puts the URL in `package.json` and pins the app to that version. It's already built, so nothing builds on install, and no account or token is needed: the repository is public. pnpm and Yarn take the same URL.
@@ -30,7 +30,7 @@ To test changes before a release, pack the package and install the file:
 pnpm pack
 
 # In the app
-npm install ../perihelion-ds/perihelion-ds-0.1.0.tgz
+npm install ../perihelion-ds/perihelion-ds-0.1.1.tgz
 ```
 
 Reinstall the release URL afterwards.
@@ -47,11 +47,13 @@ The base styles set the page background, text colour and font on `body`, so the 
 
 ## Import components
 
-Everything comes from the package root:
+Components and their helpers come from the package root:
 
 ```tsx
 import { Button, Card, Nav, PageHeader } from 'perihelion-ds';
 ```
+
+The components are client components: the package root starts with `"use client"`. In a framework with React Server Components, such as the Next.js App Router, a Server Component can render them and pass them serialisable props, but can't call the package root's functions. Use them, and pass them functions such as `onClick`, from a client component. The theme helpers have their own entry for server code; see [Themes](#light-and-dark).
 
 Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.Link`, `Menu.Item`, `Menu.Link`, `Menu.RadioGroup`, `Menu.Radio`, `Menu.Group`, `Menu.Separator`, `Nav.Link`, `StatGroup.Stat`, `Modal.Title`, `Modal.Content`, `Modal.Actions`, `Card.Tag`.
 
@@ -103,9 +105,11 @@ import { ThemeToggle } from 'perihelion-ds';
 
 To stop a visitor who chose dark from seeing a flash of the light theme, add `themeScript()` to the top of `<head>`. It applies the saved choice before the page first paints.
 
+Import it from `perihelion-ds/theme`. That entry doesn't use React and isn't a client module, so a Server Component, such as a Next.js root layout, can call it.
+
 ```tsx
-// Next.js root layout
-import { themeScript } from 'perihelion-ds';
+// Next.js root layout (app/layout.tsx), a Server Component
+import { themeScript } from 'perihelion-ds/theme';
 
 <html lang="en" suppressHydrationWarning>
   <head>
@@ -118,6 +122,8 @@ import { themeScript } from 'perihelion-ds';
 `suppressHydrationWarning` is needed because the script can set `data-theme` before React hydrates.
 
 To build your own control, use `useThemeChoice()`. Like `useState`, it returns the current choice and a function to change it: `const [themeChoice, chooseTheme] = useThemeChoice();`. `applyThemeChoice` and `currentThemeChoice` work without React.
+
+`perihelion-ds/theme` exports `themeScript`, `THEME_STORAGE_KEY`, `applyThemeChoice`, `currentThemeChoice` and the `ThemeChoice` type. The package root exports them too, for client code; server code must use `perihelion-ds/theme`.
 
 If the app stores the choice under its own key, pass the same key to `ThemeToggle` (`storageKey`), `useThemeChoice` and `themeScript`. The default is `THEME_STORAGE_KEY`.
 
