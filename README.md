@@ -31,6 +31,25 @@ The pre-commit hook runs ESLint and Prettier on staged files. Pull requests run 
 
 Each component lives in `src/components/<Name>/` with its CSS module and stories. Export new components from `src/index.ts`.
 
+### Releasing
+
+`develop` is the default branch. Branch from it and open pull requests against it; `main` only holds released code.
+
+Releases are GitHub Releases with the packed package attached; apps install that file by its URL (see [docs/usage.md](docs/usage.md#install)). To release:
+
+1. On a branch from `develop`, bump the version and open a pull request into `develop`:
+
+   ```bash
+   pnpm version minor --no-git-tag-version   # or patch or major
+   git commit -am "Release 0.2.0"
+   ```
+
+2. Once that's merged, open a pull request from `develop` into `main`, and merge it.
+
+Merging into `main` runs `.github/workflows/release.yml`. Seeing a version with no release yet, it builds and packs the package, and creates the release, tagged `v0.2.0`, with the file attached and notes listing the pull requests since the last release. A merge into `main` without a version bump releases nothing.
+
+Use patch for fixes, minor for new components or props, and major for changes that break apps, such as a renamed or removed prop.
+
 ## Using Vite
 
 Vite runs the dev server and builds the library (`pnpm build`). React support comes from [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react), which uses [Oxc](https://oxc.rs) and gives hot module replacement while you work. [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc), which uses [SWC](https://swc.rs/), is the other official option.

@@ -1,0 +1,74 @@
+name: Release
+
+# main only changes when develop is merged into it. If that brings a new
+# version in package.json, build the package and publish it as a GitHub
+# Release, tagged v<version>, with the packed .tgz attached. Apps install
+# that file by its URL; see docs/usage.md. A merge with a version that's
+# already released does nothing.
+on:
+  push:
+    branches: [main]
+
+# One release run at a time; a later merge waits rather than cancels.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  # To create the tag and release, and upload the file.
+  contents: write
+
+env:
+  # Git hooks are for local commits.
+  HUSKY: 0
+
+jobs:
+  release:
+    name: Build and publish the release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check for a new version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released; nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.version.outputs.new == 'true'
+        uses: pnpm/action-setup@v6
+      - if: steps.version.outputs.new == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - if: steps.version.outputs.new == 'true'
+        run: pnpm install --frozen-lockfile
+
+      # prepack runs the build (tokens, TypeScript and Vite) first.
+      - name: Build and pack
+        if: steps.version.outputs.new == 'true'
+        run: pnpm pack
+
+      - name: Create the release
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          file="perihelion-ds-${TAG#v}.tgz"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$file"
+          # The tag doesn't exist yet: --target makes it on this commit.
+          gh release create "$TAG" "$file" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --generate-notes \
+            --notes "Install: \`npm install $url\`"

@@ -26,6 +26,15 @@ pnpm vitest --reporter=verbose      # Verbose output
 
 There is no separate unit test setup — all tests are story-driven. Accessibility checks are wired via `@storybook/addon-a11y` but set to `todo` mode (violations shown, not failing).
 
+## Branches and pull requests
+
+`develop` is the default branch, for day-to-day work. `main` holds released code only.
+
+- Branch every change from an up-to-date `develop`, and open its pull request against `develop` (`gh pr create --base develop`). Never branch from `main` or open a feature PR against it.
+- Never commit or push directly to `develop` or `main`; changes reach them through pull requests.
+- A release is a pull request from `develop` into `main`, opened only when the user asks for a release. Before it, bump the version on a branch from `develop` (`pnpm version <patch|minor|major> --no-git-tag-version`, then commit) and merge that into `develop` like any other change.
+- After a pull request merges, pull `develop` and delete the local branch. Delete the remote branch only when asked.
+
 ## Architecture
 
 This is a React 19 component library / design system in early scaffold stage using Vite 8, TypeScript 6, and Storybook 10.
@@ -42,7 +51,9 @@ This is a React 19 component library / design system in early scaffold stage usi
 
 **Pre-commit hook:** Husky runs lint-staged on every commit (`.husky/pre-commit`). Staged `.ts`, `.tsx` and `.js` files get `eslint --fix` then `prettier --write`; staged CSS, JSON, Markdown, YAML and HTML get `prettier --write`. Fixes are re-staged; an ESLint error stops the commit. `pnpm install` sets the hook up (the `prepare` script).
 
-**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. One job runs `pnpm format:check`, `pnpm lint` and `pnpm build`; the other installs Chromium and runs `pnpm vitest run`. The pnpm version comes from `packageManager` in `package.json`.
+**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `develop` and `main`. One job runs `pnpm format:check`, `pnpm lint` and `pnpm build`; the other installs Chromium and runs `pnpm vitest run`. The pnpm version comes from `packageManager` in `package.json`.
+
+**Releases:** `.github/workflows/release.yml` runs on every push to `main`, which only happens when `develop` is merged in. If `package.json` has a version with no GitHub Release yet, it runs `pnpm pack` (its `prepack` script builds) and creates the release, tagged `v<version>`, with the `.tgz` attached; otherwise it does nothing. Apps install that file by URL; nothing is published to npm, and `private: true` keeps it that way.
 
 **ESLint:** Flat config (`eslint.config.js`) with TypeScript-ESLint, react-hooks, react-refresh, and storybook plugin. Applies only to `.ts`/`.tsx` files.
 

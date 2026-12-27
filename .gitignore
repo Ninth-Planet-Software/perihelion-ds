@@ -31,3 +31,6 @@ src/styles/generated
 
 # Local PR description drafts
 .pull-requests
+
+# Packed package from pnpm pack
+*.tgz

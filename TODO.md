@@ -8,7 +8,7 @@
 - [x] Nav: collapsed, icon-only sidebar; on phones it could open in a Sheet once Sheet has start and end sides `medium` `feature` _2026-12-21_ → _2026-12-23_
 - [x] Modal: Tooltip on the close button; focus the title on open, as Sheet does, or the first Escape only hides the tooltip `low` `feature` _2026-12-21_ → _2026-12-23_
 - [x] Badge: category colours `low` `feature` _2026-12-21_ → _2026-12-23_
-- [ ] Install from GitHub: build on install, or publish to GitHub Packages or npm `medium` `chore` _2026-12-21_
+- [x] Install from GitHub: build on install, or publish to GitHub Packages or npm `medium` `chore` _2026-12-21_ → _2026-12-27_
 - [ ] Deploy Storybook as the public site, and decide whether to deploy the playground too (needs its own Vite build); see docs/deployment.md `medium` `chore` _2026-12-22_
 - [x] Avatar: initials or an image in a circle, for ProfileSwitcher `medium` `feature` _2026-12-23_ → _2026-12-23_
 - [x] TextInput, with a shared label, hint and error `medium` `feature` _2026-12-23_ → _2026-12-23_
