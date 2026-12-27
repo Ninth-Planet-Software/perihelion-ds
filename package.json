@@ -12,6 +12,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/perihelion-ds.js"
     },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "files": [
@@ -31,7 +35,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "pnpm tokens && storybook build",
     "build-playground": "pnpm tokens && vite build --mode playground",
-    "prepack": "pnpm build",
+    "check-package": "node --conditions=react-server scripts/checkPackage.ts",
+    "prepack": "pnpm build && pnpm check-package",
     "prepare": "husky"
   },
   "dependencies": {

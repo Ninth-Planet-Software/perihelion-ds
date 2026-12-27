@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev              # Playground page, src/App.tsx (localhost:5173)
 pnpm storybook        # Storybook dev server (localhost:6006)
 pnpm build            # tsc + vite build
+pnpm check-package    # Check dist/ works with React Server Components
 pnpm build-storybook  # Build Storybook static site (storybook-static/)
 pnpm build-playground # Build the playground as a site (playground-dist/)
 pnpm lint             # ESLint
@@ -44,7 +45,7 @@ This is a React 19 component library / design system in early scaffold stage usi
 
 **Component co-location:** Stories, components, and their CSS are co-located (e.g., `Button.tsx`, `Button.stories.ts`, `button.css` in the same directory). Components export named exports; stories use `satisfies Meta<typeof Component>` pattern.
 
-**Public API:** `src/index.ts` is the package's entry point. Export each new component, and any types and helpers apps need, from it; internal pieces (ChoiceGroup, NewTabNotice, NavContext, MenuContext, the tooltip, modal and menu hooks, useMediaQuery) stay unexported. It imports `global.css`, so tokens and base styles go into the build's `dist/styles.css`, which apps import as `perihelion-ds/styles.css`. `pnpm build` outputs ES modules only (`dist/perihelion-ds.js`) with per-file types; React, React DOM and `lucide-react` stay external, and React is a peer dependency.
+**Public API:** `src/index.ts` is the package's entry point. Export each new component, and any types and helpers apps need, from it; internal pieces (ChoiceGroup, NewTabNotice, NavContext, MenuContext, the tooltip, modal and menu hooks, useMediaQuery) stay unexported. It imports `global.css`, so tokens and base styles go into the build's `dist/styles.css`, which apps import as `perihelion-ds/styles.css`. `pnpm build` outputs ES modules only, with per-file types: `dist/perihelion-ds.js` (the root, which the build marks `"use client"` with an output banner, since Vite strips directives) and `dist/theme.js` (`perihelion-ds/theme`, from `src/theme.ts`: the theme helpers, with no directive, so Server Components can call `themeScript()`). Keep React out of `src/theme.ts` and what it imports. React, React DOM and `lucide-react` stay external, and React is a peer dependency. `pnpm check-package` (in CI and `prepack`) checks both under the `react-server` condition.
 
 **TypeScript:** Composite project setup — `tsconfig.app.json` covers `src/` (target ES2023, bundler module resolution, `noEmit`), `tsconfig.node.json` covers Vite/Storybook config files. Both are referenced from the root `tsconfig.json`. Strict unused-locals/parameters checking is enabled.
 
@@ -52,7 +53,7 @@ This is a React 19 component library / design system in early scaffold stage usi
 
 **Pre-commit hook:** Husky runs lint-staged on every commit (`.husky/pre-commit`). Staged `.ts`, `.tsx` and `.js` files get `eslint --fix` then `prettier --write`; staged CSS, JSON, Markdown, YAML and HTML get `prettier --write`. Fixes are re-staged; an ESLint error stops the commit. `pnpm install` sets the hook up (the `prepare` script).
 
-**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `develop` and `main`. One job runs `pnpm format:check`, `pnpm lint`, `pnpm build`, `pnpm build-storybook` and `pnpm build-playground`; the other installs Chromium and runs `pnpm vitest run`. The pnpm version comes from `packageManager` in `package.json`.
+**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `develop` and `main`. One job runs `pnpm format:check`, `pnpm lint`, `pnpm build`, `pnpm check-package`, `pnpm build-storybook` and `pnpm build-playground`; the other installs Chromium and runs `pnpm vitest run`. The pnpm version comes from `packageManager` in `package.json`.
 
 **Releases:** `.github/workflows/release.yml` runs on every push to `main`, which only happens when `develop` is merged in. If `package.json` has a version with no GitHub Release yet, it runs `pnpm pack` (its `prepack` script builds) and creates the release, tagged `v<version>`, with the `.tgz` attached; otherwise it does nothing. Apps install that file by URL; nothing is published to npm, and `private: true` keeps it that way.
 
