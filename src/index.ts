@@ -46,6 +46,10 @@ export {
   type HeadingLevel,
 } from '@components/PageHeader/PageHeader';
 export { Select, type SelectOption } from '@components/Select/Select';
+export {
+  RadioGroup,
+  type RadioOption,
+} from '@components/RadioGroup/RadioGroup';
 export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
 export {
   ProfileSwitcher,
