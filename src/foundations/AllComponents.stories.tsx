@@ -24,6 +24,7 @@ import Modal from '@components/Modal/Modal';
 import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
 import { ProfileSwitcher } from '@components/ProfileSwitcher/ProfileSwitcher';
+import { Select } from '@components/Select/Select';
 import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
 import { Textarea } from '@components/Textarea/Textarea';
@@ -337,6 +338,24 @@ function AllComponents() {
         <h2 id="textarea-heading">Textarea</h2>
         <div className={styles.formColumn}>
           <Textarea label="Notes" hint="Only you can see these." />
+        </div>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="select-heading"
+      >
+        <h2 id="select-heading">Select</h2>
+        <div className={styles.formColumn}>
+          <Select
+            label="Country"
+            placeholder="Choose a country"
+            options={[
+              { value: 'ca', label: 'Canada' },
+              { value: 'mx', label: 'Mexico' },
+              { value: 'us', label: 'United States' },
+            ]}
+          />
         </div>
       </section>
 

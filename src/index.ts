@@ -44,6 +44,7 @@ export {
   PageHeader,
   type HeadingLevel,
 } from '@components/PageHeader/PageHeader';
+export { Select, type SelectOption } from '@components/Select/Select';
 export { Sheet, type SheetSide } from '@components/Sheet/Sheet';
 export {
   ProfileSwitcher,
