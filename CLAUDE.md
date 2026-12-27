@@ -8,7 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev              # Playground page, src/App.tsx (localhost:5173)
 pnpm storybook        # Storybook dev server (localhost:6006)
 pnpm build            # tsc + vite build
-pnpm build-storybook  # Build Storybook static site
+pnpm build-storybook  # Build Storybook static site (storybook-static/)
+pnpm build-playground # Build the playground as a site (playground-dist/)
 pnpm lint             # ESLint
 pnpm format           # Prettier: format every file
 pnpm format:check     # Prettier: check without writing
@@ -51,9 +52,11 @@ This is a React 19 component library / design system in early scaffold stage usi
 
 **Pre-commit hook:** Husky runs lint-staged on every commit (`.husky/pre-commit`). Staged `.ts`, `.tsx` and `.js` files get `eslint --fix` then `prettier --write`; staged CSS, JSON, Markdown, YAML and HTML get `prettier --write`. Fixes are re-staged; an ESLint error stops the commit. `pnpm install` sets the hook up (the `prepare` script).
 
-**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `develop` and `main`. One job runs `pnpm format:check`, `pnpm lint` and `pnpm build`; the other installs Chromium and runs `pnpm vitest run`. The pnpm version comes from `packageManager` in `package.json`.
+**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `develop` and `main`. One job runs `pnpm format:check`, `pnpm lint`, `pnpm build`, `pnpm build-storybook` and `pnpm build-playground`; the other installs Chromium and runs `pnpm vitest run`. The pnpm version comes from `packageManager` in `package.json`.
 
 **Releases:** `.github/workflows/release.yml` runs on every push to `main`, which only happens when `develop` is merged in. If `package.json` has a version with no GitHub Release yet, it runs `pnpm pack` (its `prepack` script builds) and creates the release, tagged `v<version>`, with the `.tgz` attached; otherwise it does nothing. Apps install that file by URL; nothing is published to npm, and `private: true` keeps it that way.
+
+**Site:** `.github/workflows/site.yml` also runs on every push to `main` (or by hand). It builds Storybook and the playground (`vite build --mode playground`, which drops the library build and the types plugin), puts the playground at `/playground/`, and deploys to GitHub Pages at https://ninth-planet-software.github.io/perihelion-ds/. `.storybook/main.ts` removes the types plugin from the Storybook build. Details in `docs/deployment.md`.
 
 **ESLint:** Flat config (`eslint.config.js`) with TypeScript-ESLint, react-hooks, react-refresh, and storybook plugin. Applies only to `.ts`/`.tsx` files.
 

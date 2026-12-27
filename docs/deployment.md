@@ -1,50 +1,46 @@
-# Deployment plan
+# Deployment
 
-How to put perihelion-ds online for people to browse. Nothing is deployed yet, and the repo has no host config (no `vercel.json`, Netlify file or similar).
+perihelion-ds is online in two forms: the package, as GitHub Releases, and a public site on GitHub Pages. Both update when `develop` is merged into `main`.
 
-## What builds what
+## The site
 
-| Command                | Output              | What it is                                                         |
-| ---------------------- | ------------------- | ------------------------------------------------------------------ |
-| `pnpm build`           | `dist/`             | The npm package: `perihelion-ds.js`, `styles.css` and type files   |
-| `pnpm build-storybook` | `storybook-static/` | Storybook as a static site: every component, its docs, the gallery |
-| `pnpm dev`             | (nothing)           | The playground page (`index.html`, `src/App.tsx`), local only      |
+https://ninth-planet-software.github.io/perihelion-ds/
 
-`pnpm build` runs Vite in library mode, which builds from `src/index.ts` and skips `index.html`. So `dist/` has no web page in it, and deploying it would show nothing. The playground has no production build at all.
+| Path           | What it is                                                                  |
+| -------------- | --------------------------------------------------------------------------- |
+| `/`            | Storybook: every component, its docs, the gallery and the tokens            |
+| `/playground/` | The playground page (`index.html`, `src/App.tsx`): components used together |
 
-## Plan
+`.github/workflows/site.yml` publishes it. It runs on every push to `main`, and can be run by hand from the Actions tab (Site, then Run workflow) to republish without a merge. It:
 
-### 1. Deploy Storybook as the public site
+1. Runs `pnpm build-storybook` and `pnpm build-playground`. Both generate the token CSS first, since it's gitignored.
+2. Copies `playground-dist/` into `storybook-static/playground/`.
+3. Uploads that folder and deploys it to GitHub Pages.
 
-Storybook is the usual public face of a design system: it already shows every component, with docs, controls and the theme and brand toolbar.
+Pages is set to deploy from GitHub Actions (the repository's Settings, then Pages), and the `github-pages` environment allows deployments from `main`.
 
-The host should run:
+Pull requests don't get preview sites. CI builds Storybook and the playground on every pull request, so a change that breaks either build fails before it reaches the site.
+
+### How the builds differ
+
+| Command                 | Output              | What it is                                                   |
+| ----------------------- | ------------------- | ------------------------------------------------------------ |
+| `pnpm build`            | `dist/`             | The package: `perihelion-ds.js`, `styles.css` and type files |
+| `pnpm build-storybook`  | `storybook-static/` | Storybook as a static site                                   |
+| `pnpm build-playground` | `playground-dist/`  | The playground as a static site                              |
+
+- **Library:** `vite.config.ts` builds in library mode from `src/index.ts`, and the types plugin writes the `.d.ts` files.
+- **Playground:** `--mode playground` drops library mode and the types plugin, builds `index.html`, and uses relative asset paths (`base: './'`), so it works at `/perihelion-ds/playground/` or any other folder.
+- **Storybook:** `.storybook/main.ts` removes the types plugin (`unplugin-dts`) from the Storybook build, so the site has no type files.
+
+To check the site locally, build both and serve them together:
 
 ```bash
-pnpm install
-pnpm tokens            # the generated token CSS is gitignored
-pnpm build-storybook
+pnpm build-storybook && pnpm build-playground
+cp -R playground-dist storybook-static/playground
+npx serve storybook-static     # or any static server
 ```
 
-and serve `storybook-static/` as a static site. Any static host works.
+## The package
 
-Checked on 2026-12-22: `pnpm build-storybook` succeeds, and the built site renders when served, with no page errors.
-
-Things to tidy up when doing this:
-
-- **Stray type files:** the types plugin in `vite.config.ts` also runs during the Storybook build, so `storybook-static/` gets 37 `.d.ts` files (`index.d.ts`, `components/`, `util/`). They're harmless but don't belong on the site. Turn the plugin off when Storybook is building, for example by checking the mode or an environment variable in `vite.config.ts`.
-- **Run order:** check that `pnpm tokens` runs before the Storybook build on the host, or make `build-storybook` run it, as `build` does.
-- **CI:** consider adding `pnpm build-storybook` to CI so a broken Storybook build fails a pull request before it reaches the site.
-
-### 2. Decide about the playground
-
-The playground is useful for trying components together outside Storybook, but it may not need to be public. If it does:
-
-- It needs its own Vite build, separate from the library build. For example, a `playground` mode in `vite.config.ts` that drops `build.lib`, builds `index.html`, and writes to its own folder such as `playground-dist/`, with a `build:playground` script.
-- **Where it lives:** either the same site as Storybook, at a path like `/playground` (set Vite's `base` to match), or a separate deployment.
-
-### Open questions
-
-- Which host to use.
-- Whether the site is public or private, such as behind the host's access control.
-- Whether pull requests should get preview deployments.
+See the Releasing section of the README. `.github/workflows/release.yml` creates a GitHub Release for each new version in `package.json`, with the packed `.tgz` attached.
