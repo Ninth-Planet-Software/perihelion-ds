@@ -51,6 +51,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | Card            | A boxed piece of content, optionally a link                                         |
 | Checkbox        | A single checkbox with its label                                                    |
 | Combobox        | A text input that suggests options as you type, optionally offering to add new ones |
+| DataTable       | Rows with sortable columns, paging, and columns that hide on narrow screens         |
 | ExternalLink    | A link that opens in a new tab, with an icon and screen reader note                 |
 | Eyebrow         | A small uppercase label above a heading or value                                    |
 | Field           | A label, hint and error for any control; TextInput and the other inputs use it      |
