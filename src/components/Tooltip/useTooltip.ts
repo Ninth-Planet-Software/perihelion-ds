@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-export type TooltipSide = 'top' | 'bottom';
+/** top and bottom flip if there isn't room; end sits beside the trigger. */
+export type TooltipSide = 'top' | 'bottom' | 'end';
 
 /** Keep tooltips at least this far from the edge of the viewport, in px. */
 const viewportMargin = 8;
@@ -45,7 +46,8 @@ export function useTooltip(preferredSide: TooltipSide) {
     }
     tooltip.dataset.side = preferredSide;
     tooltip.style.setProperty('--tooltip-shift', '0px');
-    if (!isOpen) {
+    // Beside the trigger, as in a narrow sidebar, there's room by design.
+    if (!isOpen || preferredSide === 'end') {
       return;
     }
 
