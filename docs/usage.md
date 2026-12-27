@@ -11,16 +11,29 @@ How to install the design system in a React app, load its styles, and use its co
 
 ## Install
 
-The package is private, so it isn't on npm. Build it and install the packed file:
+Each release is a packed file attached to a [GitHub Release](https://github.com/Ninth-Planet-Software/perihelion-ds/releases). Install it by its URL, with the version in both places:
 
 ```bash
-# In perihelion-ds
-pnpm build
-pnpm pack            # writes perihelion-ds-<version>.tgz
+npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.0/perihelion-ds-0.1.0.tgz
+```
+
+That puts the URL in `package.json` and pins the app to that version. It's already built, so nothing builds on install, and no account or token is needed: the repository is public. pnpm and Yarn take the same URL.
+
+To upgrade, install the newer release's URL; each release's notes show it, and list the changes since the one before. npm doesn't know about newer releases, so `npm outdated` and `npm update` won't show or fetch them.
+
+### Trying out unreleased changes
+
+To test changes before a release, pack the package and install the file:
+
+```bash
+# In perihelion-ds: builds, then writes perihelion-ds-<version>.tgz
+pnpm pack
 
 # In the app
-pnpm add ../perihelion-ds/perihelion-ds-0.1.0.tgz
+npm install ../perihelion-ds/perihelion-ds-0.1.0.tgz
 ```
+
+Reinstall the release URL afterwards.
 
 ## Load the styles
 
