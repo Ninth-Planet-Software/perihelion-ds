@@ -14,7 +14,7 @@ How to install the design system in a React app, load its styles, and use its co
 Each release is a packed file attached to a [GitHub Release](https://github.com/Ninth-Planet-Software/perihelion-ds/releases). Install it by its URL, with the version in both places:
 
 ```bash
-npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.1/perihelion-ds-0.1.1.tgz
+npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.2/perihelion-ds-0.1.2.tgz
 ```
 
 That puts the URL in `package.json` and pins the app to that version. It's already built, so nothing builds on install, and no account or token is needed: the repository is public. pnpm and Yarn take the same URL.
@@ -30,7 +30,7 @@ To test changes before a release, pack the package and install the file:
 pnpm pack
 
 # In the app
-npm install ../perihelion-ds/perihelion-ds-0.1.1.tgz
+npm install ../perihelion-ds/perihelion-ds-0.1.2.tgz
 ```
 
 Reinstall the release URL afterwards.
