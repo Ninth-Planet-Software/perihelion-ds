@@ -24,6 +24,7 @@ import { Nav } from '@components/Nav/Nav';
 import { PageHeader } from '@components/PageHeader/PageHeader';
 import { Sheet } from '@components/Sheet/Sheet';
 import { StatGroup } from '@components/StatGroup/StatGroup';
+import { TextInput } from '@components/TextInput/TextInput';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
 import styles from './AllComponents.module.css';
@@ -258,6 +259,24 @@ function AllComponents() {
           Icons come from{' '}
           <ExternalLink href="https://lucide.dev">Lucide</ExternalLink>.
         </p>
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="text-input-heading"
+      >
+        <h2 id="text-input-heading">Text input</h2>
+        <div className={styles.formColumn}>
+          <TextInput label="Full name" hint="As it appears on your ID" />
+          <TextInput
+            label="Email"
+            type="email"
+            defaultValue="ada.example.com"
+            error="Enter an email address with an @"
+            required
+          />
+          <TextInput label="Username" defaultValue="ada" disabled />
+        </div>
       </section>
 
       <section
