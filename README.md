@@ -2,7 +2,28 @@
 
 A React design system: components, design tokens, and light, dark and brand themes.
 
-To use perihelion-ds in an app, see [docs/usage.md](docs/usage.md).
+Browse the components in [Storybook](https://ninth-planet-software.github.io/perihelion-ds/), or try them together in the [playground](https://ninth-planet-software.github.io/perihelion-ds/playground/).
+
+## Install
+
+perihelion-ds needs React 19. Each release is a file attached to a [GitHub Release](https://github.com/Ninth-Planet-Software/perihelion-ds/releases); install it by its URL:
+
+```bash
+npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.0/perihelion-ds-0.1.0.tgz
+```
+
+To upgrade, install the newer release's URL. pnpm and Yarn take the same URL.
+
+Then import the styles once, at the app's entry point or root layout, and use the components:
+
+```tsx
+import 'perihelion-ds/styles.css';
+import { Button } from 'perihelion-ds';
+
+<Button.Primary onClick={save}>Save</Button.Primary>;
+```
+
+[docs/usage.md](docs/usage.md) covers the rest: themes, router links and customising the tokens.
 
 ## Developing
 
@@ -17,15 +38,17 @@ pnpm tokens                                   # generates the token CSS
 pnpm storybook                                # http://localhost:6006
 ```
 
-| Command           | What it does                                                      |
-| ----------------- | ----------------------------------------------------------------- |
-| `pnpm storybook`  | Storybook, for building and viewing components                    |
-| `pnpm dev`        | A playground page (`src/App.tsx`) using the components together   |
-| `pnpm vitest run` | Runs every story as a test in Chromium, with accessibility checks |
-| `pnpm lint`       | ESLint                                                            |
-| `pnpm format`     | Formats every file with Prettier                                  |
-| `pnpm tokens`     | Generates the token CSS from `tokens/`                            |
-| `pnpm build`      | Tokens, type check and the library build in `dist/`               |
+| Command                 | What it does                                                      |
+| ----------------------- | ----------------------------------------------------------------- |
+| `pnpm storybook`        | Storybook, for building and viewing components                    |
+| `pnpm dev`              | A playground page (`src/App.tsx`) using the components together   |
+| `pnpm vitest run`       | Runs every story as a test in Chromium, with accessibility checks |
+| `pnpm lint`             | ESLint                                                            |
+| `pnpm format`           | Formats every file with Prettier                                  |
+| `pnpm tokens`           | Generates the token CSS from `tokens/`                            |
+| `pnpm build`            | Tokens, type check and the library build in `dist/`               |
+| `pnpm build-storybook`  | Storybook as a static site in `storybook-static/`                 |
+| `pnpm build-playground` | The playground as a static site in `playground-dist/`             |
 
 The pre-commit hook runs ESLint and Prettier on staged files. Pull requests run the same checks in CI, plus the build and the story tests.
 
@@ -47,6 +70,8 @@ Releases are GitHub Releases with the packed package attached; apps install that
 2. Once that's merged, open a pull request from `develop` into `main`, and merge it.
 
 Merging into `main` runs `.github/workflows/release.yml`. Seeing a version with no release yet, it builds and packs the package, and creates the release, tagged `v0.2.0`, with the file attached and notes listing the pull requests since the last release. A merge into `main` without a version bump releases nothing.
+
+The same merge runs `.github/workflows/site.yml`, which publishes Storybook and the playground to [GitHub Pages](https://ninth-planet-software.github.io/perihelion-ds/), so the site shows the code on `main`. To republish without a merge, run the Site workflow from the Actions tab.
 
 Use patch for fixes, minor for new components or props, and major for changes that break apps, such as a renamed or removed prop.
 

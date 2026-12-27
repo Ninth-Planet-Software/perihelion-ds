@@ -29,7 +29,8 @@
     "format:check": "prettier --check .",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "pnpm tokens && storybook build",
+    "build-playground": "pnpm tokens && vite build --mode playground",
     "prepack": "pnpm build",
     "prepare": "husky"
   },

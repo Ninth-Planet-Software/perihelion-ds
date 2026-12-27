@@ -36,6 +36,11 @@ jobs:
         run: pnpm lint
       - name: Build (tokens, TypeScript and Vite)
         run: pnpm build
+      # The site's two builds, so a pull request can't break the site.
+      - name: Build Storybook
+        run: pnpm build-storybook
+      - name: Build the playground
+        run: pnpm build-playground
 
   tests:
     name: Story tests and accessibility
