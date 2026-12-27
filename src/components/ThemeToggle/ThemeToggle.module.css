@@ -12,3 +12,70 @@
   --choice-option-border-color: transparent;
   --choice-option-radius: var(--radius-sm);
 }
+
+/* Until the visitor's choice is known (server rendering and hydration: see
+   ThemeToggle.tsx), nothing is checked. These rules show the option, or the
+   menu button's icon, for <html data-theme> instead, so the page looks right
+   from first paint. With no data-theme, that's System, or without System,
+   the theme the OS gives. The selected look repeats ChoiceGroup's: CSS can't
+   borrow another rule's declarations. */
+.theme-toggle-pending {
+  :root[data-theme='light'] & label:has(> input[value='light']),
+  :root[data-theme='dark'] & label:has(> input[value='dark']),
+  :root:not([data-theme]) & label:has(> input[value='system']) {
+    border-color: var(--accent-subtle-border-color);
+    background-color: var(--accent-subtle-bg-color);
+    color: var(--accent-subtle-text-color);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme])
+      &:not(:has(input[value='system']))
+      label:has(> input[value='light']) {
+      border-color: var(--accent-subtle-border-color);
+      background-color: var(--accent-subtle-bg-color);
+      color: var(--accent-subtle-text-color);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme])
+      &:not(:has(input[value='system']))
+      label:has(> input[value='dark']) {
+      border-color: var(--accent-subtle-border-color);
+      background-color: var(--accent-subtle-bg-color);
+      color: var(--accent-subtle-text-color);
+    }
+  }
+}
+
+/* The menu button's icons, all rendered; only the matching one shows. */
+.theme-icon-pending {
+  display: contents;
+
+  [data-theme-icon] {
+    display: none;
+  }
+
+  :root[data-theme='light'] & [data-theme-icon='light'],
+  :root[data-theme='dark'] & [data-theme-icon='dark'],
+  :root:not([data-theme]) & [data-theme-icon='system'] {
+    display: contents;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme])
+      &:not(:has([data-theme-icon='system']))
+      [data-theme-icon='light'] {
+      display: contents;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme])
+      &:not(:has([data-theme-icon='system']))
+      [data-theme-icon='dark'] {
+      display: contents;
+    }
+  }
+}
