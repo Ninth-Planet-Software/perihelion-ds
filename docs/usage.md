@@ -53,9 +53,29 @@ Components and their helpers come from the package root:
 import { Button, Card, Nav, PageHeader } from 'perihelion-ds';
 ```
 
-The components are client components: the package root starts with `"use client"`. In a framework with React Server Components, such as the Next.js App Router, a Server Component can render them and pass them serialisable props, but can't call the package root's functions. Use them, and pass them functions such as `onClick`, from a client component. The theme helpers have their own entry for server code; see [Themes](#light-and-dark).
+Sub-components hang off their parent, such as `Card.Title` and `Button.Link`. Each is also exported under its own name, which [Next.js](#nextjs-app-router) needs:
 
-Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.Link`, `Menu.Item`, `Menu.Link`, `Menu.RadioGroup`, `Menu.Radio`, `Menu.Group`, `Menu.Separator`, `Nav.Link`, `StatGroup.Stat`, `Modal.Title`, `Modal.Content`, `Modal.Actions`, `Card.Tag`.
+| On the parent     | Own name         |
+| ----------------- | ---------------- |
+| `Button.Primary`  | `ButtonPrimary`  |
+| `Button.Icon`     | `IconButton`     |
+| `Button.Link`     | `ButtonLink`     |
+| `Card.Icon`       | `CardIcon`       |
+| `Card.Tag`        | `CardTag`        |
+| `Card.Title`      | `CardTitle`      |
+| `Card.Content`    | `CardContent`    |
+| `Card.Status`     | `CardStatus`     |
+| `Menu.Item`       | `MenuItem`       |
+| `Menu.Link`       | `MenuLink`       |
+| `Menu.RadioGroup` | `MenuRadioGroup` |
+| `Menu.Radio`      | `MenuRadio`      |
+| `Menu.Group`      | `MenuGroup`      |
+| `Menu.Separator`  | `MenuSeparator`  |
+| `Modal.Title`     | `ModalTitle`     |
+| `Modal.Content`   | `ModalContent`   |
+| `Modal.Actions`   | `ModalActions`   |
+| `Nav.Link`        | `NavLink`        |
+| `StatGroup.Stat`  | `Stat`           |
 
 | Component       | What it's for                                                                                                   |
 | --------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -63,7 +83,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | Badge           | A short status label (`tone`), or a category label (`category`)                                                 |
 | Breadcrumbs     | The trail of pages leading to this one                                                                          |
 | Button          | Actions; `Button.Link` styles a link as a button                                                                |
-| Card            | A boxed piece of content, optionally a link                                                                     |
+| Card            | A boxed piece of content, optionally a link to a page in the app or on another site                             |
 | Checkbox        | A single checkbox with its label                                                                                |
 | Combobox        | A text input that suggests options as you type, optionally offering to add new ones                             |
 | DataTable       | Rows with sortable columns, paging, and columns that hide on narrow screens                                     |
@@ -121,7 +141,9 @@ import { themeScript } from 'perihelion-ds/theme';
 
 `suppressHydrationWarning` is needed because the script can set `data-theme` before React hydrates.
 
-To build your own control, use `useThemeChoice()`. Like `useState`, it returns the current choice and a function to change it: `const [themeChoice, chooseTheme] = useThemeChoice();`. `applyThemeChoice` and `currentThemeChoice` work without React.
+`ThemeToggle` works with server rendering. The server can't know the visitor's choice, so its HTML marks no option as chosen, and CSS shows the option for `<html data-theme>` as selected until React hydrates, so nothing flickers. It needs no `ssr: false`.
+
+To build your own control, use `useThemeChoice()`. Like `useState`, it returns the current choice and a function to change it: `const [themeChoice, chooseTheme] = useThemeChoice();`. With server rendering, `themeChoice` is `'system'` on the server and while hydrating, then the page's real choice. `applyThemeChoice` and `currentThemeChoice` work without React.
 
 `perihelion-ds/theme` exports `themeScript`, `THEME_STORAGE_KEY`, `applyThemeChoice`, `currentThemeChoice` and the `ThemeChoice` type. The package root exports them too, for client code; server code must use `perihelion-ds/theme`.
 
@@ -137,7 +159,7 @@ The accent colours come from the brand. Amber is the default; `data-brand="coral
 
 ## Router links
 
-Breadcrumbs, Nav, Menu and `Button.Link` render a plain `<a>` by default. For client-side navigation, pass the router's link component as `linkComponent`:
+Breadcrumbs, Card, Nav, Menu and `Button.Link` render a plain `<a>` by default. For client-side navigation, pass the router's link component as `linkComponent`:
 
 ```tsx
 import Link from 'next/link';
@@ -172,6 +194,55 @@ function RouterLink({ href, ...props }: LinkComponentProps) {
 ```
 
 `navCurrent(pathname, href)` marks a link as the current `'page'`, or as the `'section'` the page is in: `/blog` is the section for `/blog/my-post`. Home (`/`) only matches itself.
+
+## Link cards
+
+`url` makes a Card a link. `Card.Title` holds the link, so give a link card a title:
+
+```tsx
+<Card url="/blog/my-post" linkComponent={Link}>
+  <Card.Tag>Blog</Card.Tag>
+  <Card.Title>My post</Card.Title>
+  <Card.Content>A summary of the post.</Card.Content>
+</Card>
+```
+
+- A path such as `/blog/my-post`, a relative URL, or a URL on the same site opens in the same tab, through `linkComponent`.
+- A URL on another site, such as `https://example.com`, opens in a new tab, as a plain `<a>` with an icon and hidden text that say so. While server rendering, the page's address isn't known, so a full URL on the same site starts as a new-tab link and changes once the page loads: use a path for the app's own pages.
+
+The link's target stretches over the card, so clicking anywhere on it follows the link, and its focus ring goes round the whole card. The link itself is only the title, not the whole card: screen readers announce it by the title, not by everything in the card, and other links and buttons in the card stay clickable on their own. Text in a link card can't be selected by dragging.
+
+## Next.js App Router
+
+The components are client components: the package root starts with `"use client"`. A Server Component can render them, with props that can be sent from the server, such as strings, numbers, elements and other client components. It can't:
+
+- **Use a sub-component through its parent**, such as `Card.Title`, because it can't read a property of a client module. Import the sub-component by its own name, `CardTitle` (see [Import components](#import-components)).
+- **Pass a function**, such as `onClick` or `onChange`. Use those components from a file that starts with `"use client"`.
+- **Call a function from the package root**. The theme helpers have their own entry, `perihelion-ds/theme`, for server code (see [Light and dark](#light-and-dark)).
+
+Next.js `Link` is a client component, so a Server Component can pass it as `linkComponent`:
+
+```tsx
+// app/blog/page.tsx, a Server Component
+import Link from 'next/link';
+import { ButtonLink, Card, CardContent, CardTitle } from 'perihelion-ds';
+
+export default function BlogPage() {
+  return (
+    <>
+      <Card url="/blog/my-post" linkComponent={Link}>
+        <CardTitle>My post</CardTitle>
+        <CardContent>A summary of the post.</CardContent>
+      </Card>
+      <ButtonLink href="/blog" linkComponent={Link}>
+        All posts
+      </ButtonLink>
+    </>
+  );
+}
+```
+
+Components that need the current path, such as Nav with `navCurrent(pathname, href)`, go in a client component, because `usePathname()` is a client hook; see [Router links](#router-links).
 
 ## Customising
 
