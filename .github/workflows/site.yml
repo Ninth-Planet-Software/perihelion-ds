@@ -1,0 +1,57 @@
+name: Site
+
+# Publishes Storybook, with the playground at /playground/, to GitHub
+# Pages: https://ninth-planet-software.github.io/perihelion-ds/
+# It runs when develop is merged into main, so the site shows the code
+# that's released, and can be run by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deployment at a time; a later run waits rather than cancels.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # Git hooks are for local commits.
+  HUSKY: 0
+
+jobs:
+  build:
+    name: Build Storybook and the playground
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Both scripts generate the token CSS first.
+      - run: pnpm build-storybook
+      - run: pnpm build-playground
+      - name: Put the playground inside the site
+        run: cp -R playground-dist storybook-static/playground
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: storybook-static
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
