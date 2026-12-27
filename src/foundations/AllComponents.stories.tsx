@@ -28,6 +28,7 @@ import { Textarea } from '@components/Textarea/Textarea';
 import { TextInput } from '@components/TextInput/TextInput';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import { Tooltip } from '@components/Tooltip/Tooltip';
+import { Wizard } from '@components/Wizard/Wizard';
 import styles from './AllComponents.module.css';
 
 // Every component on one page, following the Theme and Brand toolbar menus.
@@ -110,6 +111,19 @@ function SheetDemo() {
         <Button.Primary onClick={closeSheet}>Copy link</Button.Primary>
       </Sheet>
     </>
+  );
+}
+
+function WizardExample() {
+  return (
+    <Wizard
+      steps={[
+        { label: 'Account', content: <p>Your email and password</p> },
+        { label: 'Profile', content: <p>Your name and photo</p> },
+        { label: 'Done', content: <p>All set</p> },
+      ]}
+      onComplete={() => {}}
+    />
   );
 }
 
@@ -496,6 +510,14 @@ function AllComponents() {
       >
         <h2 id="modal-heading">Modal</h2>
         <ModalDemo />
+      </section>
+
+      <section
+        className={styles.componentSection}
+        aria-labelledby="wizard-heading"
+      >
+        <h2 id="wizard-heading">Wizard</h2>
+        <WizardExample />
       </section>
     </div>
   );

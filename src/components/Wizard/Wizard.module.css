@@ -1,0 +1,98 @@
+/* Progress, the step and the buttons in a column. Page font throughout. */
+.wizard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* The steps in a row, wrapping on narrow screens. */
+.wizard-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wizard-progress-item {
+  --wizard-marker-text-color: var(--muted-text-color);
+  --wizard-marker-bg-color: transparent;
+  --wizard-marker-border-color: var(--control-border-color);
+
+  color: var(--muted-text-color);
+}
+
+.wizard-progress-current {
+  --wizard-marker-text-color: var(--on-accent-text-color);
+  --wizard-marker-bg-color: var(--accent-bg-color);
+  --wizard-marker-border-color: var(--accent-bg-color);
+
+  color: var(--body-text-color);
+}
+
+.wizard-progress-done {
+  --wizard-marker-text-color: var(--accent-text-color);
+  --wizard-marker-border-color: var(--accent-bg-color);
+
+  color: var(--body-text-color);
+}
+
+/* A marker and label in a row. Done steps are buttons that look the same,
+   at least 32px tall to meet the 24px minimum target size. */
+.wizard-progress-text,
+.wizard-progress-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-sm);
+}
+
+.wizard-progress-button {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  text-decoration-line: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--link-text-hover-color);
+  }
+}
+
+/* A numbered circle, or a tick when done. */
+.wizard-marker {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  border: var(--border-width-thin) solid var(--wizard-marker-border-color);
+  border-radius: var(--radius-full);
+  background-color: var(--wizard-marker-bg-color);
+  color: var(--wizard-marker-text-color);
+}
+
+/* Focused when the step changes; the heading-like move doesn't need a ring. */
+.wizard-panel:focus {
+  outline: none;
+}
+
+/* Back on the start edge; Cancel and Next or Finish on the end. */
+.wizard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wizard-actions-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-inline-start: auto;
+}
