@@ -72,10 +72,15 @@ export default defineConfig(({ mode }) => ({
       ? { outDir: 'playground-dist', target: 'es2022' }
       : {
           lib: {
-            entry: path.resolve(dirname, 'src/index.ts'),
+            // Two entries: the components (perihelion-ds) and the theme
+            // helpers, which server code can import (perihelion-ds/theme).
+            entry: {
+              'perihelion-ds': path.resolve(dirname, 'src/index.ts'),
+              theme: path.resolve(dirname, 'src/theme.ts'),
+            },
             // ES modules only: every current bundler and React framework reads them.
             formats: ['es'],
-            fileName: () => 'perihelion-ds.js',
+            fileName: (_format, entryName) => `${entryName}.js`,
             cssFileName: 'styles',
           },
           rollupOptions: {
@@ -86,6 +91,17 @@ export default defineConfig(({ mode }) => ({
               /^react-dom($|\/)/,
               /^lucide-react($|\/)/,
             ],
+            output: {
+              // The components use hooks and context, so in React Server
+              // Components frameworks (Next.js App Router) they must run on
+              // the client. The bundler drops module-level directives, so
+              // put the directive back on the components entry. The theme
+              // entry stays without it, so Server Components can call it.
+              banner: (chunk) =>
+                chunk.isEntry && chunk.name === 'perihelion-ds'
+                  ? "'use client';"
+                  : '',
+            },
           },
           // The package is only the library: never copy a public/ folder into it.
           copyPublicDir: false,
