@@ -1,7 +1,7 @@
 {
   "name": "perihelion-ds",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packageManager": "pnpm@11.2.2",
   "type": "module",
   "main": "./dist/perihelion-ds.js",
