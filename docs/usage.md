@@ -217,30 +217,39 @@ The link's target stretches over the card, so clicking anywhere on it follows th
 The components are client components: the package root starts with `"use client"`. A Server Component can render them, with props that can be sent from the server, such as strings, numbers, elements and other client components. It can't:
 
 - **Use a sub-component through its parent**, such as `Card.Title`, because it can't read a property of a client module. Import the sub-component by its own name, `CardTitle` (see [Import components](#import-components)).
-- **Pass a function**, such as `onClick` or `onChange`. Use those components from a file that starts with `"use client"`.
+- **Pass a function**, such as `onClick` or `onChange`. Use those components from a file that starts with `"use client"`. A component is a function too, so `linkComponent` needs the step below.
 - **Call a function from the package root**. The theme helpers have their own entry, `perihelion-ds/theme`, for server code (see [Light and dark](#light-and-dark)).
 
-Next.js `Link` is a client component, so a Server Component can pass it as `linkComponent`:
+A Server Component can't pass Next.js `Link` itself as `linkComponent`: to the server it's a function, and the build fails with "Functions cannot be passed directly to Client Components". Re-export it from a file of the app's own that starts with `"use client"`, and pass that:
+
+```tsx
+// app/AppLink.tsx
+'use client';
+
+export { default as AppLink } from 'next/link';
+```
 
 ```tsx
 // app/blog/page.tsx, a Server Component
-import Link from 'next/link';
 import { ButtonLink, Card, CardContent, CardTitle } from 'perihelion-ds';
+import { AppLink } from '../AppLink';
 
 export default function BlogPage() {
   return (
     <>
-      <Card url="/blog/my-post" linkComponent={Link}>
+      <Card url="/blog/my-post" linkComponent={AppLink}>
         <CardTitle>My post</CardTitle>
         <CardContent>A summary of the post.</CardContent>
       </Card>
-      <ButtonLink href="/blog" linkComponent={Link}>
+      <ButtonLink href="/blog" linkComponent={AppLink}>
         All posts
       </ButtonLink>
     </>
   );
 }
 ```
+
+In a client component, pass `Link` directly, as in [Router links](#router-links).
 
 Components that need the current path, such as Nav with `navCurrent(pathname, href)`, go in a client component, because `usePathname()` is a client hook; see [Router links](#router-links).
 
