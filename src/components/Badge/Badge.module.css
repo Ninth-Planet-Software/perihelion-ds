@@ -1,4 +1,4 @@
-/* Every badge has a tone class, which sets the three --badge colours. */
+/* Every badge has a tone or category class, which sets the three --badge colours. */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -47,4 +47,41 @@
   --badge-text-color: var(--info-text-color);
   --badge-bg-color: var(--info-bg-color);
   --badge-border-color: var(--info-border-color);
+}
+
+/* Category colours: no meaning, just one colour per category. */
+.badge-category-blue {
+  --badge-text-color: var(--category-blue-text-color);
+  --badge-bg-color: var(--category-blue-bg-color);
+  --badge-border-color: var(--category-blue-border-color);
+}
+
+.badge-category-green {
+  --badge-text-color: var(--category-green-text-color);
+  --badge-bg-color: var(--category-green-bg-color);
+  --badge-border-color: var(--category-green-border-color);
+}
+
+.badge-category-yellow {
+  --badge-text-color: var(--category-yellow-text-color);
+  --badge-bg-color: var(--category-yellow-bg-color);
+  --badge-border-color: var(--category-yellow-border-color);
+}
+
+.badge-category-amber {
+  --badge-text-color: var(--category-amber-text-color);
+  --badge-bg-color: var(--category-amber-bg-color);
+  --badge-border-color: var(--category-amber-border-color);
+}
+
+.badge-category-coral {
+  --badge-text-color: var(--category-coral-text-color);
+  --badge-bg-color: var(--category-coral-bg-color);
+  --badge-border-color: var(--category-coral-border-color);
+}
+
+.badge-category-indigo {
+  --badge-text-color: var(--category-indigo-text-color);
+  --badge-bg-color: var(--category-indigo-bg-color);
+  --badge-border-color: var(--category-indigo-border-color);
 }

@@ -9,7 +9,7 @@ import {
   contrastRatio,
   referenceHex,
 } from '../../foundations/tokenUtils';
-import { Badge, type BadgeTone } from './Badge';
+import { Badge, type BadgeCategory, type BadgeTone } from './Badge';
 
 const tones = [
   'neutral',
@@ -52,8 +52,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-async function expectToneColours(badge: HTMLElement, tone: BadgeTone) {
-  const tokenGroup = toneTokenGroups[tone];
+async function expectGroupColours(badge: HTMLElement, tokenGroup: string) {
   const badgeStyles = getComputedStyle(badge);
   await expect(badgeStyles.color).toBe(
     computedTokenColor(`--${tokenGroup}-text-color`)
@@ -70,7 +69,7 @@ async function expectToneColours(badge: HTMLElement, tone: BadgeTone) {
 export const Default: Story = {
   play: async ({ canvas }) => {
     const badge = canvas.getByText('Draft');
-    await expectToneColours(badge, 'neutral');
+    await expectGroupColours(badge, toneTokenGroups.neutral);
     // At least 16px text, like the rest of the page.
     await expect(
       parseFloat(getComputedStyle(badge).fontSize)
@@ -88,7 +87,7 @@ export const Tones: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
       {tones.map((tone) => (
-        <Badge key={tone} {...args} tone={tone}>
+        <Badge key={tone} icon={args.icon} tone={tone}>
           {toneExamples[tone]}
         </Badge>
       ))}
@@ -96,7 +95,10 @@ export const Tones: Story = {
   ),
   play: async ({ canvas }) => {
     for (const tone of tones) {
-      await expectToneColours(canvas.getByText(toneExamples[tone]), tone);
+      await expectGroupColours(
+        canvas.getByText(toneExamples[tone]),
+        toneTokenGroups[tone]
+      );
     }
 
     // Text passes WCAG AA on its badge background, for every tone, brand and theme.
@@ -142,5 +144,48 @@ export const InStretchingParent: Story = {
   play: async ({ canvas }) => {
     const badge = canvas.getByText('Draft');
     await expect(badge.getBoundingClientRect().width).toBeLessThan(160);
+  },
+};
+
+const categoryExamples: Record<BadgeCategory, string> = {
+  blue: 'Design',
+  green: 'Code',
+  yellow: 'Notes',
+  amber: 'Talks',
+  coral: 'Travel',
+  indigo: 'Music',
+};
+const categories = Object.keys(categoryExamples) as BadgeCategory[];
+
+/** Category colours tell categories apart, e.g. post topics. They carry no meaning, so the words do the work. */
+export const Categories: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
+      {categories.map((category) => (
+        <Badge key={category} icon={args.icon} category={category}>
+          {categoryExamples[category]}
+        </Badge>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const category of categories) {
+      await expectGroupColours(
+        canvas.getByText(categoryExamples[category]),
+        `category-${category}`
+      );
+    }
+
+    // Text passes WCAG AA on its badge background, in both themes.
+    for (const tokens of themeTokens) {
+      for (const category of categories) {
+        const group = tokens[`category-${category}`];
+        const ratio = contrastRatio(
+          referenceHex(group['text-color'].$value, brandThemes[0].hue),
+          referenceHex(group['bg-color'].$value, brandThemes[0].hue)
+        );
+        await expect(ratio, `${category} badge`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   },
 };

@@ -96,7 +96,9 @@ Every status uses the same steps of its hue:
 | `--{status}-bg-color`     | 50    | 950  |
 | `--{status}-border-color` | 700   | 400  |
 
-Text passes 4.5:1 on its status background, the surface and the page, and borders pass 3:1 on the surface, in both themes. The lowest is warning text on the light page, at 6.34:1. Yellow's 600 step only reaches 2.94:1 as a border on white, which is why light mode uses 700 for borders. The **Foundations/Status Colours** page shows every value and checks the contrast in its test.
+Text passes 4.5:1 on its status background, the surface and the page, and borders pass 3:1 on the surface, in both themes. The lowest is warning text on the light page, at 6.34:1. Yellow's 600 step only reaches 2.94:1 as a border on white, which is why light mode uses 700 for borders. The **Foundations/Status and Category Colours** page shows every value and checks the contrast in its test.
+
+Category colours (`--category-{hue}-text-color`, `-bg-color` and `-border-color`) use the same steps, for six hues: blue, green, yellow, amber, coral and indigo. They carry no meaning; Badge's `category` prop uses them to tell categories apart. They pass the same contrast checks, on the same page.
 
 ### Subtle neutral and accent
 
