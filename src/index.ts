@@ -7,9 +7,10 @@
 // light/dark/brand themes. Built into the package's styles.css.
 import './global.css';
 
-// Components. Sub-components are on their parent (Card.Title) and also
-// exported under their own names (CardTitle): a React Server Component can
-// use an export of a "use client" module, but not a property of one.
+// Components. Sub-components are on their parent (Card.Title). Those a
+// React Server Component can render, with no function props, are also
+// exported under their own names (CardTitle): a Server Component can use an
+// export of a "use client" module, but not a property of one.
 export {
   Avatar,
   type AvatarColour,
@@ -24,12 +25,7 @@ export {
   Breadcrumbs,
   type BreadcrumbItem,
 } from '@components/Breadcrumbs/Breadcrumbs';
-export {
-  Button,
-  ButtonLink,
-  ButtonPrimary,
-  IconButton,
-} from '@components/Button/Button';
+export { Button, ButtonLink } from '@components/Button/Button';
 export { Card } from '@components/Card/Card';
 export { CardContent } from '@components/Card/CardContent';
 export { CardIcon } from '@components/Card/CardIcon';
@@ -60,20 +56,8 @@ export {
 } from '@components/FilterChips/FilterChips';
 export { Icon, type IconSize } from '@components/Icon/Icon';
 export { Menu } from '@components/Menu/Menu';
-export {
-  MenuGroup,
-  MenuItem,
-  MenuLink,
-  MenuRadio,
-  MenuRadioGroup,
-  MenuSeparator,
-} from '@components/Menu/MenuItems';
-export {
-  default as Modal,
-  ModalActions,
-  ModalContent,
-  ModalTitle,
-} from '@components/Modal/Modal';
+export { MenuGroup, MenuLink, MenuSeparator } from '@components/Menu/MenuItems';
+export { default as Modal } from '@components/Modal/Modal';
 export { Nav, type NavOrientation } from '@components/Nav/Nav';
 export { NavLink } from '@components/Nav/NavLink';
 export {

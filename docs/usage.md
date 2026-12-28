@@ -53,29 +53,23 @@ Components and their helpers come from the package root:
 import { Button, Card, Nav, PageHeader } from 'perihelion-ds';
 ```
 
-Sub-components hang off their parent, such as `Card.Title` and `Button.Link`. Each is also exported under its own name, which [Next.js](#nextjs-app-router) needs:
+Sub-components hang off their parent, such as `Card.Title` and `Button.Link`. Those a [Next.js Server Component](#nextjs-app-router) can render are also exported under their own names, which it needs:
 
-| On the parent     | Own name         |
-| ----------------- | ---------------- |
-| `Button.Primary`  | `ButtonPrimary`  |
-| `Button.Icon`     | `IconButton`     |
-| `Button.Link`     | `ButtonLink`     |
-| `Card.Icon`       | `CardIcon`       |
-| `Card.Tag`        | `CardTag`        |
-| `Card.Title`      | `CardTitle`      |
-| `Card.Content`    | `CardContent`    |
-| `Card.Status`     | `CardStatus`     |
-| `Menu.Item`       | `MenuItem`       |
-| `Menu.Link`       | `MenuLink`       |
-| `Menu.RadioGroup` | `MenuRadioGroup` |
-| `Menu.Radio`      | `MenuRadio`      |
-| `Menu.Group`      | `MenuGroup`      |
-| `Menu.Separator`  | `MenuSeparator`  |
-| `Modal.Title`     | `ModalTitle`     |
-| `Modal.Content`   | `ModalContent`   |
-| `Modal.Actions`   | `ModalActions`   |
-| `Nav.Link`        | `NavLink`        |
-| `StatGroup.Stat`  | `Stat`           |
+| On the parent    | Own name        |
+| ---------------- | --------------- |
+| `Button.Link`    | `ButtonLink`    |
+| `Card.Icon`      | `CardIcon`      |
+| `Card.Tag`       | `CardTag`       |
+| `Card.Title`     | `CardTitle`     |
+| `Card.Content`   | `CardContent`   |
+| `Card.Status`    | `CardStatus`    |
+| `Menu.Link`      | `MenuLink`      |
+| `Menu.Group`     | `MenuGroup`     |
+| `Menu.Separator` | `MenuSeparator` |
+| `Nav.Link`       | `NavLink`       |
+| `StatGroup.Stat` | `Stat`          |
+
+The others, `Button.Primary`, `Button.Icon`, `Menu.Item`, `Menu.RadioGroup`, `Menu.Radio`, `Modal.Title`, `Modal.Content` and `Modal.Actions`, need a function such as `onClick`, or go inside a component that does, so they only work in client components, where the dot syntax works.
 
 | Component       | What it's for                                                                                                   |
 | --------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -224,7 +218,7 @@ The components are client components: the package root starts with `"use client"
 
   Other Next.js versions may say "You cannot dot into a client module from a server component" instead. Either way, switch to the named export.
 
-- **Pass a function**, such as `onClick` or `onChange`. Use those components from a file that starts with `"use client"`. A component is a function too, so `linkComponent` needs the step below.
+- **Pass a function**, such as `onClick` or `onChange`. Use those components from a file that starts with `"use client"`. A component is a function too, so `linkComponent` and `icon` need the step below.
 - **Call a function from the package root**. The theme helpers have their own entry, `perihelion-ds/theme`, for server code (see [Light and dark](#light-and-dark)).
 
 A Server Component can't pass Next.js `Link` itself as `linkComponent`: to the server it's a function, and the build fails with "Functions cannot be passed directly to Client Components". Re-export it from a file of the app's own that starts with `"use client"`, and pass that:
@@ -257,6 +251,17 @@ export default function BlogPage() {
 ```
 
 In a client component, pass `Link` directly, as in [Router links](#router-links).
+
+Icon props, such as `icon` on `NavLink`, `MenuLink` and `Icon`, take a Lucide icon component, so they have the same problem. Re-export the icons a Server Component passes from a `"use client"` file too:
+
+```tsx
+// app/icons.ts
+'use client';
+
+export { House, Newspaper } from 'lucide-react';
+```
+
+Then `import { House } from './icons'` and pass `icon={House}`. Rendering an icon as an element, such as `<CardIcon><House /></CardIcon>`, needs no re-export.
 
 Components that need the current path, such as Nav with `navCurrent(pathname, href)`, go in a client component, because `usePathname()` is a client hook; see [Router links](#router-links).
 
