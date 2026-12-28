@@ -14,7 +14,7 @@ How to install the design system in a React app, load its styles, and use its co
 Each release is a packed file attached to a [GitHub Release](https://github.com/Ninth-Planet-Software/perihelion-ds/releases). Install it by its URL, with the version in both places:
 
 ```bash
-npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.1/perihelion-ds-0.1.1.tgz
+npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.2/perihelion-ds-0.1.2.tgz
 ```
 
 That puts the URL in `package.json` and pins the app to that version. It's already built, so nothing builds on install, and no account or token is needed: the repository is public. pnpm and Yarn take the same URL.
@@ -30,7 +30,7 @@ To test changes before a release, pack the package and install the file:
 pnpm pack
 
 # In the app
-npm install ../perihelion-ds/perihelion-ds-0.1.1.tgz
+npm install ../perihelion-ds/perihelion-ds-0.1.2.tgz
 ```
 
 Reinstall the release URL afterwards.
@@ -53,9 +53,23 @@ Components and their helpers come from the package root:
 import { Button, Card, Nav, PageHeader } from 'perihelion-ds';
 ```
 
-The components are client components: the package root starts with `"use client"`. In a framework with React Server Components, such as the Next.js App Router, a Server Component can render them and pass them serialisable props, but can't call the package root's functions. Use them, and pass them functions such as `onClick`, from a client component. The theme helpers have their own entry for server code; see [Themes](#light-and-dark).
+Sub-components hang off their parent, such as `Card.Title` and `Button.Link`. Those a [Next.js Server Component](#nextjs-app-router) can render are also exported under their own names, which it needs:
 
-Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.Link`, `Menu.Item`, `Menu.Link`, `Menu.RadioGroup`, `Menu.Radio`, `Menu.Group`, `Menu.Separator`, `Nav.Link`, `StatGroup.Stat`, `Modal.Title`, `Modal.Content`, `Modal.Actions`, `Card.Tag`.
+| On the parent    | Own name        |
+| ---------------- | --------------- |
+| `Button.Link`    | `ButtonLink`    |
+| `Card.Icon`      | `CardIcon`      |
+| `Card.Tag`       | `CardTag`       |
+| `Card.Title`     | `CardTitle`     |
+| `Card.Content`   | `CardContent`   |
+| `Card.Status`    | `CardStatus`    |
+| `Menu.Link`      | `MenuLink`      |
+| `Menu.Group`     | `MenuGroup`     |
+| `Menu.Separator` | `MenuSeparator` |
+| `Nav.Link`       | `NavLink`       |
+| `StatGroup.Stat` | `Stat`          |
+
+The others, `Button.Primary`, `Button.Icon`, `Menu.Item`, `Menu.RadioGroup`, `Menu.Radio`, `Modal.Title`, `Modal.Content` and `Modal.Actions`, need a function such as `onClick`, or go inside a component that does, so they only work in client components, where the dot syntax works.
 
 | Component       | What it's for                                                                                                   |
 | --------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -63,7 +77,7 @@ Sub-components hang off their parent: `Button.Primary`, `Button.Icon`, `Button.L
 | Badge           | A short status label (`tone`), or a category label (`category`)                                                 |
 | Breadcrumbs     | The trail of pages leading to this one                                                                          |
 | Button          | Actions; `Button.Link` styles a link as a button                                                                |
-| Card            | A boxed piece of content, optionally a link                                                                     |
+| Card            | A boxed piece of content, optionally a link to a page in the app or on another site                             |
 | Checkbox        | A single checkbox with its label                                                                                |
 | Combobox        | A text input that suggests options as you type, optionally offering to add new ones                             |
 | DataTable       | Rows with sortable columns, paging, and columns that hide on narrow screens                                     |
@@ -121,7 +135,9 @@ import { themeScript } from 'perihelion-ds/theme';
 
 `suppressHydrationWarning` is needed because the script can set `data-theme` before React hydrates.
 
-To build your own control, use `useThemeChoice()`. Like `useState`, it returns the current choice and a function to change it: `const [themeChoice, chooseTheme] = useThemeChoice();`. `applyThemeChoice` and `currentThemeChoice` work without React.
+`ThemeToggle` works with server rendering. The server can't know the visitor's choice, so its HTML marks no option as chosen, and CSS shows the option for `<html data-theme>` as selected until React hydrates, so nothing flickers. It needs no `ssr: false`.
+
+To build your own control, use `useThemeChoice()`. Like `useState`, it returns the current choice and a function to change it: `const [themeChoice, chooseTheme] = useThemeChoice();`. With server rendering, `themeChoice` is `'system'` on the server and while hydrating, then the page's real choice. `applyThemeChoice` and `currentThemeChoice` work without React.
 
 `perihelion-ds/theme` exports `themeScript`, `THEME_STORAGE_KEY`, `applyThemeChoice`, `currentThemeChoice` and the `ThemeChoice` type. The package root exports them too, for client code; server code must use `perihelion-ds/theme`.
 
@@ -137,7 +153,7 @@ The accent colours come from the brand. Amber is the default; `data-brand="coral
 
 ## Router links
 
-Breadcrumbs, Nav, Menu and `Button.Link` render a plain `<a>` by default. For client-side navigation, pass the router's link component as `linkComponent`:
+Breadcrumbs, Card, Nav, Menu and `Button.Link` render a plain `<a>` by default. For client-side navigation, pass the router's link component as `linkComponent`:
 
 ```tsx
 import Link from 'next/link';
@@ -172,6 +188,82 @@ function RouterLink({ href, ...props }: LinkComponentProps) {
 ```
 
 `navCurrent(pathname, href)` marks a link as the current `'page'`, or as the `'section'` the page is in: `/blog` is the section for `/blog/my-post`. Home (`/`) only matches itself.
+
+## Link cards
+
+`url` makes a Card a link. `Card.Title` holds the link, so give a link card a title:
+
+```tsx
+<Card url="/blog/my-post" linkComponent={Link}>
+  <Card.Tag>Blog</Card.Tag>
+  <Card.Title>My post</Card.Title>
+  <Card.Content>A summary of the post.</Card.Content>
+</Card>
+```
+
+- A path such as `/blog/my-post`, a relative URL, or a URL on the same site opens in the same tab, through `linkComponent`.
+- A URL on another site, such as `https://example.com`, opens in a new tab, as a plain `<a>` with an icon and hidden text that say so. While server rendering, the page's address isn't known, so a full URL on the same site starts as a new-tab link and changes once the page loads: use a path for the app's own pages.
+
+The link's target stretches over the card, so clicking anywhere on it follows the link, and its focus ring goes round the whole card. The link itself is only the title, not the whole card: screen readers announce it by the title, not by everything in the card, and other links and buttons in the card stay clickable on their own. Text in a link card can't be selected by dragging.
+
+## Next.js App Router
+
+The components are client components: the package root starts with `"use client"`. A Server Component can render them, with props that can be sent from the server, such as strings, numbers, elements and other client components. It can't:
+
+- **Use a sub-component through its parent**, such as `Card.Title`, because it can't read a property of a client module. Import the sub-component by its own name, `CardTitle` (see [Import components](#import-components)). In Next.js 16, `Card.Title` comes out as `undefined`, and `next build` (or the page, in `next dev`) fails with an error that doesn't point at the cause:
+
+  ```text
+  Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+  ```
+
+  Other Next.js versions may say "You cannot dot into a client module from a server component" instead. Either way, switch to the named export.
+
+- **Pass a function**, such as `onClick` or `onChange`. Use those components from a file that starts with `"use client"`. A component is a function too, so `linkComponent` and `icon` need the step below.
+- **Call a function from the package root**. The theme helpers have their own entry, `perihelion-ds/theme`, for server code (see [Light and dark](#light-and-dark)).
+
+A Server Component can't pass Next.js `Link` itself as `linkComponent`: to the server it's a function, and the build fails with "Functions cannot be passed directly to Client Components". Re-export it from a file of the app's own that starts with `"use client"`, and pass that:
+
+```tsx
+// app/AppLink.tsx
+'use client';
+
+export { default as AppLink } from 'next/link';
+```
+
+```tsx
+// app/blog/page.tsx, a Server Component
+import { ButtonLink, Card, CardContent, CardTitle } from 'perihelion-ds';
+import { AppLink } from '../AppLink';
+
+export default function BlogPage() {
+  return (
+    <>
+      <Card url="/blog/my-post" linkComponent={AppLink}>
+        <CardTitle>My post</CardTitle>
+        <CardContent>A summary of the post.</CardContent>
+      </Card>
+      <ButtonLink href="/blog" linkComponent={AppLink}>
+        All posts
+      </ButtonLink>
+    </>
+  );
+}
+```
+
+In a client component, pass `Link` directly, as in [Router links](#router-links).
+
+Icon props, such as `icon` on `NavLink`, `MenuLink` and `Icon`, take a Lucide icon component, so they have the same problem. Re-export the icons a Server Component passes from a `"use client"` file too:
+
+```tsx
+// app/icons.ts
+'use client';
+
+export { House, Newspaper } from 'lucide-react';
+```
+
+Then `import { House } from './icons'` and pass `icon={House}`. Rendering an icon as an element, such as `<CardIcon><House /></CardIcon>`, needs no re-export.
+
+Components that need the current path, such as Nav with `navCurrent(pathname, href)`, go in a client component, because `usePathname()` is a client hook; see [Router links](#router-links).
 
 ## Customising
 

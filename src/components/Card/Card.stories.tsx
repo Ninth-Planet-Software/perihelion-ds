@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { computedTokenColor } from '@util/computedTokenColor';
+import type { LinkComponentProps } from '@util/linkComponent';
 import { Card } from './Card';
 
 const meta = {
@@ -245,38 +246,152 @@ export const WithStatusTone: Story = {
   },
 };
 
+/** Accent line along the top, on keyboard focus (same rule as :hover;
+ * simulated pointer events can't trigger CSS :hover). */
+async function expectAccentLineOnFocus(link: HTMLElement) {
+  const card = link.closest('h3')!.parentElement!;
+  const accentLineOpacity = () => getComputedStyle(card, '::before').opacity;
+  await expect(accentLineOpacity()).toBe('0');
+  await userEvent.tab();
+  await expect(link).toHaveFocus();
+  await waitFor(() => expect(accentLineOpacity()).toBe('1'));
+  // The focus ring goes round the whole card.
+  await expect(getComputedStyle(card).outlineStyle).toBe('solid');
+  await userEvent.tab();
+  await waitFor(() => expect(accentLineOpacity()).toBe('0'));
+}
+
+/**
+ * A path, or a URL on this site: a link in the same tab. Card.Title holds the
+ * link, so screen readers announce just the title, and the link stretches
+ * over the card, so clicking anywhere on it follows the link.
+ */
 export const AsLink: Story = {
   args: {
-    url: 'https://example.com',
+    url: '/blog/my-post',
     children: (
       <>
         <Card.Title>Linked Card</Card.Title>
-        <Card.Content>This card renders as an anchor tag.</Card.Content>
+        <Card.Content>
+          Clicking anywhere on the card opens the post.
+        </Card.Content>
       </>
     ),
   },
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link');
-    await expect(link).toBeVisible();
+    await expect(link).toHaveAccessibleName('Linked Card');
+    await expect(link).toHaveAttribute('href', '/blog/my-post');
+    await expect(link).not.toHaveAttribute('target');
+    await expect(link.querySelector('svg')).toBeNull();
+    // No browser link styling: no underline, the title's accent colour.
+    await expect(getComputedStyle(link).textDecorationLine).toBe('none');
+    await expect(getComputedStyle(link).color).toBe(
+      computedTokenColor('--accent-text-color')
+    );
+
+    // The link's target covers the card: the content is inside it.
+    const card = link.closest('h3')!.parentElement!;
+    const cardRect = card.getBoundingClientRect();
+    const target = link.getBoundingClientRect();
+    const stretched = getComputedStyle(link, '::after');
+    await expect(stretched.position).toBe('absolute');
+    await expect(
+      document.elementFromPoint(
+        cardRect.left + cardRect.width / 2,
+        cardRect.bottom - 4
+      )
+    ).toBe(link);
+    await expect(target.height).toBeLessThan(cardRect.height);
+
+    await expectAccentLineOnFocus(link);
+  },
+};
+
+/** An absolute URL on this site is a same-tab link too. */
+export const AsLinkOnThisSite: Story = {
+  args: { url: '/', children: <Card.Title>This site</Card.Title> },
+  render: (args) => <Card {...args} url={`${window.location.origin}/about`} />,
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'This site' });
+    await expect(link).not.toHaveAttribute('target');
+  },
+};
+
+/** Another site: a new tab, with an icon and hidden text that say so. */
+export const AsExternalLink: Story = {
+  args: {
+    url: 'https://example.com',
+    children: (
+      <>
+        <Card.Title>External Card</Card.Title>
+        <Card.Content>Opens example.com in a new tab.</Card.Content>
+      </>
+    ),
+  },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link');
     await expect(link).toHaveAttribute('href', 'https://example.com');
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    await expect(link).toHaveAccessibleName(/opens in a new tab/i);
-    // No browser link styling: no underline, text colour matches the page.
-    await expect(getComputedStyle(link).textDecorationLine).toBe('none');
-    await expect(getComputedStyle(link).color).toBe(
-      getComputedStyle(document.body).color
+    await expect(link).toHaveAccessibleName(
+      'External Card (opens in a new tab)'
     );
+    await expect(link.querySelector('svg')).toBeVisible();
+    await expectAccentLineOnFocus(link);
+  },
+};
 
-    // Accent line along the top appears on keyboard focus (same rule as
-    // :hover; simulated pointer events can't trigger CSS :hover).
-    const accentLineOpacity = () => getComputedStyle(link, '::before').opacity;
-    await expect(accentLineOpacity()).toBe('0');
+function RouterLink({ href, ...props }: LinkComponentProps) {
+  return <a href={`#route:${href}`} data-router-link="" {...props} />;
+}
+
+/**
+ * linkComponent renders internal links, so a router such as Next.js Link
+ * can navigate without reloading. Links to other sites stay plain <a>s.
+ */
+export const WithLinkComponent: Story = {
+  args: {
+    url: '/blog/my-post',
+    linkComponent: RouterLink,
+    children: <Card.Title>Routed Card</Card.Title>,
+  },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Routed Card' });
+    await expect(link).toHaveAttribute('data-router-link');
+    await expect(link).toHaveAttribute('href', '#route:/blog/my-post');
+  },
+};
+
+/** Links and buttons inside a link card stay clickable on their own. */
+export const WithLinkInside: Story = {
+  args: {
+    url: '/blog/my-post',
+    children: (
+      <>
+        <Card.Title>Card with a link inside</Card.Title>
+        <Card.Content>
+          By <a href="#author">the author</a>.
+        </Card.Content>
+      </>
+    ),
+  },
+  play: async ({ canvas }) => {
+    const inner = canvas.getByRole('link', { name: 'the author' });
+    const innerRect = inner.getBoundingClientRect();
+    await expect(
+      document.elementFromPoint(
+        innerRect.left + innerRect.width / 2,
+        innerRect.top + innerRect.height / 2
+      )
+    ).toBe(inner);
+    // Each is its own tab stop, the card's link first.
     await userEvent.tab();
-    await expect(link).toHaveFocus();
-    await waitFor(() => expect(accentLineOpacity()).toBe('1'));
+    await expect(
+      canvas.getByRole('link', { name: 'Card with a link inside' })
+    ).toHaveFocus();
     await userEvent.tab();
-    await waitFor(() => expect(accentLineOpacity()).toBe('0'));
+    await expect(inner).toHaveFocus();
   },
 };
 
