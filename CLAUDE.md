@@ -53,7 +53,7 @@ This is a React 19 component library / design system in early scaffold stage usi
 
 **Pre-commit hook:** Husky runs lint-staged on every commit (`.husky/pre-commit`). Staged `.ts`, `.tsx` and `.js` files get `eslint --fix` then `prettier --write`; staged CSS, JSON, Markdown, YAML and HTML get `prettier --write`. Fixes are re-staged; an ESLint error stops the commit. `pnpm install` sets the hook up (the `prepare` script).
 
-**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `develop` and `main`. One job runs `pnpm format:check`, `pnpm lint`, `pnpm build`, `pnpm check-package`, `pnpm build-storybook` and `pnpm build-playground`; the other installs Chromium and runs `pnpm vitest run`. The pnpm version comes from `packageManager` in `package.json`.
+**CI:** `.github/workflows/ci.yml` runs on every pull request and on pushes to `develop` and `main`. One job runs `pnpm format:check`, `pnpm lint`, `pnpm build`, `pnpm check-package`, `pnpm build-storybook` and `pnpm build-playground`; the other installs Chromium (cached by Playwright version) and runs `pnpm vitest run`. Each job stops after 10 minutes, and the Chromium install after 5; a normal run takes about a minute. The pnpm version comes from `packageManager` in `package.json`.
 
 **Releases:** `.github/workflows/release.yml` runs on every push to `main`, which only happens when `develop` is merged in. If `package.json` has a version with no GitHub Release yet, it runs `pnpm pack` (its `prepack` script builds) and creates the release, tagged `v<version>`, with the `.tgz` attached; otherwise it does nothing. Apps install that file by URL; nothing is published to npm, and `private: true` keeps it that way.
 
