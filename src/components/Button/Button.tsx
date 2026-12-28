@@ -176,4 +176,4 @@ Button.Primary = Primary;
 Button.Icon = IconButton;
 Button.Link = ButtonLink;
 
-export { Button };
+export { Button, ButtonLink };

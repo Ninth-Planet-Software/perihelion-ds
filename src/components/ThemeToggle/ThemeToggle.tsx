@@ -1,4 +1,5 @@
 import { Monitor, Moon, Sun } from 'lucide-react';
+import clsx from 'clsx';
 import styles from './ThemeToggle.module.css';
 import {
   ChoiceGroup,
@@ -12,7 +13,7 @@ import {
   type ThemeChoice,
 } from '@util/theme';
 import { useMediaQuery } from '@util/useMediaQuery';
-import { useThemeChoice } from './useThemeChoice';
+import { usePageThemeChoice } from './useThemeChoice';
 
 interface ThemeToggleProps {
   /** Names the group for screen readers. */
@@ -42,6 +43,12 @@ const themeLabels: Record<ThemeChoice, string> = {
  * Light, dark, or follow the OS. As buttons, a radio group, so arrow keys
  * move between the options and screen readers announce which one is
  * selected; as a menu, a menu button with a radio group inside.
+ *
+ * Server rendering can't know the visitor's choice, so the server's HTML,
+ * and the first browser render that hydrates it, mark nothing as chosen.
+ * Until React renders again with the real choice, CSS shows the option that
+ * matches <html data-theme> (which themeScript sets before paint) as
+ * selected, so nothing flickers.
  */
 function ThemeToggle({
   label = 'Theme',
@@ -49,13 +56,14 @@ function ThemeToggle({
   includeSystem = true,
   display = 'buttons',
 }: ThemeToggleProps) {
-  const [themeChoice, chooseTheme] = useThemeChoice(storageKey);
+  const [themeChoice, chooseTheme] = usePageThemeChoice(storageKey);
   const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
   const choices: ThemeChoice[] = includeSystem
     ? ['light', 'dark', 'system']
     : ['light', 'dark'];
   // Without System, show the theme the OS gives when nothing is saved.
-  const shownChoice: ThemeChoice =
+  // Null until the choice is known: see above.
+  const shownChoice: ThemeChoice | null =
     themeChoice === 'system' && !includeSystem
       ? prefersDark
         ? 'dark'
@@ -69,12 +77,25 @@ function ThemeToggle({
   if (display === 'menu') {
     return (
       <Menu
-        trigger={<Icon icon={themeIcons[shownChoice]} />}
-        label={`${label}: ${themeLabels[shownChoice]}`}
+        trigger={
+          shownChoice ? (
+            <Icon icon={themeIcons[shownChoice]} />
+          ) : (
+            // Every icon; CSS shows the one for the page's theme.
+            <span className={styles.themeIconPending}>
+              {choices.map((choice) => (
+                <span key={choice} data-theme-icon={choice}>
+                  <Icon icon={themeIcons[choice]} />
+                </span>
+              ))}
+            </span>
+          )
+        }
+        label={shownChoice ? `${label}: ${themeLabels[shownChoice]}` : label}
       >
         <Menu.RadioGroup
           label={label}
-          value={shownChoice}
+          value={shownChoice ?? ''}
           onChange={handleChoice}
         >
           {choices.map((choice) => (
@@ -98,10 +119,12 @@ function ThemeToggle({
       label={label}
       type="radio"
       options={options}
-      selected={[shownChoice]}
+      selected={shownChoice ? [shownChoice] : []}
       onToggle={handleChoice}
       labelHidden
-      className={styles.themeToggle}
+      className={clsx(styles.themeToggle, {
+        [styles.themeTogglePending]: !shownChoice,
+      })}
     />
   );
 }
