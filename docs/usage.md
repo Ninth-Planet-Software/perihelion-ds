@@ -216,7 +216,14 @@ The link's target stretches over the card, so clicking anywhere on it follows th
 
 The components are client components: the package root starts with `"use client"`. A Server Component can render them, with props that can be sent from the server, such as strings, numbers, elements and other client components. It can't:
 
-- **Use a sub-component through its parent**, such as `Card.Title`, because it can't read a property of a client module. Import the sub-component by its own name, `CardTitle` (see [Import components](#import-components)).
+- **Use a sub-component through its parent**, such as `Card.Title`, because it can't read a property of a client module. Import the sub-component by its own name, `CardTitle` (see [Import components](#import-components)). In Next.js 16, `Card.Title` comes out as `undefined`, and `next build` (or the page, in `next dev`) fails with an error that doesn't point at the cause:
+
+  ```text
+  Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+  ```
+
+  Other Next.js versions may say "You cannot dot into a client module from a server component" instead. Either way, switch to the named export.
+
 - **Pass a function**, such as `onClick` or `onChange`. Use those components from a file that starts with `"use client"`. A component is a function too, so `linkComponent` needs the step below.
 - **Call a function from the package root**. The theme helpers have their own entry, `perihelion-ds/theme`, for server code (see [Light and dark](#light-and-dark)).
 
