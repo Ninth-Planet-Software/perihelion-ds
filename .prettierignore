@@ -4,4 +4,4 @@
 pnpm-lock.yaml
 
 # Local Claude Code settings, not part of the project.
-.claude/
+.claude/settings.local.json
