@@ -58,7 +58,7 @@ export { Icon, type IconSize } from '@components/Icon/Icon';
 export { Menu } from '@components/Menu/Menu';
 export { MenuGroup, MenuLink, MenuSeparator } from '@components/Menu/MenuItems';
 export { default as Modal } from '@components/Modal/Modal';
-export { Nav, type NavOrientation } from '@components/Nav/Nav';
+export { Nav, type NavOrientation, type NavVariant } from '@components/Nav/Nav';
 export { NavLink } from '@components/Nav/NavLink';
 export {
   PageHeader,

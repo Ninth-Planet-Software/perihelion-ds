@@ -32,6 +32,20 @@
     --button-border-color: transparent;
   }
 
+  /* Plain text until hovered. Same size as other buttons, so it lines up with
+     them and is as easy to tap. */
+  &.tertiary {
+    --button-hover-background-color: transparent;
+    --button-active-background-color: transparent;
+    --button-border-color: transparent;
+    text-decoration-thickness: var(--border-width-thin);
+    text-underline-offset: var(--space-1);
+
+    &:hover:not(:disabled) {
+      text-decoration-line: underline;
+    }
+  }
+
   /* Icon-only: square, the same width as the minimum height. */
   &.icon-button {
     display: inline-flex;
@@ -61,5 +75,11 @@
     --button-background-color: var(--disabled-bg-color);
     --button-border-color: var(--disabled-border-color);
     cursor: not-allowed;
+  }
+
+  /* Only the text greys out: there's no box to fill. */
+  &.tertiary:disabled {
+    --button-background-color: transparent;
+    --button-border-color: transparent;
   }
 }
