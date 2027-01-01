@@ -93,6 +93,9 @@ const jsTransforms = [
   'fontSize/fluid',
 ];
 
+// :where() keeps the OS dark selector as specific as plain :root, so an app's
+// later :root override beats it. The dark roles still beat the light ones
+// because global.css imports tokens-dark.css after tokens.css.
 StyleDictionary.registerFormat({
   name: 'css/dark-theme',
   format: async ({ dictionary, file }) => {
@@ -113,7 +116,7 @@ ${variables}
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:where(:not([data-theme='light'])) {
 ${indent(variables)}
   }
 }

@@ -335,11 +335,13 @@ The `clamp()` includes a rem term, so it still scales with the user's browser fo
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:where(:not([data-theme='light'])) {
     /* dark roles */
   }
 }
 ```
+
+`:where()` adds no specificity, so both selectors are as specific as `:root`. The dark roles win because `global.css` imports them after `tokens.css`, and an app's own `:root` rule, loaded later still, beats both. One rule with `light-dark()` can then override a colour role in every theme.
 
 So the OS setting decides by default, and `data-theme="light"` or `"dark"` on `<html>` forces one. Storybook has a **Theme** toolbar menu (System / Light / Dark) that sets this attribute.
 
