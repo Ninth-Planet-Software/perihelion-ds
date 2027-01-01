@@ -240,6 +240,9 @@ function AllComponents() {
           <Variant caption="Primary">
             <Button.Primary onClick={() => {}}>Primary</Button.Primary>
           </Variant>
+          <Variant caption="Tertiary">
+            <Button.Tertiary onClick={() => {}}>Tertiary</Button.Tertiary>
+          </Variant>
           <Variant caption="Disabled">
             <Button onClick={() => {}} disabled>
               Disabled
@@ -332,6 +335,13 @@ function AllComponents() {
       >
         <h2 id="nav-heading">Nav</h2>
         <Nav label="Nav example">
+          <Nav.Link href="#" current="page">
+            Home
+          </Nav.Link>
+          <Nav.Link href="#">Blog</Nav.Link>
+          <Nav.Link href="#">Projects</Nav.Link>
+        </Nav>
+        <Nav label="Underlined nav example" variant="underline">
           <Nav.Link href="#" current="page">
             Home
           </Nav.Link>

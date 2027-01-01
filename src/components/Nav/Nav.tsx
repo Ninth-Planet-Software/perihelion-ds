@@ -11,6 +11,7 @@ import { NavContext } from './NavContext';
 import { NavLink } from './NavLink';
 
 export type NavOrientation = 'horizontal' | 'vertical';
+export type NavVariant = 'pill' | 'underline';
 
 interface NavProps {
   /** Names the navigation landmark, e.g. "Main" or "Account". */
@@ -19,6 +20,12 @@ interface NavProps {
   children: React.ReactNode;
   /** horizontal (default) for a header, vertical for a sidebar. */
   orientation?: NavOrientation;
+  /**
+   * How links show hover and the current page: pill (default) fills them;
+   * underline keeps them as plain text with a line under it. A collapsed Nav
+   * always uses pill, since icons have no text to underline.
+   */
+  variant?: NavVariant;
   /**
    * Renders the links. Defaults to a plain <a>; pass a router's link
    * component, such as Next.js Link, for client-side navigation.
@@ -47,6 +54,7 @@ function Nav({
   label,
   children,
   orientation = 'horizontal',
+  variant = 'pill',
   linkComponent = 'a',
   collapsed = false,
   onCollapsedChange,
@@ -72,6 +80,7 @@ function Nav({
   const listClass = clsx(styles.navList, {
     [styles.navListVertical]: isVertical,
     [styles.navListCollapsed]: isCollapsed,
+    [styles.navListUnderline]: variant === 'underline' && !isCollapsed,
   });
 
   if (inSheet) {
@@ -96,10 +105,7 @@ function Nav({
           title={label}
         >
           <NavContext value={sheetContextValue}>
-            <ul
-              className={clsx(styles.navList, styles.navListVertical)}
-              onClick={handleSheetClick}
-            >
+            <ul className={listClass} onClick={handleSheetClick}>
               {children}
             </ul>
           </NavContext>

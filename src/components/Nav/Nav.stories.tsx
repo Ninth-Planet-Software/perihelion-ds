@@ -16,6 +16,10 @@ const meta = {
       options: ['horizontal', 'vertical'],
       control: { type: 'inline-radio' },
     },
+    variant: {
+      options: ['pill', 'underline'],
+      control: { type: 'inline-radio' },
+    },
     children: { control: false },
     linkComponent: { control: false },
   },
@@ -83,6 +87,46 @@ export const Default: Story = {
     const homeBox = home.getBoundingClientRect();
     await expect(blog.getBoundingClientRect().top).toBe(homeBox.top);
     await expect(homeBox.height).toBeGreaterThanOrEqual(44);
+  },
+};
+
+/**
+ * variant="underline": plain text that underlines on hover. The current link
+ * stays underlined, with a thicker line.
+ */
+export const Underline: Story = {
+  args: { variant: 'underline', children: <NavLinks pathname="/blog" /> },
+  play: async ({ canvas }) => {
+    const blog = canvas.getByRole('link', { name: 'Blog' });
+    const home = canvas.getByRole('link', { name: 'Home' });
+    await expect(blog).toHaveAttribute('aria-current', 'page');
+
+    const blogStyles = getComputedStyle(blog);
+    await expect(blogStyles.textDecorationLine).toBe('underline');
+    await expect(blogStyles.textDecorationThickness).toBe('2px');
+    await expect(blogStyles.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await expect(blogStyles.borderTopColor).toBe('rgba(0, 0, 0, 0)');
+    await expect(getComputedStyle(home).textDecorationLine).toBe('none');
+    await expect(home.getBoundingClientRect().height).toBeGreaterThanOrEqual(
+      44
+    );
+  },
+};
+
+/** Collapsed, there's no text to underline, so the current link keeps the pill. */
+export const UnderlineCollapsed: Story = {
+  args: {
+    label: 'Sidebar',
+    orientation: 'vertical',
+    variant: 'underline',
+    collapsed: true,
+    children: <NavLinks pathname="/projects" icons />,
+  },
+  play: async ({ canvas }) => {
+    const projects = canvas.getByRole('link', { name: 'Projects' });
+    await expect(getComputedStyle(projects).backgroundColor).toBe(
+      computedTokenColor('--accent-subtle-bg-color')
+    );
   },
 };
 

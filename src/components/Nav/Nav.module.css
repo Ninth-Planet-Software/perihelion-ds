@@ -39,6 +39,27 @@
   }
 }
 
+/* Plain text instead of the pill. The thicker line sets the current link apart
+   from a hovered one. */
+.nav-list-underline {
+  & .nav-link {
+    text-underline-offset: var(--space-1);
+
+    &:hover,
+    &[aria-current] {
+      border-color: transparent;
+      background-color: transparent;
+      color: var(--body-text-color);
+      text-decoration-line: underline;
+      text-decoration-thickness: var(--border-width-thin);
+    }
+
+    &[aria-current] {
+      text-decoration-thickness: var(--border-width-thick);
+    }
+  }
+}
+
 /* The phone Menu button's icon and text. */
 .nav-menu-button {
   display: inline-flex;

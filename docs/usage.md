@@ -69,37 +69,37 @@ Sub-components hang off their parent, such as `Card.Title` and `Button.Link`. Th
 | `Nav.Link`       | `NavLink`       |
 | `StatGroup.Stat` | `Stat`          |
 
-The others, `Button.Primary`, `Button.Icon`, `Menu.Item`, `Menu.RadioGroup`, `Menu.Radio`, `Modal.Title`, `Modal.Content` and `Modal.Actions`, need a function such as `onClick`, or go inside a component that does, so they only work in client components, where the dot syntax works.
+The others, `Button.Primary`, `Button.Tertiary`, `Button.Icon`, `Menu.Item`, `Menu.RadioGroup`, `Menu.Radio`, `Modal.Title`, `Modal.Content` and `Modal.Actions`, need a function such as `onClick`, or go inside a component that does, so they only work in client components, where the dot syntax works.
 
-| Component       | What it's for                                                                                                   |
-| --------------- | --------------------------------------------------------------------------------------------------------------- |
-| Avatar          | A person's photo or initials in a circle                                                                        |
-| Badge           | A short status label (`tone`), or a category label (`category`)                                                 |
-| Breadcrumbs     | The trail of pages leading to this one                                                                          |
-| Button          | Actions; `Button.Link` styles a link as a button                                                                |
-| Card            | A boxed piece of content, optionally a link to a page in the app or on another site                             |
-| Checkbox        | A single checkbox with its label                                                                                |
-| Combobox        | A text input that suggests options as you type, optionally offering to add new ones                             |
-| DataTable       | Rows with sortable columns, paging, and columns that hide on narrow screens                                     |
-| ExternalLink    | A link that opens in a new tab, with an icon and screen reader note                                             |
-| Eyebrow         | A small uppercase label above a heading or value                                                                |
-| Field           | A label, hint and error for any control; TextInput and the other inputs use it                                  |
-| FilterChips     | Filters as chips: one at a time, or several with `multiple`                                                     |
-| Icon            | A Lucide icon at a token size                                                                                   |
-| Menu            | A button that opens a menu of actions, links and choices; a bottom Sheet on phones                              |
-| Modal           | A dialog over the page                                                                                          |
-| Nav             | A navigation landmark with a list of links; as a sidebar, it can collapse to icons or open in a Sheet on phones |
-| PageHeader      | The page's heading, with eyebrow, subtitle, breadcrumbs and actions                                             |
-| ProfileSwitcher | A menu button for switching between profiles, built on Menu and Avatar                                          |
-| RadioGroup      | Radio buttons in a fieldset, with a legend, and optional hint and error                                         |
-| Select          | A styled native select with a label, and optional hint and error                                                |
-| Sheet           | A panel that slides in from any edge: bottom, top, start or end                                                 |
-| StatGroup       | A row of figures with labels and optional details                                                               |
-| Textarea        | A multi-line text input with a label, and optional hint and error                                               |
-| TextInput       | A one-line text input with a label, and optional hint and error                                                 |
-| ThemeToggle     | Light, Dark and System theme choice                                                                             |
-| Tooltip         | A short description shown on hover and keyboard focus                                                           |
-| Wizard          | Steps one at a time, with numbered progress and per-step validation                                             |
+| Component       | What it's for                                                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Avatar          | A person's photo or initials in a circle                                                                                                                |
+| Badge           | A short status label (`tone`), or a category label (`category`)                                                                                         |
+| Breadcrumbs     | The trail of pages leading to this one                                                                                                                  |
+| Button          | Actions; `Button.Primary` for the main one, `Button.Tertiary` for low emphasis; `Button.Link` styles a link as a button                                 |
+| Card            | A boxed piece of content, optionally a link to a page in the app or on another site                                                                     |
+| Checkbox        | A single checkbox with its label                                                                                                                        |
+| Combobox        | A text input that suggests options as you type, optionally offering to add new ones                                                                     |
+| DataTable       | Rows with sortable columns, paging, and columns that hide on narrow screens                                                                             |
+| ExternalLink    | A link that opens in a new tab, with an icon and screen reader note                                                                                     |
+| Eyebrow         | A small uppercase label above a heading or value                                                                                                        |
+| Field           | A label, hint and error for any control; TextInput and the other inputs use it                                                                          |
+| FilterChips     | Filters as chips: one at a time, or several with `multiple`                                                                                             |
+| Icon            | A Lucide icon at a token size                                                                                                                           |
+| Menu            | A button that opens a menu of actions, links and choices; a bottom Sheet on phones                                                                      |
+| Modal           | A dialog over the page                                                                                                                                  |
+| Nav             | A navigation landmark with a list of links, as pills or with `variant="underline"`; as a sidebar, it can collapse to icons or open in a Sheet on phones |
+| PageHeader      | The page's heading, with eyebrow, subtitle, breadcrumbs and actions                                                                                     |
+| ProfileSwitcher | A menu button for switching between profiles, built on Menu and Avatar                                                                                  |
+| RadioGroup      | Radio buttons in a fieldset, with a legend, and optional hint and error                                                                                 |
+| Select          | A styled native select with a label, and optional hint and error                                                                                        |
+| Sheet           | A panel that slides in from any edge: bottom, top, start or end                                                                                         |
+| StatGroup       | A row of figures with labels and optional details                                                                                                       |
+| Textarea        | A multi-line text input with a label, and optional hint and error                                                                                       |
+| TextInput       | A one-line text input with a label, and optional hint and error                                                                                         |
+| ThemeToggle     | Light, Dark and System theme choice                                                                                                                     |
+| Tooltip         | A short description shown on hover and keyboard focus                                                                                                   |
+| Wizard          | Steps one at a time, with numbered progress and per-step validation                                                                                     |
 
 Each component's props, variants and examples are in [Storybook](https://ninth-planet-software.github.io/perihelion-ds/).
 

@@ -33,6 +33,49 @@ export const Primary: Story = {
   },
 };
 
+/** Checks for a transparent background and border, and no underline at rest. */
+async function expectPlainText(element: HTMLElement) {
+  const elementStyles = getComputedStyle(element);
+  const transparent = 'rgba(0, 0, 0, 0)';
+  await expect(elementStyles.backgroundColor).toBe(transparent);
+  await expect(elementStyles.borderTopColor).toBe(transparent);
+  await expect(elementStyles.textDecorationLine).toBe('none');
+}
+
+/** Low emphasis: plain text that underlines on hover, the same size as other buttons. */
+export const Tertiary: Story = {
+  args: { children: 'Cancel' },
+  render: (args) => <Button.Tertiary {...args} />,
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole('button', { name: 'Cancel' });
+    await expectPlainText(button);
+    await expect(getComputedStyle(button).color).toBe(
+      computedTokenColor('--body-text-color')
+    );
+    await expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(
+      44
+    );
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledOnce();
+  },
+};
+
+/** Only the text greys out. */
+export const TertiaryDisabled: Story = {
+  args: { disabled: true, children: 'Disabled' },
+  render: (args) => <Button.Tertiary {...args} />,
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole('button', { name: 'Disabled' });
+    await expectPlainText(button);
+    await expect(button).toBeDisabled();
+    await expect(getComputedStyle(button).color).toBe(
+      computedTokenColor('--disabled-text-color')
+    );
+    await userEvent.click(button, { pointerEventsCheck: 0 });
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
 export const ClickInteraction: Story = {
   args: { children: 'Click me' },
   play: async ({ canvas, args }) => {
@@ -245,6 +288,21 @@ export const PrimaryAsLink: Story = {
       computedTokenColor('--accent-bg-color')
     );
     await expect(linkStyles.textDecorationLine).toBe('none');
+  },
+};
+
+export const TertiaryAsLink: Story = {
+  render: () => (
+    <Button.Link href="/docs" tertiary>
+      Read the docs
+    </Button.Link>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Read the docs' });
+    await expectPlainText(link);
+    await expect(getComputedStyle(link).color).toBe(
+      computedTokenColor('--body-text-color')
+    );
   },
 };
 

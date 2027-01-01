@@ -24,28 +24,22 @@ interface ButtonProps {
   'aria-describedby'?: string;
 }
 
-function Primary({
-  onClick,
-  children,
-  className = '',
-  disabled = false,
-  'aria-label': ariaLabel,
-  'aria-describedby': ariaDescribedBy,
-}: ButtonProps) {
+function Primary({ className = '', ...buttonProps }: ButtonProps) {
   const btnClass = useClassNames(styles.primary, {
     [className]: className !== '',
   });
-  return (
-    <Button
-      onClick={onClick}
-      className={btnClass}
-      disabled={disabled}
-      aria-label={ariaLabel}
-      aria-describedby={ariaDescribedBy}
-    >
-      {children}
-    </Button>
-  );
+  return <Button {...buttonProps} className={btnClass} />;
+}
+
+/**
+ * For low-emphasis actions, such as "Cancel" or "Show more": plain text that
+ * underlines on hover. For page navigation, use Nav with variant="underline".
+ */
+function Tertiary({ className = '', ...buttonProps }: ButtonProps) {
+  const btnClass = useClassNames(styles.tertiary, {
+    [className]: className !== '',
+  });
+  return <Button {...buttonProps} className={btnClass} />;
 }
 
 function Button({
@@ -121,6 +115,8 @@ interface ButtonLinkProps {
   children: React.ReactNode;
   /** Use the primary style. */
   primary?: boolean;
+  /** Use the tertiary style: plain text that underlines on hover. primary wins over it. */
+  tertiary?: boolean;
   /**
    * Another site: opens in a new tab, with an icon and hidden text that say
    * so. Always a plain <a>, whatever linkComponent is.
@@ -142,12 +138,14 @@ function ButtonLink({
   href,
   children,
   primary = false,
+  tertiary = false,
   external = false,
   linkComponent: LinkComponent = 'a',
   className = '',
 }: ButtonLinkProps) {
   const linkClass = useClassNames(styles.buttonBase, styles.buttonLink, {
     [styles.primary]: primary,
+    [styles.tertiary]: tertiary && !primary,
     [className]: className !== '',
   });
 
@@ -173,6 +171,7 @@ function ButtonLink({
 }
 
 Button.Primary = Primary;
+Button.Tertiary = Tertiary;
 Button.Icon = IconButton;
 Button.Link = ButtonLink;
 

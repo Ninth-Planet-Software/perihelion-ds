@@ -153,6 +153,7 @@ function InteractiveStates() {
         <div className={styles.stateSamples}>
           <Button onClick={() => {}}>Default</Button>
           <Button.Primary onClick={() => {}}>Primary</Button.Primary>
+          <Button.Tertiary onClick={() => {}}>Tertiary</Button.Tertiary>
           <Button onClick={() => {}} disabled>
             Disabled
           </Button>
