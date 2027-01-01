@@ -329,24 +329,22 @@ Properties that are the same in light and dark, such as fonts, spacing and radii
 }
 ```
 
-Colour roles (`--page-bg-color`, `--body-text-color`, `--border-color` and so on) and shadows have a value per theme, so set both. The dark value goes in twice: once for `data-theme="dark"`, and once for visitors whose OS is set to dark.
+Colour roles (`--page-bg-color`, `--body-text-color`, `--border-color` and so on) have a value per theme. Set both with `light-dark()`, light first:
 
 ```css
 :root {
-  --page-bg-color: #fafaf9;
-}
-
-[data-theme='dark'] {
-  --page-bg-color: #0c0a09;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --page-bg-color: #0c0a09;
-  }
+  --page-bg-color: light-dark(#fafaf9, #0c0a09);
 }
 ```
 
-With only the `:root` rule, the light value also shows when `data-theme="dark"` is set, and is ignored when dark comes from the OS.
+It follows `data-theme`, or the visitor's OS when that isn't set. A single value, such as `--page-bg-color: #fafaf9`, applies in both themes.
+
+`light-dark()` only takes colours. To give a shadow a different colour in each theme, use it for the colour inside the shadow:
+
+```css
+:root {
+  --shadow-sm: 0 0.125rem 0.25rem light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 40%));
+}
+```
 
 Override the roles, not the raw `--color-*` palette, so light and dark themes keep working. The full token list is in Storybook under Foundations.

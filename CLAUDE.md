@@ -30,12 +30,7 @@ There is no separate unit test setup — all tests are story-driven. Accessibili
 
 ## Branches and pull requests
 
-`develop` is the default branch, for day-to-day work. `main` holds released code only.
-
-- Branch every change from an up-to-date `develop`, and open its pull request against `develop` (`gh pr create --base develop`). Never branch from `main` or open a feature PR against it.
-- Never commit or push directly to `develop` or `main`; changes reach them through pull requests.
-- A release is a pull request from `develop` into `main`, opened only when the user asks for a release. Before it, bump the version on a branch from `develop` (`pnpm version <patch|minor|major> --no-git-tag-version`, then commit) and merge that into `develop` like any other change.
-- After a pull request merges, pull `develop` and delete the local branch. Delete the remote branch only when asked.
+See `.claude/rules/branches-and-pull-requests.md`, which Claude Code loads automatically. The `branch-and-pr` skill carries out the steps.
 
 ## Architecture
 
