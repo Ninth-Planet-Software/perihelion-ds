@@ -21,6 +21,9 @@ jobs:
   checks:
     name: Format, lint, types and build
     runs-on: ubuntu-latest
+    # About a minute normally. Stops a hung step well before GitHub's
+    # six-hour default.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       # Reads the pnpm version from packageManager in package.json.
@@ -49,6 +52,8 @@ jobs:
   tests:
     name: Story tests and accessibility
     runs-on: ubuntu-latest
+    # About a minute normally; see the checks job.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -57,8 +62,26 @@ jobs:
           node-version: lts/*
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Chromium is cached, keyed by the Playwright version, as each
+      # version needs its own build. Its system libraries aren't: they're
+      # installed outside the cache folder, so they're installed every run.
+      - name: Find the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Restore cached Chromium
+        id: chromium-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - name: Install Chromium for Playwright
+        if: steps.chromium-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 5
         run: pnpm exec playwright install --with-deps chromium
+      - name: Install Chromium's system libraries
+        if: steps.chromium-cache.outputs.cache-hit == 'true'
+        timeout-minutes: 5
+        run: pnpm exec playwright install-deps chromium
       - name: Generate tokens
         run: pnpm tokens
       - name: Run story tests

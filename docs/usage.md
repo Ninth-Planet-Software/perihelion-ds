@@ -14,7 +14,7 @@ How to install the design system in a React app, load its styles, and use its co
 Each release is a packed file attached to a [GitHub Release](https://github.com/Ninth-Planet-Software/perihelion-ds/releases). Install it by its URL, with the version in both places:
 
 ```bash
-npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.2/perihelion-ds-0.1.2.tgz
+npm install https://github.com/Ninth-Planet-Software/perihelion-ds/releases/download/v0.1.3/perihelion-ds-0.1.3.tgz
 ```
 
 That puts the URL in `package.json` and pins the app to that version. It's already built, so nothing builds on install, and no account or token is needed: the repository is public. pnpm and Yarn take the same URL.
@@ -30,7 +30,7 @@ To test changes before a release, pack the package and install the file:
 pnpm pack
 
 # In the app
-npm install ../perihelion-ds/perihelion-ds-0.1.2.tgz
+npm install ../perihelion-ds/perihelion-ds-0.1.3.tgz
 ```
 
 Reinstall the release URL afterwards.
@@ -151,6 +151,58 @@ The accent colours come from the brand. Amber is the default; `data-brand="coral
 <html lang="en" data-brand="coral"></html>
 ```
 
+### Use your own brand
+
+Every accent role (primary buttons, links, the focus ring, accent badges) points at the `--brand-50` to `--brand-950` scale. To use your own colours, redefine the scale in the app's CSS:
+
+```css
+/* brand.css */
+:root {
+  --brand-50: #f0fdfa;
+  --brand-100: #ccfbf1;
+  --brand-200: #99f6e4;
+  --brand-300: #5eead4;
+  --brand-400: #2dd4bf;
+  --brand-500: #14b8a6;
+  --brand-600: #0d9488;
+  --brand-700: #0f766e;
+  --brand-800: #115e59;
+  --brand-900: #134e4a;
+  --brand-950: #042f2e;
+}
+```
+
+Import it after the package's stylesheet, so it wins:
+
+```tsx
+import 'perihelion-ds/styles.css';
+import './brand.css';
+```
+
+- Define all 11 steps. Any you leave out stay amber.
+- Keep the overrides out of `@layer`. The package's CSS isn't in a layer, so it beats any layered rule.
+- To offer several brands, use `[data-brand='acme']` in place of `:root`, and set `data-brand="acme"` on `<html>`. It doesn't work on a nested element.
+
+Dark mode needs nothing extra: it uses different steps of the same scale.
+
+| Use                               | Light | Dark |
+| --------------------------------- | ----- | ---- |
+| Primary button, links, focus ring | 700   | 300  |
+| Hovered primary button and links  | 800   | 200  |
+| Pressed primary button            | 900   | 100  |
+| Accent border                     | 600   | 400  |
+| Subtle accent background          | 50    | 950  |
+| Subtle accent text                | 800   | 300  |
+| Subtle accent border              | 700   | 400  |
+
+Check your scale's contrast, since the package only tests its own brands. Text needs 4.5:1 (WCAG AA):
+
+- **Primary button text:** white on 700, 800 and 900 in light; `--color-gray-950` on 300, 200 and 100 in dark.
+- **Links:** 700 and 800 in light, 300 and 200 in dark, on both `--page-bg-color` and `--surface-bg-color`.
+- **Accent badges:** 800 on 50 in light, 300 on 950 in dark.
+
+The focus ring and accent border need 3:1 against the page and surface.
+
 ## Router links
 
 Breadcrumbs, Card, Nav, Menu and `Button.Link` render a plain `<a>` by default. For client-side navigation, pass the router's link component as `linkComponent`:
@@ -267,12 +319,32 @@ Components that need the current path, such as Nav with `navCurrent(pathname, hr
 
 ## Customising
 
-Components read the tokens as CSS custom properties, such as `--accent-subtle-bg-color`, `--space-3` and `--radius-md`. Override a themed property in the app's CSS to change it everywhere it's used:
+Components read the tokens as CSS custom properties, such as `--accent-subtle-bg-color`, `--space-3` and `--radius-md`. Override one in the app's CSS, imported after `perihelion-ds/styles.css`, to change it everywhere it's used. For accent colours, see [Use your own brand](#use-your-own-brand).
+
+Properties that are the same in light and dark, such as fonts, spacing and radii, need one rule:
 
 ```css
 :root {
-  --radius-md: 0.5rem;
+  --radius-md: 0.25rem;
 }
 ```
 
-Override the role properties (`--page-bg-color`, `--body-text-color`, `--border-color` and so on), not the raw `--color-*` palette, so light and dark themes keep working. The full token list is in Storybook under Foundations.
+Colour roles (`--page-bg-color`, `--body-text-color`, `--border-color` and so on) have a value per theme. Set both with `light-dark()`, light first:
+
+```css
+:root {
+  --page-bg-color: light-dark(#fafaf9, #0c0a09);
+}
+```
+
+It follows `data-theme`, or the visitor's OS when that isn't set. A single value, such as `--page-bg-color: #fafaf9`, applies in both themes.
+
+`light-dark()` only takes colours. To give a shadow a different colour in each theme, use it for the colour inside the shadow:
+
+```css
+:root {
+  --shadow-sm: 0 0.125rem 0.25rem light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 40%));
+}
+```
+
+Override the roles, not the raw `--color-*` palette, so light and dark themes keep working. The full token list is in Storybook under Foundations.
